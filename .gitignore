@@ -1,0 +1,18 @@
+# CAD sources and build caches stay out of git (client drawings, up to 75 MB a file; see README)
+/cad-dxf/
+/cad-dataset-*/
+/cad-build/
+*.dwg
+*.rar
+# built release assets (handover/make_zips.py)
+/handover/*.zip
+# python / node / editors / OS
+__pycache__/
+*.pyc
+node_modules/
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
