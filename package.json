@@ -1,0 +1,11 @@
+{
+  "name": "pivot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PIVOT: fit drawn tower plates and units to a new site and edit them through a cross-scale rule graph.",
+  "scripts": {
+    "start": "node tools/serve.js 8766",
+    "test": "node pivot-studio/tests/engine.test.js"
+  },
+  "engines": { "node": ">=16" }
+}
