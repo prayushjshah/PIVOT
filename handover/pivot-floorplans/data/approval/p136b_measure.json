@@ -1,0 +1,497 @@
+{
+ "floors": [
+  {
+   "name": "FIRST FLOOR PLAN",
+   "area": 935.47,
+   "bbox": [
+    4.23,
+    83.71,
+    34.47,
+    114.65
+   ]
+  },
+  {
+   "name": "GROUND FLOOR PLAN",
+   "area": 901.68,
+   "bbox": [
+    5.13,
+    12.45,
+    36.02,
+    41.64
+   ]
+  },
+  {
+   "name": "SECOND FLOOR PLAN",
+   "area": 947.56,
+   "bbox": [
+    76.56,
+    13.42,
+    106.79,
+    44.76
+   ]
+  },
+  {
+   "name": "THIRD FLOOR PLAN",
+   "area": 941.52,
+   "bbox": [
+    76.56,
+    77.32,
+    106.79,
+    108.46
+   ]
+  },
+  {
+   "name": "FOURTH FLOOR PLAN",
+   "area": 941.52,
+   "bbox": [
+    195.37,
+    9.2,
+    225.61,
+    40.34
+   ]
+  },
+  {
+   "name": "FIFTH FLOOR PLAN",
+   "area": 947.56,
+   "bbox": [
+    195.37,
+    77.12,
+    225.61,
+    108.46
+   ]
+  },
+  {
+   "name": "SIXTH FLOOR PLAN",
+   "area": 954.77,
+   "bbox": [
+    257.94,
+    9.0,
+    288.4,
+    40.34
+   ]
+  },
+  {
+   "name": "SEVENTH FLOOR PLAN",
+   "area": 969.6,
+   "bbox": [
+    258.17,
+    77.32,
+    288.4,
+    109.39
+   ]
+  },
+  {
+   "name": "EIGHTH FLOOR PLAN",
+   "area": 941.52,
+   "bbox": [
+    325.09,
+    9.2,
+    355.33,
+    40.34
+   ]
+  },
+  {
+   "name": "NINETH FLOOR PLAN",
+   "area": 941.52,
+   "bbox": [
+    325.09,
+    77.32,
+    355.33,
+    108.46
+   ]
+  },
+  {
+   "name": "TENTH FLOOR PLAN",
+   "area": 969.6,
+   "bbox": [
+    390.34,
+    9.2,
+    420.57,
+    41.27
+   ]
+  },
+  {
+   "name": "ELEVENTH FLOOR PLAN",
+   "area": 941.52,
+   "bbox": [
+    390.34,
+    77.32,
+    420.57,
+    108.46
+   ]
+  },
+  {
+   "name": "TWELFTH FLOOR PLAN",
+   "area": 948.68,
+   "bbox": [
+    455.35,
+    9.2,
+    485.82,
+    40.34
+   ]
+  },
+  {
+   "name": "THIRTEENTH FLOOR PLAN",
+   "area": 954.77,
+   "bbox": [
+    455.35,
+    77.12,
+    485.82,
+    108.46
+   ]
+  },
+  {
+   "name": "TERRACE FLOOR PLAN",
+   "area": 1148.93,
+   "bbox": [
+    518.66,
+    9.2,
+    553.05,
+    42.61
+   ]
+  },
+  {
+   "name": "OHT FLOOR PLAN",
+   "area": 851.17,
+   "bbox": [
+    521.72,
+    77.12,
+    551.06,
+    106.13
+   ]
+  },
+  {
+   "name": "OHT TOP FLOOR PLAN",
+   "area": 196.68,
+   "bbox": [
+    662.6,
+    20.36,
+    675.88,
+    35.17
+   ]
+  }
+ ],
+ "stats": {
+  "FIRST FLOOR PLAN": {
+   "area": 935.47,
+   "carpet": [
+    71.65,
+    195.81
+   ],
+   "carpet_labels": [
+    "OFFICE (SALE)",
+    "DN"
+   ],
+   "lifts": 5,
+   "stairs": 5,
+   "parking": 1,
+   "balconies": 0,
+   "passages": 5.28,
+   "ducts": 5,
+   "shafts": 3,
+   "refuge": 0
+  },
+  "GROUND FLOOR PLAN": {
+   "area": 901.68,
+   "carpet": [
+    11.31,
+    14.01,
+    9.59,
+    106.2
+   ],
+   "carpet_labels": [
+    "TAILOR",
+    "VEGETABLE VENDOR",
+    "LIBRARY",
+    "CONSUMER MARKET"
+   ],
+   "lifts": 5,
+   "stairs": 4,
+   "parking": 1,
+   "balconies": 0,
+   "passages": 77.27,
+   "ducts": 6,
+   "shafts": 9,
+   "refuge": 0
+  },
+  "SECOND FLOOR PLAN": {
+   "area": 947.56,
+   "carpet": [
+    375.8
+   ],
+   "carpet_labels": [
+    "RERA CA - 375.80 SQ.M / 4045.11 SQ.FT"
+   ],
+   "lifts": 3,
+   "stairs": 3,
+   "parking": 1,
+   "balconies": 3,
+   "passages": 5.28,
+   "ducts": 3,
+   "shafts": 0,
+   "refuge": 0
+  },
+  "THIRD FLOOR PLAN": {
+   "area": 941.52,
+   "carpet": [
+    394.46
+   ],
+   "carpet_labels": [
+    "RERA CA - 394.46 SQ.M / 4245.97 SQ.FT"
+   ],
+   "lifts": 3,
+   "stairs": 3,
+   "parking": 1,
+   "balconies": 2,
+   "passages": 21.3,
+   "ducts": 3,
+   "shafts": 0,
+   "refuge": 0
+  },
+  "FOURTH FLOOR PLAN": {
+   "area": 941.52,
+   "carpet": [
+    150.81,
+    241.74
+   ],
+   "carpet_labels": [
+    "150.81",
+    "241.74"
+   ],
+   "lifts": 3,
+   "stairs": 3,
+   "parking": 1,
+   "balconies": 2,
+   "passages": 5.28,
+   "ducts": 3,
+   "shafts": 0,
+   "refuge": 0
+  },
+  "FIFTH FLOOR PLAN": {
+   "area": 947.56,
+   "carpet": [
+    398.34
+   ],
+   "carpet_labels": [
+    "RERA CA - 398.34 SQ.M / 4287.73 SQ.FT"
+   ],
+   "lifts": 3,
+   "stairs": 3,
+   "parking": 1,
+   "balconies": 1,
+   "passages": 5.28,
+   "ducts": 3,
+   "shafts": 1,
+   "refuge": 0
+  },
+  "SIXTH FLOOR PLAN": {
+   "area": 954.77,
+   "carpet": [
+    393.13
+   ],
+   "carpet_labels": [
+    "RERA CA - 393.39 SQ.M / 4234.45 SQ.FT"
+   ],
+   "lifts": 3,
+   "stairs": 3,
+   "parking": 1,
+   "balconies": 1,
+   "passages": 21.79,
+   "ducts": 4,
+   "shafts": 0,
+   "refuge": 0
+  },
+  "SEVENTH FLOOR PLAN": {
+   "area": 969.6,
+   "carpet": [
+    14.78,
+    121.68
+   ],
+   "carpet_labels": [
+    "2.72",
+    "202, 402, 602 (REHAB)"
+   ],
+   "lifts": 3,
+   "stairs": 3,
+   "parking": 1,
+   "balconies": 0,
+   "passages": 5.28,
+   "ducts": 4,
+   "shafts": 0,
+   "refuge": 115.34
+  },
+  "EIGHTH FLOOR PLAN": {
+   "area": 941.52,
+   "carpet": [
+    165.97,
+    165.97,
+    407.99,
+    407.99
+   ],
+   "carpet_labels": [
+    "202, 402, 602 (REHAB)",
+    "398.58",
+    "202, 402, 602 (REHAB)",
+    "398.58"
+   ],
+   "lifts": 3,
+   "stairs": 3,
+   "parking": 1,
+   "balconies": 1,
+   "passages": 5.28,
+   "ducts": 3,
+   "shafts": 0,
+   "refuge": 0
+  },
+  "NINETH FLOOR PLAN": {
+   "area": 941.52,
+   "carpet": [
+    394.46
+   ],
+   "carpet_labels": [
+    "RERA CA - 394.46 SQ.M / 4245.97 SQ.FT"
+   ],
+   "lifts": 3,
+   "stairs": 13,
+   "parking": 1,
+   "balconies": 1,
+   "passages": 21.56,
+   "ducts": 3,
+   "shafts": 0,
+   "refuge": 0
+  },
+  "TENTH FLOOR PLAN": {
+   "area": 969.6,
+   "carpet": [
+    401.57
+   ],
+   "carpet_labels": [
+    "RERA CA - 401.58 SQ.M / 4322.61 SQ.FT"
+   ],
+   "lifts": 3,
+   "stairs": 3,
+   "parking": 1,
+   "balconies": 1,
+   "passages": 5.28,
+   "ducts": 4,
+   "shafts": 0,
+   "refuge": 0
+  },
+  "ELEVENTH FLOOR PLAN": {
+   "area": 941.52,
+   "carpet": [
+    387.28
+   ],
+   "carpet_labels": [
+    "398.50"
+   ],
+   "lifts": 3,
+   "stairs": 3,
+   "parking": 1,
+   "balconies": 2,
+   "passages": 5.28,
+   "ducts": 4,
+   "shafts": 0,
+   "refuge": 0
+  },
+  "TWELFTH FLOOR PLAN": {
+   "area": 948.68,
+   "carpet": [
+    401.58
+   ],
+   "carpet_labels": [
+    "RERA CA - 401.58 SQ.M / 4322.61 SQ.FT"
+   ],
+   "lifts": 3,
+   "stairs": 3,
+   "parking": 1,
+   "balconies": 1,
+   "passages": 5.28,
+   "ducts": 4,
+   "shafts": 0,
+   "refuge": 0
+  },
+  "THIRTEENTH FLOOR PLAN": {
+   "area": 954.77,
+   "carpet": [
+    373.28
+   ],
+   "carpet_labels": [
+    "RERA CA - 373.28 SQ.M / 4017.99 SQ.FT"
+   ],
+   "lifts": 3,
+   "stairs": 3,
+   "parking": 1,
+   "balconies": 2,
+   "passages": 19.62,
+   "ducts": 3,
+   "shafts": 0,
+   "refuge": 0
+  },
+  "TERRACE FLOOR PLAN": {
+   "area": 1148.93,
+   "carpet": [
+    18.01
+   ],
+   "carpet_labels": [
+    "202, 402, 602 (REHAB)"
+   ],
+   "lifts": 3,
+   "stairs": 3,
+   "parking": 0,
+   "balconies": 0,
+   "passages": 0,
+   "ducts": 3,
+   "shafts": 0,
+   "refuge": 0
+  },
+  "OHT FLOOR PLAN": {
+   "area": 851.17,
+   "carpet": [],
+   "carpet_labels": [],
+   "lifts": 3,
+   "stairs": 1,
+   "parking": 0,
+   "balconies": 0,
+   "passages": 0,
+   "ducts": 2,
+   "shafts": 0,
+   "refuge": 0
+  },
+  "OHT TOP FLOOR PLAN": {
+   "area": 196.68,
+   "carpet": [],
+   "carpet_labels": [],
+   "lifts": 0,
+   "stairs": 0,
+   "parking": 0,
+   "balconies": 0,
+   "passages": 0,
+   "ducts": 0,
+   "shafts": 0,
+   "refuge": 0
+  }
+ },
+ "building": [
+  112321.81
+ ],
+ "building_bbox": [
+  [
+   -20.77,
+   -16.0,
+   700.88,
+   139.65
+  ]
+ ],
+ "building_line": [
+  481.22
+ ],
+ "building_line_bbox": [
+  [
+   7.13,
+   14.45,
+   30.47,
+   39.64
+  ]
+ ]
+}

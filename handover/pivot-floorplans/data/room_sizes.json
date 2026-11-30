@@ -1,0 +1,673 @@
+{
+ "apartment": {
+  "lift": {
+   "n": 22,
+   "area_p10": 2.4,
+   "area_med": 5.03,
+   "area_p90": 7.75,
+   "short_p10": 1.0,
+   "short_med": 1.96,
+   "long_med": 2.45,
+   "projects": [
+    "bandra",
+    "bandra-concept",
+    "bandra-gridsel",
+    "khar-design",
+    "khar-hotel",
+    "lokhandwala",
+    "merwanbaug",
+    "silversky"
+   ],
+   "examples": [
+    "LIFT 1.67 X 1.37 5'6\" X 4'6\"",
+    "P. LIFT - 2 1.6 X 1.57",
+    "SERVICE/ STRETCHER LIFT 1.67 X 2.45",
+    "LIFT 2.54x1.84",
+    "FIRE LIFT 2.30X2.30M",
+    "LIFT 2.45 X 2.45"
+   ]
+  },
+  "balcony": {
+   "n": 6,
+   "area_p10": 3.45,
+   "area_med": 4.2,
+   "area_p90": 6.8,
+   "short_p10": 1.0,
+   "short_med": 1.4,
+   "long_med": 3.45,
+   "projects": [
+    "bandra-concept",
+    "bandra-gridsel"
+   ],
+   "examples": [
+    "BALCONY 3.45 X 1.7 11'4\" X 5'7\"",
+    "BALCONY 3.45 X 1.7 11'4\" X 5'7\"",
+    "BALCONY 1.40 X 3.50 4'7\" X 11'6\"",
+    "BALCONY 1.40 X 3.50 4'7\" X 11'6\"",
+    "BALCONY 1.70 X 4.50 5'7\" X 14'9\"",
+    "BALCONY 1.70 X 4.50 5'7\" X 14'9\""
+   ]
+  },
+  "living": {
+   "n": 8,
+   "area_p10": 10.53,
+   "area_med": 18.29,
+   "area_p90": 21.0,
+   "short_p10": 2.6,
+   "short_med": 3.7,
+   "long_med": 5.08,
+   "projects": [
+    "bandra-concept",
+    "bandra-gridsel",
+    "khar-design",
+    "khar-hotel"
+   ],
+   "examples": [
+    "LIVING 2.50x4.00",
+    "LIVING 2.6x4.05",
+    "LIVING ROOM 3.05 x 5.00",
+    "LIVING 3.40 X 4.70",
+    "LIVING 5.15 X 4.5 16'11\" X 14'9\"",
+    "LIVING 5.15 X 4.5 16'11\" X 14'9\""
+   ]
+  },
+  "bedroom": {
+   "n": 22,
+   "area_p10": 9.48,
+   "area_med": 11.65,
+   "area_p90": 17.04,
+   "short_p10": 3.0,
+   "short_med": 3.0,
+   "long_med": 3.77,
+   "projects": [
+    "bandra-concept",
+    "bandra-gridsel",
+    "khar-design",
+    "khar-hotel"
+   ],
+   "examples": [
+    "BED RM. 2.70x2.80",
+    "BEDROOM - 2 3.21 X 3.85 10'-7\" X 13'",
+    "BEDROOM 3.45 X 3.80 11'4\" X 12'6\"",
+    "BEDROOM 3.75 X 3.50 12'4\" X 11'6\"",
+    "BEDROOM - 2 3.16 X 3.79",
+    "BEDROOM - 3 3.39 X 4.27"
+   ]
+  },
+  "toilet": {
+   "n": 24,
+   "area_p10": 1.68,
+   "area_med": 2.4,
+   "area_p90": 3.72,
+   "short_p10": 1.0,
+   "short_med": 1.15,
+   "long_med": 2.0,
+   "projects": [
+    "bandra-concept",
+    "bandra-gridsel",
+    "khar-design",
+    "khar-hotel"
+   ],
+   "examples": [
+    "BATH 1.20x1.05",
+    "TOILET 1.7x1.1",
+    "TOILET 1.90x1.05",
+    "TOILET 2.4 X 1.5 7'10\" X 4'11\"",
+    "TOILET 1.5 X 2.4 4'11\" X 7'10\"",
+    "M. TOILET 1.82 X 2.45 6'0\" X 8'0\""
+   ]
+  },
+  "dress": {
+   "n": 2,
+   "area_p10": 4.8,
+   "area_med": 4.8,
+   "area_p90": 4.8,
+   "short_p10": 2.0,
+   "short_med": 2.0,
+   "long_med": 2.4,
+   "projects": [
+    "bandra-concept",
+    "bandra-gridsel"
+   ],
+   "examples": [
+    "WALK-IN 2.4 X 2.6 7'10\" X 8'6\"",
+    "WALK-IN 2.4 X 2.6 7'10\" X 8'6\""
+   ]
+  },
+  "utility": {
+   "n": 8,
+   "area_p10": 2.7,
+   "area_med": 3.02,
+   "area_p90": 3.74,
+   "short_p10": 1.35,
+   "short_med": 1.51,
+   "long_med": 2.0,
+   "projects": [
+    "bandra-concept",
+    "bandra-gridsel",
+    "khar-design"
+   ],
+   "examples": [
+    "UTILITY 1.35 X 2.85 4'5\" X 9'4\"",
+    "UTILITY 1.35 X 2.85 4'5\" X 9'4\"",
+    "UTILITY 2.15 X 1.35",
+    "UTILITY AREA 1.47 X 2.45 4'-10\" X 8'-9\"",
+    "UTILITY AREA 1.55 X 2.48 5'-1\" X 7'-2\"",
+    "UTILITY AREA 1.85 X 2.64 6'-1\" X 8'-8\""
+   ]
+  },
+  "kitchen": {
+   "n": 17,
+   "area_p10": 5.86,
+   "area_med": 6.73,
+   "area_p90": 9.12,
+   "short_p10": 1.95,
+   "short_med": 2.0,
+   "long_med": 3.15,
+   "projects": [
+    "bandra-concept",
+    "bandra-gridsel",
+    "khar-design",
+    "khar-hotel",
+    "silversky"
+   ],
+   "examples": [
+    "KITCHEN 1.8x2.8",
+    "KITCHEN 2.39 x 2.45",
+    "KITCHEN 3.04 X 2.45 10' X 8'",
+    "KITCHEN 3.3 X 2.85 10'10\" X 9'4\"",
+    "KIT 1.95x3.45",
+    "KIT 3.15x2.25"
+   ]
+  },
+  "dining": {
+   "n": 6,
+   "area_p10": 5.2,
+   "area_med": 11.8,
+   "area_p90": 15.88,
+   "short_p10": 2.0,
+   "short_med": 2.5,
+   "long_med": 4.8,
+   "projects": [
+    "bandra-concept",
+    "bandra-gridsel",
+    "khar-design"
+   ],
+   "examples": [
+    "DINING 2.00 X 2.60",
+    "DINING AREA 3.79 X 3.83 12'5\" X 12'7\"",
+    "DINING 5.9 X 2.8 19'4\" X 9'2\"",
+    "DINING 5.9 X 2.8 19'4\" X 9'2\"",
+    "DINING AREA 3.97 X 4.65 13'1\" X 15'3\"",
+    "DINING AREA 5.60 X 4.58 18'5\" X 15'1\""
+   ]
+  },
+  "foyer": {
+   "n": 5,
+   "area_p10": 5.04,
+   "area_med": 7.2,
+   "area_p90": 9.29,
+   "short_p10": 1.0,
+   "short_med": 2.0,
+   "long_med": 3.6,
+   "projects": [
+    "bandra-concept",
+    "bandra-gridsel"
+   ],
+   "examples": [
+    "ENTRANCE FOYER 5.04 X 1.20 16'-7\" X 3'-11\"",
+    "FOYER 3.60 X 2.45 11'10\" X 8'",
+    "FOYER 3.60 X 2.45 11'10\" X 8'",
+    "ENTRANCE FOYER 2.45 X 3.79 8' X 14'",
+    "ENTRANCE FOYER 2.45 X 3.79"
+   ]
+  },
+  "refuge": {
+   "n": 5,
+   "area_p10": 8.68,
+   "area_med": 9.0,
+   "area_p90": 13.2,
+   "short_p10": 2.68,
+   "short_med": 3.0,
+   "long_med": 3.24,
+   "projects": [
+    "bandra-concept",
+    "bandra-gridsel",
+    "khar-design"
+   ],
+   "examples": [
+    "REFUGE AREA 3.24x2.68",
+    "REFUGE AREA 3 X 3.6 9'10\" X 11'10\"",
+    "REFUGE AREA 3 X 3.6 9'10\" X 11'10\"",
+    "REFUGE AREA 3 X 3.7",
+    "REFUGE AREA 4.4 X 3"
+   ]
+  },
+  "passage": {
+   "n": 1,
+   "area_p10": 3.04,
+   "area_med": 3.04,
+   "area_p90": 3.04,
+   "short_p10": 0.7,
+   "short_med": 0.7,
+   "long_med": 4.35,
+   "projects": [
+    "khar-design"
+   ],
+   "examples": [
+    "2.00 M.WIDE COMMON PASSAGE 4.35X0.70"
+   ]
+  },
+  "store": {
+   "n": 1,
+   "area_p10": 3.8,
+   "area_med": 3.8,
+   "area_p90": 3.8,
+   "short_p10": 1.9,
+   "short_med": 1.9,
+   "long_med": 2.0,
+   "projects": [
+    "khar-design"
+   ],
+   "examples": [
+    "STORE RM. 2.00x1.90"
+   ]
+  },
+  "pantry": {
+   "n": 2,
+   "area_p10": 6.08,
+   "area_med": 10.91,
+   "area_p90": 15.75,
+   "short_p10": 1.9,
+   "short_med": 2.83,
+   "long_med": 3.7,
+   "projects": [
+    "khar-design",
+    "khar-hotel"
+   ],
+   "examples": [
+    "PANTRY 3.2x1.9",
+    "FLOOR HOUSEKEEPING & PANTRY 3.75 X 4.20"
+   ]
+  },
+  "shop": {
+   "n": 14,
+   "area_p10": 8.06,
+   "area_med": 10.58,
+   "area_p90": 17.89,
+   "short_p10": 2.265,
+   "short_med": 2.6,
+   "long_med": 4.16,
+   "projects": [
+    "khar-design"
+   ],
+   "examples": [
+    "SHOP NO. 11 2.3x2.7",
+    "SHOP NO.8 2.265x3.95",
+    "SHOP NO.9 2.40x3.95",
+    "SHOP NO. 18 1.92x5.425",
+    "SHOP NO. 21 2.70x4.375",
+    "SHOP NO. 17 2.5x6.775"
+   ]
+  },
+  "living_dining": {
+   "n": 3,
+   "area_p10": 20.16,
+   "area_med": 28.46,
+   "area_p90": 30.04,
+   "short_p10": 3.6,
+   "short_med": 3.79,
+   "long_med": 7.51,
+   "projects": [
+    "bandra-concept",
+    "khar-design"
+   ],
+   "examples": [
+    "LIVING/DINING/ 3.60 X 5.60",
+    "LIVING/DINING ROOM 7.51 X 3.79",
+    "LIVING/DINING ROOM 7.51 X 4.26 24'-8\" X 14'"
+   ]
+  },
+  "lift_lobby": {
+   "n": 7,
+   "area_p10": 6.5,
+   "area_med": 8.0,
+   "area_p90": 10.56,
+   "short_p10": 2.0,
+   "short_med": 2.0,
+   "long_med": 4.0,
+   "projects": [
+    "bandra-concept"
+   ],
+   "examples": [
+    "LIFT LOBBY 2.89 X 2.95 9'6\" X 9'8\"",
+    "LIFT LOBBY 3.25 X 2.68 10'8\" X 8'10\"",
+    "LIFT LOBBY 3.47 X 2.00 11'5\" X 6'7\"",
+    "STAIRCASE LOBBY 2.00 X 4.30 6'7\" X 14'1\"",
+    "LIFT LOBBY 2.06 X 4.28 6'-9\" X 14'-1\"",
+    "LIFT LOBBY 2.64 X 4.28 6'-9\" X 14'-1\""
+   ]
+  },
+  "master_bedroom": {
+   "n": 5,
+   "area_p10": 9.92,
+   "area_med": 10.87,
+   "area_p90": 15.19,
+   "short_p10": 2.85,
+   "short_med": 3.15,
+   "long_med": 3.75,
+   "projects": [
+    "bandra-concept",
+    "silversky"
+   ],
+   "examples": [
+    "MBR 3.15x3.15",
+    "MBR 2.85x3.75",
+    "MBR 3.15x3.45",
+    "MASTER BEDROOM - 1 4.34 X 3.81 14'3\" X 12'6\"",
+    "MBR 4.05x3.75"
+   ]
+  }
+ },
+ "villa": {
+  "foyer": {
+   "n": 4,
+   "area_p10": 11.69,
+   "area_med": 15.32,
+   "area_p90": 16.82,
+   "short_p10": 2.692,
+   "short_med": 3.25,
+   "long_med": 4.47,
+   "projects": [
+    "nh5"
+   ],
+   "examples": [
+    "LANDSCAPE FOYER 14'3\" X 8'10\"",
+    "ENTRANCE FOYER 15'11\" X 9'10\"",
+    "LANDSCAPE FOYER 11'6\" X 15'1\"",
+    "ENTRY FOYER/ GARDEN 13'2\" x 13'9\""
+   ]
+  },
+  "bedroom": {
+   "n": 20,
+   "area_p10": 15.49,
+   "area_med": 17.73,
+   "area_p90": 24.78,
+   "short_p10": 3.505,
+   "short_med": 3.99,
+   "long_med": 4.71,
+   "projects": [
+    "nh5",
+    "pawna"
+   ],
+   "examples": [
+    "BEDROOM 11'6\" X 12'10\"",
+    "GUEST BEDROOM 11'4\" x 14'9\"",
+    "BEDROOM 14'3\" X 13'1\"",
+    "BEDROOM-1 13'2\" x 14'5\"",
+    "BEDROOM 13'1\" X 14'9\"",
+    "BEDROOM 16'11\" X 14'9\""
+   ]
+  },
+  "toilet": {
+   "n": 27,
+   "area_p10": 1.79,
+   "area_med": 4.46,
+   "area_p90": 9.32,
+   "short_p10": 1.194,
+   "short_med": 1.8,
+   "long_med": 2.69,
+   "projects": [
+    "nh5",
+    "pawna"
+   ],
+   "examples": [
+    "TOILET 4'1\" X 3'3\"",
+    "TOILET 4'4\" X 5'3\"",
+    "TOILET 9'4\" X 3'9\"",
+    "TOILET 2.45MX1.65M (8'x5'5\")",
+    "TOILET 1.65MX3.0M (5'5\"x9'10\")",
+    "TOILET 6'7\" X 9'10\""
+   ]
+  },
+  "pantry": {
+   "n": 2,
+   "area_p10": 12.14,
+   "area_med": 12.36,
+   "area_p90": 12.58,
+   "short_p10": 2.896,
+   "short_med": 2.9,
+   "long_med": 4.27,
+   "projects": [
+    "nh5"
+   ],
+   "examples": [
+    "PANTRY/BAR 13'9\" X 9'6\"",
+    "PANTRY/BAR 14'3\" X 9'6\""
+   ]
+  },
+  "dress": {
+   "n": 12,
+   "area_p10": 5.4,
+   "area_med": 9.86,
+   "area_p90": 13.1,
+   "short_p10": 1.829,
+   "short_med": 2.46,
+   "long_med": 3.48,
+   "projects": [
+    "nh5"
+   ],
+   "examples": [
+    "WALK-IN 6'0\" X 9'8\"",
+    "WALK-IN 7'3\" x 8'10\"",
+    "WALK-IN 11'6\" x 8'10\"",
+    "WALK-IN 13'2\" x 8'2\"",
+    "WALK-IN 11'6\" X 9'8\"",
+    "WALK-IN 18'0\" x 7'10\""
+   ]
+  },
+  "lift": {
+   "n": 2,
+   "area_p10": 2.25,
+   "area_med": 2.48,
+   "area_p90": 2.7,
+   "short_p10": 1.499,
+   "short_med": 1.5,
+   "long_med": 1.65,
+   "projects": [
+    "nh5"
+   ],
+   "examples": [
+    "LIFT 4'11\" X 4'11\"",
+    "LIFT 4'11\" X 5'11\""
+   ]
+  },
+  "store": {
+   "n": 10,
+   "area_p10": 4.84,
+   "area_med": 6.94,
+   "area_p90": 8.51,
+   "short_p10": 1.702,
+   "short_med": 1.77,
+   "long_med": 3.8,
+   "projects": [
+    "nh5"
+   ],
+   "examples": [
+    "STORE 9'6\" X 5'3\"",
+    "STORE 9'4\" X 5'7\"",
+    "STORE 9'4\" X 6'0\"",
+    "STORE 11'10\" X 5'7\"",
+    "STORE 13'2\" X 5'7\"",
+    "STORE 13'7\" X 5'7\""
+   ]
+  },
+  "servant": {
+   "n": 2,
+   "area_p10": 8.37,
+   "area_med": 9.31,
+   "area_p90": 10.26,
+   "short_p10": 2.692,
+   "short_med": 2.74,
+   "long_med": 3.41,
+   "projects": [
+    "nh5",
+    "pawna"
+   ],
+   "examples": [
+    "SERVANT QUARTERS 2.79 X 3.20 9'2\" X 10'6\"",
+    "STAFF ROOM 12'6\" x 8'10\""
+   ]
+  },
+  "living": {
+   "n": 15,
+   "area_p10": 19.19,
+   "area_med": 26.09,
+   "area_p90": 49.46,
+   "short_p10": 3.988,
+   "short_med": 4.5,
+   "long_med": 5.92,
+   "projects": [
+    "nh5",
+    "pawna"
+   ],
+   "examples": [
+    "LOUNGE AREA 13' X 15'3\"",
+    "LOUNGE AREA 13'1\" X 19'5\"",
+    "LOUNGE 14'3\" X 18'6\"",
+    "LOUNGE AREA 14'9\" X 18'5\"",
+    "LIVING CUM DINING 22'1\" X 14'9\"",
+    "LOUNGE AREA 19' X 22'9\""
+   ]
+  },
+  "study": {
+   "n": 8,
+   "area_p10": 11.69,
+   "area_med": 13.4,
+   "area_p90": 17.43,
+   "short_p10": 2.692,
+   "short_med": 2.97,
+   "long_med": 4.34,
+   "projects": [
+    "nh5"
+   ],
+   "examples": [
+    "STUDY/OFFICE 13'9\" x 8'10\"",
+    "STUDY/OFFICE 14'3\" x 8'10\"",
+    "STUDY ROOM 13'2\" X 9'8\"",
+    "STUDY 13'2\" x 9'10\"",
+    "STUDY/OFFICE 18'0\" x 8'10\"",
+    "STUDY ROOM 14'3\" X 13'1\""
+   ]
+  },
+  "utility": {
+   "n": 11,
+   "area_p10": 3.65,
+   "area_med": 6.02,
+   "area_p90": 10.59,
+   "short_p10": 1.219,
+   "short_med": 1.8,
+   "long_med": 4.01,
+   "projects": [
+    "nh5"
+   ],
+   "examples": [
+    "UTILITY 9'3\" X 4'",
+    "UTILITY 4'0\" X 9'10\"",
+    "UTILITY 5'11\" x 9'2\"",
+    "UTILITY 14'3\" X 4'0\"",
+    "UTILITY 14'3\" X 4'5\"",
+    "UTILITY 13'2\" X 4'11\""
+   ]
+  },
+  "kitchen": {
+   "n": 10,
+   "area_p10": 11.42,
+   "area_med": 14.9,
+   "area_p90": 18.61,
+   "short_p10": 2.997,
+   "short_med": 3.5,
+   "long_med": 4.27,
+   "projects": [
+    "nh5",
+    "pawna"
+   ],
+   "examples": [
+    "KITCHEN 2.70MX3.66M (8'10\"x12')",
+    "KITCHEN 12'6\" X 9'10\"",
+    "KITCHEN 13' X 9'10\"",
+    "KITCHEN 14' 3\"X 10'3\"",
+    "KITCHEN 13'2\" X 11'10\"",
+    "KITCHEN 12'0\" x 13'9\""
+   ]
+  },
+  "living_dining": {
+   "n": 2,
+   "area_p10": 28.85,
+   "area_med": 43.04,
+   "area_p90": 57.23,
+   "short_p10": 4.191,
+   "short_med": 5.45,
+   "long_med": 7.71,
+   "projects": [
+    "nh5"
+   ],
+   "examples": [
+    "LIVING/DINING 22'7\" x 13'9\"",
+    "LIVING/DINING 28' x 22'"
+   ]
+  },
+  "master_bedroom": {
+   "n": 4,
+   "area_p10": 17.21,
+   "area_med": 24.06,
+   "area_p90": 25.35,
+   "short_p10": 3.962,
+   "short_med": 4.27,
+   "long_med": 5.64,
+   "projects": [
+    "nh5"
+   ],
+   "examples": [
+    "MASTER BEDROOM 14'3\" X 13'",
+    "MASTER BEDROOM 18'6\" x 13'9\"",
+    "MASTER BEDROOM 18'6\" X 14'3\"",
+    "MASTER BEDROOM 18'6\" X 14'9\""
+   ]
+  },
+  "dining": {
+   "n": 3,
+   "area_p10": 12.65,
+   "area_med": 14.4,
+   "area_p90": 29.35,
+   "short_p10": 2.946,
+   "short_med": 3.35,
+   "long_med": 4.3,
+   "projects": [
+    "nh5",
+    "pawna"
+   ],
+   "examples": [
+    "DINING 9'8\" X 14'1\"",
+    "DINING 3.35M X 4.30M (11'x14'1\")",
+    "DINING 4.45MX6.6M (14'7\"x21'8\")"
+   ]
+  },
+  "balcony": {
+   "n": 2,
+   "area_p10": 23.82,
+   "area_med": 49.43,
+   "area_p90": 75.04,
+   "short_p10": 3.302,
+   "short_med": 4.41,
+   "long_med": 10.41,
+   "projects": [
+    "pawna"
+   ],
+   "examples": [
+    "DECK 13.62MX4.3M (23'8\"x10'10\")",
+    "DECK 13.62MX5.5M (44'8\"x18'1\")"
+   ]
+  }
+ }
+}

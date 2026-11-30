@@ -1,0 +1,418 @@
+{
+ "units": [
+  {
+   "id": "mb-2bhk-a",
+   "name": "2BHK · 1010 sqft · layout A",
+   "source": "Merwanbaug type 1&2",
+   "type": "2BHK",
+   "sqft": 1010,
+   "sheet": "merwanbaug-011",
+   "project": "merwanbaug"
+  },
+  {
+   "id": "mb-2bhk-b",
+   "name": "2BHK · 1010 sqft · layout B",
+   "source": "Merwanbaug type 3&4",
+   "type": "2BHK",
+   "sqft": 1010,
+   "sheet": "merwanbaug-013",
+   "project": "merwanbaug"
+  },
+  {
+   "id": "mb-3bhk",
+   "name": "3BHK · 1425 sqft",
+   "source": "Merwanbaug type 1&2",
+   "type": "3BHK",
+   "sqft": 1425,
+   "sheet": "merwanbaug-012",
+   "project": "merwanbaug"
+  },
+  {
+   "id": "mb-occ",
+   "name": "1RK rehab unit · 370 sqft",
+   "source": "Merwanbaug occupant unit",
+   "type": "1RK",
+   "sqft": 370,
+   "sheet": "merwanbaug-014",
+   "project": "merwanbaug"
+  },
+  {
+   "id": "mb-study",
+   "name": "3.5BHK / 3BHK / 2BHK study set",
+   "source": "Merwanbaug study",
+   "type": "3BHK",
+   "sqft": 900,
+   "sheet": "merwanbaug-002",
+   "project": "merwanbaug"
+  },
+  {
+   "id": "bg-unit",
+   "name": "3BHK · 1456 sqft full-floor unit",
+   "source": "Bandra gridsel",
+   "type": "3BHK",
+   "sqft": 1456,
+   "sheet": "gridsel-001",
+   "project": "bandra-gridsel"
+  },
+  {
+   "id": "kh-studio",
+   "name": "Studio · 325 sqft",
+   "source": "Khar",
+   "type": "Studio",
+   "sqft": 325,
+   "sheet": "khar-022",
+   "project": "khar-design"
+  },
+  {
+   "id": "kh-1bhk",
+   "name": "1BHK · 470 sqft",
+   "source": "Khar",
+   "type": "1BHK",
+   "sqft": 470,
+   "sheet": "khar-023",
+   "project": "khar-design"
+  },
+  {
+   "id": "kh-1bhks",
+   "name": "1BHK compact · 340 sqft",
+   "source": "Khar",
+   "type": "1BHK",
+   "sqft": 340,
+   "sheet": "khar-052",
+   "project": "khar-design"
+  },
+  {
+   "id": "kh-25bhk",
+   "name": "2.5BHK · 900 sqft",
+   "source": "Khar",
+   "type": "2.5BHK",
+   "sqft": 900,
+   "sheet": "khar-021",
+   "project": "khar-design"
+  },
+  {
+   "id": "kh-room",
+   "name": "Student room · 230 sqft",
+   "source": "Khar",
+   "type": "Student room",
+   "sqft": 230,
+   "sheet": "khar-041",
+   "project": "khar-design"
+  }
+ ],
+ "sites": [
+  {
+   "id": "site-silversky",
+   "name": "SilverSky plot, Padi (17,504 sqm)",
+   "sheet": "ss_pkg1-005",
+   "code": "TNCDBR-2019",
+   "fsi": 3.0,
+   "os_pct": 10,
+   "note": "FMB survey polygon; road widening on the north edge.",
+   "area": 17504.4,
+   "poly": [
+    [
+     6.79,
+     203.43
+    ],
+    [
+     33.04,
+     210.87
+    ],
+    [
+     48.91,
+     215.17
+    ],
+    [
+     68.77,
+     220.46
+    ],
+    [
+     79.24,
+     223.29
+    ],
+    [
+     89.08,
+     225.92
+    ],
+    [
+     89.24,
+     225.94
+    ],
+    [
+     90.11,
+     219.42
+    ],
+    [
+     91.82,
+     207.28
+    ],
+    [
+     92.48,
+     202.5
+    ],
+    [
+     92.69,
+     201.13
+    ],
+    [
+     93.24,
+     197.78
+    ],
+    [
+     93.12,
+     192.93
+    ],
+    [
+     93.02,
+     178.24
+    ],
+    [
+     93.02,
+     165.99
+    ],
+    [
+     92.95,
+     161.32
+    ],
+    [
+     92.93,
+     158.82
+    ],
+    [
+     92.8,
+     151.52
+    ],
+    [
+     92.69,
+     144.23
+    ],
+    [
+     92.43,
+     132.08
+    ],
+    [
+     92.3,
+     127.21
+    ],
+    [
+     92.29,
+     124.8
+    ],
+    [
+     92.26,
+     122.37
+    ],
+    [
+     92.15,
+     117.51
+    ],
+    [
+     91.53,
+     93.1
+    ],
+    [
+     91.51,
+     90.15
+    ],
+    [
+     85.81,
+     90.05
+    ],
+    [
+     80.52,
+     89.92
+    ],
+    [
+     78.76,
+     80.25
+    ],
+    [
+     71.64,
+     39.15
+    ],
+    [
+     67.85,
+     17.45
+    ],
+    [
+     66.55,
+     10.21
+    ],
+    [
+     64.77,
+     0.0
+    ],
+    [
+     61.44,
+     0.73
+    ],
+    [
+     58.97,
+     1.29
+    ],
+    [
+     40.33,
+     5.82
+    ],
+    [
+     29.34,
+     8.47
+    ],
+    [
+     15.63,
+     11.76
+    ],
+    [
+     0.0,
+     15.44
+    ],
+    [
+     0.0,
+     201.51
+    ]
+   ]
+  },
+  {
+   "id": "site-khar",
+   "name": "Khar plot, W. Ambedkar Rd (2,210 sqm)",
+   "sheet": "hospital-001",
+   "code": "DCPR-2034",
+   "fsi": 4.0,
+   "os_pct": 0,
+   "margin": 3,
+   "note": "Developable strip left by the P.G. reservation and the road set-back; the hospital and hotel + rehab sets on it dimension 3 m margins.",
+   "area": 2210.7,
+   "poly": [
+    [
+     44.19,
+     66.22
+    ],
+    [
+     0.0,
+     65.66
+    ],
+    [
+     6.73,
+     42.08
+    ],
+    [
+     11.69,
+     25.27
+    ],
+    [
+     23.81,
+     0.0
+    ],
+    [
+     43.64,
+     0.22
+    ]
+   ]
+  },
+  {
+   "id": "site-bandra",
+   "name": "Bandra plot (975 sqm)",
+   "sheet": "bandra-007",
+   "code": "DCPR-2034",
+   "fsi": 4.0,
+   "os_pct": 0,
+   "note": "Small plot for a slim tower.",
+   "area": 975.0,
+   "poly": [
+    [
+     0.0,
+     37.5
+    ],
+    [
+     26.0,
+     37.5
+    ],
+    [
+     26.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "site-bandra-concept",
+   "name": "Bandra concept plot (457 sqm)",
+   "sheet": "rnd_bandra-016",
+   "code": "DCPR-2034",
+   "fsi": 4.0,
+   "os_pct": 0,
+   "margin": 2.5,
+   "note": "Stringent plot boundary from the 14-09-2026 concept set: one 3BHK per floor, 13-14 habitable floors (49-52.2 m) over 3 basements with puzzle parking.",
+   "area": 457.5,
+   "poly": [
+    [
+     1.09,
+     17.82
+    ],
+    [
+     30.77,
+     15.81
+    ],
+    [
+     28.95,
+     0.0
+    ],
+    [
+     0.0,
+     2.65
+    ]
+   ]
+  },
+  {
+   "id": "site-test01",
+   "name": "Test site 01, irregular 9 sides (20,662 sqm)",
+   "code": "TNCDBR-2019",
+   "fsi": 3.25,
+   "os_pct": 10,
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     146,
+     0
+    ],
+    [
+     163,
+     58
+    ],
+    [
+     151,
+     112
+    ],
+    [
+     112,
+     150
+    ],
+    [
+     66,
+     147
+    ],
+    [
+     63,
+     122
+    ],
+    [
+     24,
+     127
+    ],
+    [
+     -9,
+     70
+    ]
+   ],
+   "note": "Synthetic test plot (also in test-sites/pivot-test-site-01.dxf): 146 m road frontage on edge 1, angled sides, chamfered NE corner, notch in the north edge.",
+   "area": 20661.5
+  }
+ ]
+}

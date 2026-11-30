@@ -1,0 +1,5945 @@
+{
+ "schema": "pivot-rules/1",
+ "meta": {
+  "id": "approval-intervention",
+  "name": "Approval Intervention",
+  "version": 1,
+  "updated": "2026-10-26T12:31:08Z",
+  "derived_from": "PIVOT rule graph v2 (273 nodes, 447 relations), 2026-10-26",
+  "description": "Building-approval planning rules, taken from the PIVOT rule graph and kept to what an approval drawing set plans: one building, its floors, units and carpet areas, rooms, core, refuge, rehab / sale stacking, amenities, FSI, the car-parking tower and the regulations that check them. Site masterplanning (open space, tower spacing, terrain, villas), the SRA scheme layout, hospitals, basement parking and pricing are left out.",
+  "reference_state": "Inputs seeded from p136b where the drawing states them: 1 flat per floor, 13 floors, 2 car lifts / parking tower, refuge 115.34 sqm, toilet 1.82 x 2.43 m, balcony 1.6 x 1.7 m, amenity 141.1 sqm, 3 rehab members. Not in the drawing, so still PIVOT defaults to confirm: plot area, road widening, setback provided, floor-to-floor height, unit room sizes."
+ },
+ "scales": [
+  {
+   "id": "room",
+   "label": "Room"
+  },
+  {
+   "id": "unit",
+   "label": "Unit"
+  },
+  {
+   "id": "floorplate",
+   "label": "Floorplate"
+  },
+  {
+   "id": "masterplan",
+   "label": "Site & building"
+  },
+  {
+   "id": "regulation",
+   "label": "Regulation"
+  }
+ ],
+ "edgeTypes": [
+  {
+   "id": "formula",
+   "label": "Formula / drives"
+  },
+  {
+   "id": "constraint",
+   "label": "Constraint / limit"
+  },
+  {
+   "id": "threshold",
+   "label": "Threshold trigger"
+  },
+  {
+   "id": "influence",
+   "label": "Influence / preference"
+  },
+  {
+   "id": "adjacency",
+   "label": "Adjacency"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "reg.code",
+   "label": "Applicable code",
+   "scale": "regulation",
+   "group": "Code & thresholds",
+   "kind": "decision",
+   "unit": "",
+   "desc": "Which rulebook governs the project. Switching it re-derives setbacks, FSI, open-space, fire and parking norms everywhere downstream.",
+   "status": "active",
+   "source": "domain",
+   "value": "DCPR-2034",
+   "options": [
+    "DCPR-2034",
+    "TNCDBR-2019"
+   ]
+  },
+  {
+   "id": "reg.highrise_h",
+   "label": "High-rise threshold",
+   "scale": "regulation",
+   "group": "Code & thresholds",
+   "kind": "derived",
+   "unit": "m",
+   "desc": "Height above which high-rise rules apply (TN: 18.3 m; Mumbai fire: 32 m; Nilgiris hill area caps buildings near 7 m).",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.code]=='TNCDBR-2019' ? 18.3 : [reg.code]=='DCPR-2034' ? 32 : 7"
+  },
+  {
+   "id": "reg.h_70",
+   "label": "Mumbai 70 m fire threshold",
+   "scale": "regulation",
+   "group": "Code & thresholds",
+   "kind": "input",
+   "unit": "m",
+   "desc": "Bandra feasibility is drawn twice: \"building height less than 70 m\" and \"above 70 m\". Crossing 70 m changes stair count, refuge and fire-lift provisions.",
+   "status": "active",
+   "source": "domain",
+   "value": 70,
+   "evidence": [
+    {
+     "project": "bandra",
+     "note": "Sheets labelled \"Building height less than 70m (3B+G+19)\" and \"Building height above 70m\"."
+    }
+   ]
+  },
+  {
+   "id": "reg.height_cap",
+   "label": "Height cap (AAI / road width / zone)",
+   "scale": "regulation",
+   "group": "Code & thresholds",
+   "kind": "input",
+   "unit": "m",
+   "desc": "Airport NOC, road-width-linked or zonal height limit. Placeholder: set per site.",
+   "status": "active",
+   "source": "domain",
+   "value": 120
+  },
+  {
+   "id": "reg.fsi_base",
+   "label": "Base FSI",
+   "scale": "regulation",
+   "group": "FSI",
+   "kind": "derived",
+   "unit": "",
+   "desc": "SilverSky is drawn at FSI 3.0 on the 17,504 sqm FMB area (52,512 sqm). Mumbai suburbs zonal 1.0. Hill-area zones run at 0.08-0.41 on gross (Good Will).",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.code]=='TNCDBR-2019' ? 3.0 : [reg.code]=='DCPR-2034' ? 1.0 : 0.5",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "\"PLOT AREA - 17,504 SQ MTS\", \"FSI - 3.0\", \"TOTAL FSI GENERATED - 52,512 SQ MTS (5,65,239 sqft)\""
+    }
+   ]
+  },
+  {
+   "id": "reg.fsi_gross",
+   "label": "FSI computed on gross plot",
+   "scale": "regulation",
+   "group": "FSI",
+   "kind": "derived",
+   "unit": "",
+   "desc": "SilverSky computes FSI on the full FMB area even though the road-widening strip is surrendered; Mumbai (Khar PROFORMA-A) deducts road set-back and reservations first.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.code]=='TNCDBR-2019' || [reg.code]=='HILL-AREA'",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "FSI 3.0 x 17,504 sqm (pre-widening) = 52,512 sqm"
+    },
+    {
+     "project": "khar-design",
+     "note": "PROFORMA-A area statement deducts before applying FSI"
+    }
+   ]
+  },
+  {
+   "id": "reg.fsi_premium",
+   "label": "Premium FSI",
+   "scale": "regulation",
+   "group": "FSI",
+   "kind": "derived",
+   "unit": "",
+   "desc": "Additional FSI bought on payment of premium (Mumbai 0.5).",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.code]=='DCPR-2034' ? 0.5 : 0"
+  },
+  {
+   "id": "reg.tdr",
+   "label": "TDR loaded",
+   "scale": "regulation",
+   "group": "FSI",
+   "kind": "input",
+   "unit": "",
+   "desc": "Transferable development rights loaded on the plot (Mumbai road-width-linked, often 0.5-0.9). 0 for TN.",
+   "status": "active",
+   "source": "domain",
+   "value": 0,
+   "min": 0,
+   "max": 1.5
+  },
+  {
+   "id": "reg.fungible",
+   "label": "Fungible FSI factor",
+   "scale": "regulation",
+   "group": "FSI",
+   "kind": "derived",
+   "unit": "",
+   "desc": "Mumbai DCPR 31(3): fungible compensatory area up to 35% on top of the permissible FSI (on payment of premium). Applied on top of the total FSI you enter.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.code]=='DCPR-2034' ? 0.35 : 0",
+   "confidence": "high",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "DCPR 31(3) fungible compensatory area 35%"
+    }
+   ]
+  },
+  {
+   "id": "reg.fsi_perm",
+   "label": "Permissible FSI",
+   "scale": "regulation",
+   "group": "FSI",
+   "kind": "derived",
+   "unit": "",
+   "desc": "Total floor-space index the plot may consume.",
+   "status": "active",
+   "source": "domain",
+   "formula": "([reg.fsi_base]+[reg.fsi_premium]+[reg.tdr])*(1+[reg.fungible])"
+  },
+  {
+   "id": "reg.setback_req",
+   "label": "Setback required (by height)",
+   "scale": "regulation",
+   "group": "Setbacks & spacing",
+   "kind": "derived",
+   "unit": "m",
+   "desc": "Side & rear open space by tower height. TN high-rise: 7 m up to 30 m, +1 m per 6 m above, max 20 m (SilverSky 66 m -> 13 m, 70 m -> 14 m). Mumbai DCPR 41(2) Table A (plots > 1000 sqm, light & ventilation): H/4 min 3.6 m up to 32 m; H/4 max 12 m up to 70 m; H/4 max 16 m up to 120 m; 20 m above. Redevelopment 41(5): 3 / 6 / 9 / 12 m.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.code]=='TNCDBR-2019' ? ([fp.height]<=18.3 ? 3 : clamp(7+ceil(max(0,[fp.height]-30)/6),7,20)) : [reg.code]=='DCPR-2034' ? ([reg.scheme]=='Redevelopment 33(x)' ? ([fp.height]<=32 ? 3 : [fp.height]<=70 ? 6 : [fp.height]<=120 ? 9 : 12) : [fp.height]>120 ? 20 : [fp.height]>70 ? min(16,[fp.height]/4) : [fp.height]>32 ? min(12,[fp.height]/4) : max(3.6,[fp.height]/([mp.plot_net]<=1000 ? 5 : 4))) : 3",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "DCPR 41(2) Table A; 41(5)(a) for rehab & composite buildings"
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "reg.stairs_req",
+   "label": "Staircases required",
+   "scale": "regulation",
+   "group": "Fire & vertical",
+   "kind": "derived",
+   "unit": "nos",
+   "desc": "Two staircases for high-rise. Bandra has 2 stairs both below and above 70 m; above 70 m the stairs get larger instead (see stair size).",
+   "status": "active",
+   "source": "drawing",
+   "formula": "[reg.code]=='DCPR-2034' ? ([fp.height]>24 ? 2 : 1) : ([fp.height]>[reg.highrise_h] ? 2 : 1)",
+   "evidence": [
+    {
+     "project": "bandra",
+     "note": "2 stairs in both the G+19 and the G+31 schemes"
+    },
+    {
+     "project": "lokhandwala",
+     "note": "Every core has 2 stairs"
+    },
+    {
+     "project": "silversky",
+     "note": "2 staircases per tower"
+    }
+   ]
+  },
+  {
+   "id": "reg.refuge_req",
+   "label": "Refuge floors required",
+   "scale": "regulation",
+   "group": "Fire & vertical",
+   "kind": "derived",
+   "unit": "nos",
+   "desc": "Mumbai: refuge on the 6th floor and every 7th above, count = floor((N-6)/7)+1 (Bandra: 6, 13, 20, 27). NBC/TN: at 24 m then every 15 m.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.code]=='DCPR-2034' ? ([fp.height]>30 && [fp.floors]>=6 ? floor(([fp.floors]-6)/7)+1 : 0) : ([fp.height]>24 ? 1+floor(([fp.height]-24)/15) : 0)",
+   "evidence": [
+    {
+     "project": "bandra",
+     "note": "\"refugee floor 6th floor 13th floor 20th floor 27th floor\"; refuge area 14 sqm on the plate."
+    },
+    {
+     "project": "khar-hospital",
+     "note": "Hospital refuge floors at L7 and L14."
+    }
+   ]
+  },
+  {
+   "id": "reg.fire_lift_req",
+   "label": "Fire lift required",
+   "scale": "regulation",
+   "group": "Fire & vertical",
+   "kind": "derived",
+   "unit": "",
+   "desc": "Fire lift mandatory above 15 m (NBC). Every core block in the drawings carries a 2.3 x 2.3 m fire lift with a fire lobby.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.height]>15"
+  },
+  {
+   "id": "reg.units_per_lift_max",
+   "label": "Max units served per lift",
+   "scale": "regulation",
+   "group": "Fire & vertical",
+   "kind": "input",
+   "unit": "units",
+   "desc": "Service-level norm (design standard, not statute). Luxury towers run 20-30, value housing up to ~60.",
+   "status": "active",
+   "source": "domain",
+   "value": 40
+  },
+  {
+   "id": "reg.park_per_unit",
+   "label": "Cars required per unit",
+   "scale": "regulation",
+   "group": "Parking",
+   "kind": "derived",
+   "unit": "ECS",
+   "desc": "Cars per flat by carpet area. Mumbai DCPR 44 Table 21: 1 per 4 flats up to 45 sqm, 1 per 2 up to 60 sqm, 1 per flat up to 90 sqm, 2 per flat above; redevelopment schemes half that. TN bands remain placeholders.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.code]=='DCPR-2034' ? step([un.carpet],[[0,0.25],[45,0.5],[60,1],[90,2]])*([reg.scheme]=='Redevelopment 33(x)' ? 0.5 : 1) : step([un.carpet],[[0,0.5],[45,1],[75,1.5],[100,2]])",
+   "confidence": "high",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "DCPR 44(1) Table 21 residential; proviso for 33(x) redevelopment"
+    }
+   ]
+  },
+  {
+   "id": "reg.visitor_pct",
+   "label": "Visitor parking share",
+   "scale": "regulation",
+   "group": "Parking",
+   "kind": "derived",
+   "unit": "",
+   "desc": "Visitor parking on top of the resident requirement. Mumbai DCPR 44: 25% (min. one). TN: 10% assumed.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.code]=='DCPR-2034' ? 0.25 : 0.1",
+   "confidence": "high",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "DCPR 44: visitors 25% of the number stipulated, min. one"
+    }
+   ]
+  },
+  {
+   "id": "reg.min_hab_area",
+   "label": "Min habitable room area",
+   "scale": "regulation",
+   "group": "Room minima",
+   "kind": "input",
+   "unit": "sqm",
+   "desc": "NBC / DCPR: habitable room at least 9.5 sqm.",
+   "status": "active",
+   "source": "domain",
+   "value": 9.5
+  },
+  {
+   "id": "reg.min_hab_width",
+   "label": "Min habitable room width",
+   "scale": "regulation",
+   "group": "Room minima",
+   "kind": "input",
+   "unit": "m",
+   "desc": "NBC / DCPR: minimum width 2.4 m.",
+   "status": "active",
+   "source": "domain",
+   "value": 2.4
+  },
+  {
+   "id": "reg.min_kitchen",
+   "label": "Min kitchen area",
+   "scale": "regulation",
+   "group": "Room minima",
+   "kind": "input",
+   "unit": "sqm",
+   "desc": "NBC: kitchen at least 5.0 sqm.",
+   "status": "active",
+   "source": "domain",
+   "value": 5.0
+  },
+  {
+   "id": "reg.min_toilet_w",
+   "label": "Min bathroom width",
+   "scale": "regulation",
+   "group": "Room minima",
+   "kind": "input",
+   "unit": "m",
+   "desc": "NBC: bathroom min width 1.2 m.",
+   "status": "active",
+   "source": "domain",
+   "value": 1.2
+  },
+  {
+   "id": "reg.max_room_depth",
+   "label": "Max room depth from window",
+   "scale": "regulation",
+   "group": "Room minima",
+   "kind": "input",
+   "unit": "m",
+   "desc": "Light & ventilation: no part of a habitable room more than ~7.5 m from an external window.",
+   "status": "active",
+   "source": "domain",
+   "value": 7.5
+  },
+  {
+   "id": "rm.living.w",
+   "label": "Living width",
+   "scale": "room",
+   "group": "Living",
+   "kind": "input",
+   "unit": "m",
+   "desc": "Façade width of the living room; part of the unit frontage.",
+   "status": "active",
+   "source": "domain",
+   "value": 3.6,
+   "min": 3.0,
+   "max": 6.0,
+   "evidence": [
+    {
+     "project": "bandra-gridsel",
+     "note": "LIVING 5.15 x 4.5 m (1456 sqft unit)"
+    },
+    {
+     "project": "merwanbaug",
+     "note": "Living/Dining 3.60 x 6.47 m"
+    }
+   ]
+  },
+  {
+   "id": "rm.living.d",
+   "label": "Living depth",
+   "scale": "room",
+   "group": "Living",
+   "kind": "input",
+   "unit": "m",
+   "desc": "Depth into the plan; limited by daylight.",
+   "status": "active",
+   "source": "domain",
+   "value": 5.4,
+   "min": 3.6,
+   "max": 8.0
+  },
+  {
+   "id": "rm.living.area",
+   "label": "Living area",
+   "scale": "room",
+   "group": "Living",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[rm.living.w]*[rm.living.d]"
+  },
+  {
+   "id": "rm.dining.area",
+   "label": "Dining area",
+   "scale": "room",
+   "group": "Living",
+   "kind": "input",
+   "unit": "sqm",
+   "desc": "Often merged with living (LIVING CUM DINING 22'11\" x 14'9\" in NH5 villas).",
+   "status": "active",
+   "source": "domain",
+   "value": 9.0
+  },
+  {
+   "id": "rm.foyer.area",
+   "label": "Foyer + passage",
+   "scale": "room",
+   "group": "Living",
+   "kind": "input",
+   "unit": "sqm",
+   "desc": "Entry foyer and internal passage. Merwanbaug and Bandra both have a foyer of ~3.6 x 2.45 m.",
+   "status": "active",
+   "source": "domain",
+   "value": 7.0,
+   "evidence": [
+    {
+     "project": "bandra-gridsel",
+     "note": "FOYER 3.60 x 2.45 m"
+    },
+    {
+     "project": "merwanbaug",
+     "note": "Foyer in each unit type"
+    }
+   ]
+  },
+  {
+   "id": "rm.mbr.w",
+   "label": "Master bedroom width",
+   "scale": "room",
+   "group": "Bedrooms",
+   "kind": "input",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 3.6,
+   "min": 2.4,
+   "max": 5.5
+  },
+  {
+   "id": "rm.mbr.d",
+   "label": "Master bedroom depth",
+   "scale": "room",
+   "group": "Bedrooms",
+   "kind": "input",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 4.2,
+   "min": 2.7,
+   "max": 6.0
+  },
+  {
+   "id": "rm.mbr.area",
+   "label": "Master bedroom area",
+   "scale": "room",
+   "group": "Bedrooms",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[rm.mbr.w]*[rm.mbr.d]"
+  },
+  {
+   "id": "rm.bed2.w",
+   "label": "Bedroom 2 width",
+   "scale": "room",
+   "group": "Bedrooms",
+   "kind": "input",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 3.3,
+   "min": 2.4,
+   "max": 5.0,
+   "evidence": [
+    {
+     "project": "bandra-gridsel",
+     "note": "BEDROOM 3.45 x 3.80 m and 3.75 x 3.50 m"
+    }
+   ]
+  },
+  {
+   "id": "rm.bed2.d",
+   "label": "Bedroom 2 depth",
+   "scale": "room",
+   "group": "Bedrooms",
+   "kind": "input",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 3.6,
+   "min": 2.7,
+   "max": 5.0
+  },
+  {
+   "id": "rm.bed2.area",
+   "label": "Bedroom 2 area",
+   "scale": "room",
+   "group": "Bedrooms",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[rm.bed2.w]*[rm.bed2.d]"
+  },
+  {
+   "id": "rm.bed3.area",
+   "label": "Bedroom 3 area",
+   "scale": "room",
+   "group": "Bedrooms",
+   "kind": "input",
+   "unit": "sqm",
+   "desc": "Third bedroom (0 for a 2BHK).",
+   "status": "active",
+   "source": "domain",
+   "value": 10.8
+  },
+  {
+   "id": "rm.kitchen.w",
+   "label": "Kitchen width",
+   "scale": "room",
+   "group": "Service",
+   "kind": "input",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 2.7,
+   "min": 1.8,
+   "max": 4.5,
+   "evidence": [
+    {
+     "project": "bandra-gridsel",
+     "note": "KITCHEN 3.3 x 2.85 m + UTILITY 1.35 x 2.85 m"
+    }
+   ]
+  },
+  {
+   "id": "rm.kitchen.d",
+   "label": "Kitchen depth",
+   "scale": "room",
+   "group": "Service",
+   "kind": "input",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 3.0,
+   "min": 2.1,
+   "max": 5.0
+  },
+  {
+   "id": "rm.kitchen.area",
+   "label": "Kitchen area",
+   "scale": "room",
+   "group": "Service",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[rm.kitchen.w]*[rm.kitchen.d]"
+  },
+  {
+   "id": "rm.utility.area",
+   "label": "Utility area",
+   "scale": "room",
+   "group": "Service",
+   "kind": "input",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 3.0
+  },
+  {
+   "id": "rm.toilet.n",
+   "label": "Number of toilets",
+   "scale": "room",
+   "group": "Service",
+   "kind": "input",
+   "unit": "nos",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 3,
+   "min": 1,
+   "max": 6
+  },
+  {
+   "id": "rm.toilet.w",
+   "label": "Toilet width",
+   "scale": "room",
+   "group": "Service",
+   "kind": "input",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 1.82,
+   "min": 1.0,
+   "max": 2.5,
+   "evidence": [
+    {
+     "project": "bandra-gridsel",
+     "note": "TOILET 1.5 x 2.4 m"
+    },
+    {
+     "project": "merwanbaug",
+     "note": "Toilet 1.50 x 2.40 m (4'11\" x 7'10\") x26"
+    },
+    {
+     "project": "p136b",
+     "note": "Toilets 2.43 x 1.82, 2.81 x 1.80, 3.92 x 1.80 m; WCs 1.20 x 1.56 m."
+    }
+   ]
+  },
+  {
+   "id": "rm.toilet.d",
+   "label": "Toilet depth",
+   "scale": "room",
+   "group": "Service",
+   "kind": "input",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 2.43,
+   "min": 1.5,
+   "max": 3.5,
+   "evidence": [
+    {
+     "project": "p136b",
+     "note": "Toilet 2.43 x 1.82 m (the most frequent size, 9 of 26)."
+    }
+   ]
+  },
+  {
+   "id": "rm.toilet.area",
+   "label": "Toilets total",
+   "scale": "room",
+   "group": "Service",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[rm.toilet.n]*[rm.toilet.w]*[rm.toilet.d]"
+  },
+  {
+   "id": "rm.balcony.d",
+   "label": "Balcony depth",
+   "scale": "room",
+   "group": "Outdoor",
+   "kind": "input",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 1.6,
+   "min": 0,
+   "max": 3.0,
+   "evidence": [
+    {
+     "project": "bandra-gridsel",
+     "note": "BALCONY 1.70 x 4.50 m, 1.40 x 3.50 m"
+    },
+    {
+     "project": "nh5",
+     "note": "6' wide balconies (1.83 m) on villas"
+    },
+    {
+     "project": "p136b",
+     "note": "Balconies 1.70 x 1.60 m (7 of them), one 1.80 x 1.70 m."
+    }
+   ]
+  },
+  {
+   "id": "rm.balcony.l",
+   "label": "Balcony length",
+   "scale": "room",
+   "group": "Outdoor",
+   "kind": "input",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 1.7,
+   "min": 0,
+   "max": 12,
+   "evidence": [
+    {
+     "project": "p136b",
+     "note": "Balconies 1.70 x 1.60 m."
+    }
+   ]
+  },
+  {
+   "id": "ck.rm_area",
+   "label": "Bedrooms meet min area",
+   "scale": "room",
+   "group": "Room checks",
+   "kind": "check",
+   "unit": "sqm",
+   "desc": "Margin of the smallest bedroom over the minimum habitable area (>= 0 passes).",
+   "status": "active",
+   "source": "domain",
+   "formula": "min([rm.mbr.area],[rm.bed2.area],[rm.bed3.area]>0?[rm.bed3.area]:99)-[reg.min_hab_area]"
+  },
+  {
+   "id": "ck.rm_width",
+   "label": "Rooms meet min width",
+   "scale": "room",
+   "group": "Room checks",
+   "kind": "check",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "min([rm.living.w],[rm.mbr.w],[rm.bed2.w])-[reg.min_hab_width]"
+  },
+  {
+   "id": "ck.rm_kitchen",
+   "label": "Kitchen meets min area",
+   "scale": "room",
+   "group": "Room checks",
+   "kind": "check",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[rm.kitchen.area]-[reg.min_kitchen]"
+  },
+  {
+   "id": "ck.rm_toilet",
+   "label": "Toilets meet min width",
+   "scale": "room",
+   "group": "Room checks",
+   "kind": "check",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[rm.toilet.w]-[reg.min_toilet_w]"
+  },
+  {
+   "id": "ck.rm_depth",
+   "label": "Living lit from façade",
+   "scale": "room",
+   "group": "Room checks",
+   "kind": "check",
+   "unit": "m",
+   "desc": "Deep living rooms lose daylight; over ~7.5 m the room needs a second window or the plan must be re-cut.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.max_room_depth]-[rm.living.d]"
+  },
+  {
+   "id": "un.typology",
+   "label": "Unit typology",
+   "scale": "unit",
+   "group": "Typology",
+   "kind": "decision",
+   "unit": "",
+   "desc": "Sets the room programme. The data spans studios (325 sqft, Khar), rehab units (370-375 sqft), 2BHK 600-1010, 3BHK 983-1675 sqft, luxury villas.",
+   "status": "active",
+   "source": "domain",
+   "value": "3BHK",
+   "options": [
+    "1RK/Studio",
+    "1BHK",
+    "2BHK",
+    "2.5BHK",
+    "3BHK",
+    "3.5BHK",
+    "4BHK"
+   ],
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "Tower blocks T1-983, T1-1107, T2-1214, T3-1357, T4-1471 (sqft 3BHK)"
+    },
+    {
+     "project": "lokhandwala",
+     "note": "600/650/775 2BHK, 840-930 2.5BHK, 1050-1750 3BHK"
+    },
+    {
+     "project": "khar-design",
+     "note": "studio-325, studio-1bhk-415, 1bhk-430/470"
+    }
+   ]
+  },
+  {
+   "id": "un.rooms",
+   "label": "Sum of room areas",
+   "scale": "unit",
+   "group": "Areas",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "Sum of room floor areas (clear, wall-to-wall).",
+   "status": "active",
+   "source": "domain",
+   "formula": "[rm.living.area]+[rm.dining.area]+[rm.foyer.area]+[rm.mbr.area]+[rm.bed2.area]+[rm.bed3.area]+[rm.kitchen.area]+[rm.utility.area]+[rm.toilet.area]"
+  },
+  {
+   "id": "un.edit_mode",
+   "label": "When a room changes…",
+   "scale": "unit",
+   "group": "Edit mode",
+   "kind": "decision",
+   "unit": "",
+   "desc": "PIVOT's first decision on any room edit: let the unit grow (and cascade to plate, towers, masterplan) or keep the unit envelope and take the area from neighbouring rooms.",
+   "status": "active",
+   "source": "drawing",
+   "value": "Absorb inside the unit",
+   "options": [
+    "Grow the unit",
+    "Absorb inside the unit"
+   ],
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "2BHK 1010 sqft drawn twice at the same area: living 3.40 -> 3.60 m wide while bedroom-2, kitchen and staff room each narrow 0.15 m"
+    },
+    {
+     "project": "silversky",
+     "note": "OPTION1 -> 1A: units +6.4% absorbed inside identical 29.76 x 90.35 m blocks by eating internal voids"
+    },
+    {
+     "project": "p136b",
+     "note": "Flats are approved at their RERA carpet; room edits re-balance inside it."
+    }
+   ]
+  },
+  {
+   "id": "un.net_locked",
+   "label": "Locked unit net area",
+   "scale": "unit",
+   "group": "Edit mode",
+   "kind": "input",
+   "unit": "sqm",
+   "desc": "The room total the unit is held at in \"absorb\" mode (the area as last approved).",
+   "status": "active",
+   "source": "domain",
+   "value": 345.84,
+   "evidence": [
+    {
+     "project": "p136b",
+     "note": "RERA carpet 373.28-401.58 sqm, mean 390.8 sqm = 345.84 sqm net x 1.13 internal walls."
+    }
+   ]
+  },
+  {
+   "id": "un.net",
+   "label": "Net room area",
+   "scale": "unit",
+   "group": "Areas",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[un.edit_mode]=='Absorb inside the unit' ? [un.net_locked] : [un.rooms]"
+  },
+  {
+   "id": "un.absorb_need",
+   "label": "Area neighbours must give up",
+   "scale": "unit",
+   "group": "Edit mode",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "max(0,[un.rooms]-[un.net_locked])"
+  },
+  {
+   "id": "un.absorb_slack",
+   "label": "Spare area in neighbouring rooms",
+   "scale": "unit",
+   "group": "Edit mode",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "How much the other rooms can shrink before they hit their minimum sizes.",
+   "status": "active",
+   "source": "domain",
+   "formula": "max(0,[rm.bed2.area]-[reg.min_hab_area])+max(0,[rm.bed3.area]-[reg.min_hab_area])+max(0,[rm.kitchen.area]-[reg.min_kitchen])+max(0,[rm.dining.area]-6)+max(0,[rm.foyer.area]-4)"
+  },
+  {
+   "id": "ck.absorb",
+   "label": "Edit can be absorbed",
+   "scale": "unit",
+   "group": "Unit checks",
+   "kind": "check",
+   "unit": "sqm",
+   "desc": "In absorb mode: fails when the neighbouring rooms cannot give up enough area without breaking minimums, so the unit has to grow after all.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[un.edit_mode]=='Absorb inside the unit' ? [un.absorb_slack]-[un.absorb_need] : 0"
+  },
+  {
+   "id": "un.iwf",
+   "label": "Internal wall factor",
+   "scale": "unit",
+   "group": "Areas",
+   "kind": "input",
+   "unit": "",
+   "desc": "Stated unit area = room areas x (1 + factor). Merwanbaug rooms add up to 86-89% of the stated (RERA) area, i.e. a factor of 0.12-0.16 (walls, passages, ledges counted in the label).",
+   "status": "active",
+   "source": "drawing",
+   "value": 0.13,
+   "min": 0.03,
+   "max": 0.2,
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "Listed rooms cover ~86-89% of the stated unit area"
+    }
+   ]
+  },
+  {
+   "id": "un.carpet",
+   "label": "RERA carpet area",
+   "scale": "unit",
+   "group": "Areas",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "Carpet area as sold under RERA (excludes external walls, shafts, balconies).",
+   "status": "active",
+   "source": "domain",
+   "formula": "[un.net]*(1+[un.iwf])",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "\"RERA AREA - 1675 SQ FT\" and 1627 sqft labels"
+    },
+    {
+     "project": "merwanbaug",
+     "note": "RERA 700 / 895 / 900 / 1270 sqft"
+    },
+    {
+     "project": "p136b",
+     "note": "RERA carpet per flat: 373.28 / 375.80 / 393.39 / 394.46 / 398.34 / 398.50 / 401.58 sqm (4,018-4,323 sqft)."
+    }
+   ]
+  },
+  {
+   "id": "un.carpet_sqft",
+   "label": "RERA carpet (sqft)",
+   "scale": "unit",
+   "group": "Areas",
+   "kind": "derived",
+   "unit": "sqft",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "sqft([un.carpet])"
+  },
+  {
+   "id": "un.balcony",
+   "label": "Balcony area",
+   "scale": "unit",
+   "group": "Areas",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[rm.balcony.d]*[rm.balcony.l]"
+  },
+  {
+   "id": "un.ewf",
+   "label": "External wall + shaft factor",
+   "scale": "unit",
+   "group": "Areas",
+   "kind": "input",
+   "unit": "",
+   "desc": "Extra construction area for the unit's share of external walls, ducts and AC ledges.",
+   "status": "active",
+   "source": "domain",
+   "value": 0.1,
+   "min": 0.05,
+   "max": 0.2
+  },
+  {
+   "id": "un.bua",
+   "label": "Unit built-up (construction)",
+   "scale": "unit",
+   "group": "Areas",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "([un.carpet]+[un.balcony])*(1+[un.ewf])"
+  },
+  {
+   "id": "un.fsi_ratio",
+   "label": "FSI area / carpet",
+   "scale": "unit",
+   "group": "Areas",
+   "kind": "input",
+   "unit": "",
+   "desc": "How much FSI each sqm of carpet consumes. Lokhandwala floor statements give 1.128, 1.145, 1.166.",
+   "status": "active",
+   "source": "domain",
+   "value": 1.13,
+   "min": 1.0,
+   "max": 1.4,
+   "evidence": [
+    {
+     "project": "lokhandwala",
+     "note": "Carpet 7110 / FSI 8021 / Construction 9701 sqft; 6510/7453/9233; 5725/6675/8455."
+    }
+   ]
+  },
+  {
+   "id": "un.fsi",
+   "label": "Unit FSI area",
+   "scale": "unit",
+   "group": "Areas",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[un.carpet]*[un.fsi_ratio]"
+  },
+  {
+   "id": "un.frontage_locked",
+   "label": "Locked unit frontage",
+   "scale": "unit",
+   "group": "Edit mode",
+   "kind": "input",
+   "unit": "m",
+   "desc": "Façade length held in \"absorb\" mode.",
+   "status": "active",
+   "source": "domain",
+   "value": 69.8,
+   "evidence": [
+    {
+     "project": "p136b",
+     "note": "Flat facade measured on the drawn typical floors: 63.7-72.8 m, median 69.8 m (the flat wraps the core on three sides)."
+    }
+   ]
+  },
+  {
+   "id": "un.frontage",
+   "label": "Unit frontage",
+   "scale": "unit",
+   "group": "Geometry",
+   "kind": "derived",
+   "unit": "m",
+   "desc": "Façade length the unit needs: living + master + bedroom 2 on the outside wall, plus walls. Wider rooms = longer façade = bigger floorplate perimeter.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[un.edit_mode]=='Absorb inside the unit' ? [un.frontage_locked] : [rm.living.w]+[rm.mbr.w]+[rm.bed2.w]+0.9"
+  },
+  {
+   "id": "un.grow",
+   "label": "How the unit grows",
+   "scale": "unit",
+   "group": "Geometry",
+   "kind": "decision",
+   "unit": "",
+   "desc": "SilverSky end-wing units hold a 15.0 m frontage and get deeper (7.76 -> 10.01 m from 1107 to 1471 sqft); side-wing units hold an 11.80 m depth and get wider (11.03 -> 13.42 m). Depth growth pushes the tower outward across the row; width growth lengthens the wing along it.",
+   "status": "active",
+   "source": "drawing",
+   "value": "Mixed",
+   "options": [
+    "In depth (fixed frontage)",
+    "In width (fixed depth)",
+    "Mixed"
+   ],
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "End units 15.00 x 7.76 / 8.46 / 9.31 / 10.01 m; side units 11.03 / 11.42 / 12.22 / 13.42 x 11.80 m"
+    }
+   ]
+  },
+  {
+   "id": "un.depth",
+   "label": "Unit depth",
+   "scale": "unit",
+   "group": "Geometry",
+   "kind": "derived",
+   "unit": "m",
+   "desc": "Average depth from façade to corridor. Deep units get dark cores and push the corridor (and the core) inward.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[un.bua]/[un.frontage]"
+  },
+  {
+   "id": "ck.un_depth",
+   "label": "Unit depth within daylight limit",
+   "scale": "unit",
+   "group": "Unit checks",
+   "kind": "check",
+   "unit": "m",
+   "desc": "Design rule: residential units deeper than ~13 m from façade lose daylight and cross-ventilation.",
+   "status": "active",
+   "source": "domain",
+   "formula": "13-[un.depth]"
+  },
+  {
+   "id": "un.parking",
+   "label": "Cars needed per unit",
+   "scale": "unit",
+   "group": "Parking",
+   "kind": "derived",
+   "unit": "ECS",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.park_per_unit]*(1+[reg.visitor_pct])"
+  },
+  {
+   "id": "fp.config",
+   "label": "Tower configuration",
+   "scale": "floorplate",
+   "group": "Configuration",
+   "kind": "decision",
+   "unit": "",
+   "desc": "How units cluster around the core. SilverSky towers are pinwheels of 8 units on twin cores; \"single tower\" vs \"combined tower\" and \"6 units linear\" studies also exist.",
+   "status": "active",
+   "source": "domain",
+   "value": "Single flat around core (one per floor)",
+   "options": [
+    "Single flat around core (one per floor)",
+    "Pinwheel / cruciform",
+    "Linear double-loaded",
+    "Point block (4 around core)",
+    "Combined tower (2 wings)"
+   ],
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "Blocks \"single tower\", \"6 units linear\", \"building block typical\"; notes \"Single Tower\" vs \"Combined tower\"."
+    }
+   ]
+  },
+  {
+   "id": "fp.upf",
+   "label": "Units per floor",
+   "scale": "floorplate",
+   "group": "Configuration",
+   "kind": "input",
+   "unit": "units",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 1,
+   "min": 2,
+   "max": 16,
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "Every SilverSky tower: 6 units per floor (4 side + 2 end units in cruciform packages; 6 in linear Sept towers), 24 per floor on site"
+    },
+    {
+     "project": "p136b",
+     "note": "One flat per floor wrapping the core (2nd-13th floors)."
+    }
+   ]
+  },
+  {
+   "id": "fp.core_type",
+   "label": "Core type",
+   "scale": "floorplate",
+   "group": "Configuration",
+   "kind": "decision",
+   "unit": "",
+   "desc": "Sept linear towers used two cores (A: 3 passenger + fire lift + stair; B: 3 passenger + service lift + stair). Oct cruciform towers use one fixed 5.80 x 23.30 m core that does not change with unit size.",
+   "status": "active",
+   "source": "domain",
+   "value": "Single core",
+   "options": [
+    "Single core",
+    "Twin cores"
+   ],
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "CORE REDESIGNED block 5.80 x 23.30 m in packages; core A + core B in linear towers"
+    }
+   ]
+  },
+  {
+   "id": "fp.cores",
+   "label": "Cores per tower",
+   "scale": "floorplate",
+   "group": "Core",
+   "kind": "derived",
+   "unit": "nos",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.core_type]=='Twin cores' ? 2 : 1"
+  },
+  {
+   "id": "fp.lift_extra",
+   "label": "Extra lifts (beyond the standard)",
+   "scale": "floorplate",
+   "group": "Core",
+   "kind": "input",
+   "unit": "nos",
+   "desc": "Add lifts for luxury service levels, or remove them for value housing.",
+   "status": "active",
+   "source": "domain",
+   "value": 0,
+   "min": -4,
+   "max": 8
+  },
+  {
+   "id": "fp.lifts",
+   "label": "Lifts per tower",
+   "scale": "floorplate",
+   "group": "Core",
+   "kind": "derived",
+   "unit": "nos",
+   "desc": "This architect's standard: one passenger lift per unit on the floor, plus a service lift and a fire lift (6 units -> 8 lifts, 7 units -> 9). Above 70 m in Mumbai one more passenger lift (Bandra).",
+   "status": "active",
+   "source": "drawing",
+   "formula": "[fp.upf]+2+[fp.lift_extra]+([reg.code]=='DCPR-2034' && [fp.height]>[reg.h_70] ? 1 : 0)",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "8 lifts per 6-unit tower (6 passenger + service 3.1 x 2.5 + fire 2.3 x 2.3)"
+    },
+    {
+     "project": "lokhandwala",
+     "note": "6 units/floor -> 8 lifts, 7 units/floor -> 9 lifts"
+    },
+    {
+     "project": "bandra",
+     "note": "Above-70 m scheme adds a passenger lift"
+    },
+    {
+     "project": "p136b",
+     "note": "Three passenger lifts (LIFT(P)) on every typical floor = 1 unit per floor + 2."
+    }
+   ]
+  },
+  {
+   "id": "fp.lifts_core",
+   "label": "Lifts per core",
+   "scale": "floorplate",
+   "group": "Core",
+   "kind": "derived",
+   "unit": "nos",
+   "desc": "Standard core block: passenger lift 2.6x2.7, passenger lift 2.3x2.7, service lift 3.1x2.5 and a 2.3x2.3 fire lift.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.lifts]/[fp.cores]",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "PASSENGER LIFT1 2.60X2.7M, LIFT2 2.3X2.7M, SERVICE LIFT 3.10X2.50M, FIRE LIFT 2.30X2.30M, FIRE LOBBY 2.60X2.25M"
+    },
+    {
+     "project": "lokhandwala",
+     "note": "Same core block reused in every Lokhandwala tower"
+    }
+   ]
+  },
+  {
+   "id": "fp.stairs",
+   "label": "Staircases per tower",
+   "scale": "floorplate",
+   "group": "Core",
+   "kind": "derived",
+   "unit": "nos",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "max([reg.stairs_req],[fp.cores])",
+   "evidence": [
+    {
+     "project": "p136b",
+     "note": "Two staircases in the core plus an external fire staircase by the parking tower."
+    }
+   ]
+  },
+  {
+   "id": "fp.risers",
+   "label": "Risers per floor",
+   "scale": "floorplate",
+   "group": "Core",
+   "kind": "derived",
+   "unit": "nos",
+   "desc": "Constant 150 mm risers: 22 for 3.3 m, 24 for 3.6 m, 28 for 4.2 m. Taller floors = longer flights = bigger stair enclosure.",
+   "status": "active",
+   "source": "drawing",
+   "formula": "ceil(round([fp.f2f]/0.15,6))",
+   "evidence": [
+    {
+     "project": "bandra",
+     "note": "\"22 steps for 3.3M\", \"24 steps for 3.6M\", \"28 steps for 4.2M\""
+    }
+   ]
+  },
+  {
+   "id": "fp.stair_each",
+   "label": "Area per staircase",
+   "scale": "floorplate",
+   "group": "Core",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "Two flights of risers/2 treads at 250 mm plus landings, ~2.8 m wide. Mumbai towers above 70 m get larger stair enclosures (Bandra core 95.3 -> 124.3 sqm with one extra lift).",
+   "status": "active",
+   "source": "drawing",
+   "formula": "([fp.risers]/2*0.25+3.0)*2.8*([reg.code]=='DCPR-2034' && [fp.height]>[reg.h_70] ? 1.55 : 1)",
+   "evidence": [
+    {
+     "project": "bandra",
+     "note": "Core 95.3 sqm (G+19, 67.2 m) -> 124.3 sqm (G+31, 106.8 m); net plate 231 -> 202 sqm (-12.6%)"
+    }
+   ]
+  },
+  {
+   "id": "fp.core_area",
+   "label": "Core area per floor",
+   "scale": "floorplate",
+   "group": "Core",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "Lifts (~7.5 sqm each incl. walls), lobby + shafts (~35 sqm per core), stairs, fire lobby. ~133 sqm for SilverSky's single core (drawn 5.80 x 23.30 = 135 sqm); with its corridor ~177 sqm, matching Lokhandwala's constant common block of 165-176 sqm per core.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.lifts]*7.5+[fp.cores]*35+[fp.stairs]*[fp.stair_each]+([reg.fire_lift_req]?6:0)",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "Core fixed at 5.80 x 23.30 m across T1-T4 while unit sizes change"
+    },
+    {
+     "project": "lokhandwala",
+     "note": "Construction = FSI area + a constant common block per core: 165.33 sqm (8 lifts), 176.06 (9 lifts), 156.1 (shorter corridor)"
+    }
+   ]
+  },
+  {
+   "id": "fp.units_per_lift",
+   "label": "Units served per lift",
+   "scale": "floorplate",
+   "group": "Core",
+   "kind": "derived",
+   "unit": "units",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.tower_units]/[fp.lifts]"
+  },
+  {
+   "id": "ck.lifts",
+   "label": "Lift service level",
+   "scale": "floorplate",
+   "group": "Floorplate checks",
+   "kind": "check",
+   "unit": "units",
+   "desc": "More units per floor or more floors with the same core overloads the lifts; the fix is a bigger core, which eats efficiency.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.units_per_lift_max]-[fp.units_per_lift]"
+  },
+  {
+   "id": "fp.corr_w",
+   "label": "Corridor width",
+   "scale": "floorplate",
+   "group": "Circulation",
+   "kind": "input",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 2.55,
+   "min": 1.5,
+   "max": 3.0,
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "\"PASSAGE 2.55M WIDE\" in the core block"
+    },
+    {
+     "project": "khar-hospital",
+     "note": "Ward corridor 2.55 m"
+    }
+   ]
+  },
+  {
+   "id": "fp.corr_len",
+   "label": "Corridor length",
+   "scale": "floorplate",
+   "group": "Circulation",
+   "kind": "derived",
+   "unit": "m",
+   "desc": "Corridor needed to reach every front door: half the frontage for a double-loaded slab, much less for pinwheels and point blocks.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.upf]*[un.frontage]*pick([fp.config],{'Single flat around core (one per floor)':0.1,'Pinwheel / cruciform':0.25,'Linear double-loaded':0.5,'Point block (4 around core)':0.12,'Combined tower (2 wings)':0.4},0.3)"
+  },
+  {
+   "id": "fp.corr_area",
+   "label": "Corridor area",
+   "scale": "floorplate",
+   "group": "Circulation",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.corr_w]*[fp.corr_len]",
+   "evidence": [
+    {
+     "project": "p136b",
+     "note": "Typical-floor passage 5.28 sqm (lift lobby only); 19-22 sqm on the floors with a rehab unit."
+    }
+   ]
+  },
+  {
+   "id": "fp.carpet",
+   "label": "Carpet per floor",
+   "scale": "floorplate",
+   "group": "Areas",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.upf]*[un.carpet]"
+  },
+  {
+   "id": "fp.bua",
+   "label": "Construction area per floor",
+   "scale": "floorplate",
+   "group": "Areas",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.upf]*[un.bua]+[fp.core_area]+[fp.corr_area]"
+  },
+  {
+   "id": "fp.common_fsi",
+   "label": "Share of core counted in FSI",
+   "scale": "floorplate",
+   "group": "Areas",
+   "kind": "input",
+   "unit": "",
+   "desc": "Share of stair/lift/lobby area that counts as FSI. Mumbai lets it go free on premium; set to 1 where your code counts it (verify for TN: with 0 the SilverSky scheme sits at FSI ~2.7 of 3.0).",
+   "status": "active",
+   "source": "domain",
+   "value": 0,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "id": "fp.fsi",
+   "label": "FSI area per floor",
+   "scale": "floorplate",
+   "group": "Areas",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.upf]*[un.fsi]+[fp.common_fsi]*([fp.core_area]+[fp.corr_area])"
+  },
+  {
+   "id": "fp.eff",
+   "label": "Plate efficiency (carpet / construction)",
+   "scale": "floorplate",
+   "group": "Areas",
+   "kind": "derived",
+   "unit": "",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.carpet]/[fp.bua]",
+   "evidence": [
+    {
+     "project": "lokhandwala",
+     "note": "7110/9701 = 0.733, 6510/9233 = 0.705, 5725/8455 = 0.677"
+    }
+   ]
+  },
+  {
+   "id": "ck.eff",
+   "label": "Efficiency target met",
+   "scale": "floorplate",
+   "group": "Floorplate checks",
+   "kind": "check",
+   "unit": "",
+   "desc": "Below ~0.65 carpet/construction the plate stops paying for itself (Lokhandwala options range 0.68-0.73; SilverSky cruciform ~0.68).",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.eff]-0.65"
+  },
+  {
+   "id": "fp.fill",
+   "label": "Footprint fill of bounding box",
+   "scale": "floorplate",
+   "group": "Geometry",
+   "kind": "derived",
+   "unit": "",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "pick([fp.config],{'Single flat around core (one per floor)':0.85,'Pinwheel / cruciform':0.72,'Linear double-loaded':0.9,'Point block (4 around core)':0.8,'Combined tower (2 wings)':0.75},0.75)",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "Cruciform T1 874.6 sqm in a 29.65 x 40.61 m box (0.73); T4 1,053.9 sqm in 34.44 x 45.11 m (0.68)"
+    }
+   ]
+  },
+  {
+   "id": "fp.aspect",
+   "label": "Footprint aspect (L/W)",
+   "scale": "floorplate",
+   "group": "Geometry",
+   "kind": "derived",
+   "unit": "",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "pick([fp.config],{'Single flat around core (one per floor)':1.08,'Pinwheel / cruciform':1.37,'Linear double-loaded':1.55,'Point block (4 around core)':1.1,'Combined tower (2 wings)':3.04},1.5)",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "Cruciform 40.6 x 29.7 m (1.37); single linear 46.07 x 29.76 m (1.55); combined block 90.35 x 29.76 m (3.04)"
+    }
+   ]
+  },
+  {
+   "id": "fp.L",
+   "label": "Footprint length",
+   "scale": "floorplate",
+   "group": "Geometry",
+   "kind": "derived",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "sqrt([fp.bua]/[fp.fill]*[fp.aspect])"
+  },
+  {
+   "id": "fp.W",
+   "label": "Footprint width",
+   "scale": "floorplate",
+   "group": "Geometry",
+   "kind": "derived",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.L]/[fp.aspect]"
+  },
+  {
+   "id": "fp.floors",
+   "label": "Typical floors",
+   "scale": "floorplate",
+   "group": "Vertical",
+   "kind": "input",
+   "unit": "floors",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 13,
+   "min": 1,
+   "max": 80,
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "66 m at 3.1 m F-F and 70 m at 3.3 m F-F for the same storey count (~20-21 storeys incl. ground, podium, E-deck)"
+    },
+    {
+     "project": "bandra",
+     "note": "3B + G + 19; typical floors up to 31st"
+    },
+    {
+     "project": "p136b",
+     "note": "Ground + 13 floors + terrace, OHT and OHT roof."
+    }
+   ]
+  },
+  {
+   "id": "fp.f2f",
+   "label": "Floor-to-floor height",
+   "scale": "floorplate",
+   "group": "Vertical",
+   "kind": "input",
+   "unit": "m",
+   "desc": "Residential 3.0-3.3 m; hospital OT/ICU/imaging floors 4.2 m, wards 3.3 m, service basement 4.8 m.",
+   "status": "active",
+   "source": "domain",
+   "value": 3.1,
+   "min": 2.9,
+   "max": 4.8,
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "3.1 m (Option 1A) vs 3.3 m (Option 1B)"
+    },
+    {
+     "project": "khar-hospital",
+     "note": "F-F 3.30 wards, 4.20 OT/ICU/imaging, 4.80 B1"
+    }
+   ]
+  },
+  {
+   "id": "fp.base_h",
+   "label": "Ground + podium + deck height",
+   "scale": "floorplate",
+   "group": "Vertical",
+   "kind": "input",
+   "unit": "m",
+   "desc": "Non-typical levels below the first residential floor: SilverSky has ground, podium (parking) and an E-deck / clubhouse level.",
+   "status": "active",
+   "source": "domain",
+   "value": 4.5,
+   "min": 0,
+   "max": 30,
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "GROUND / PODIUM / E-DECK LEVEL / TYPICAL FLOOR PLAN sheets"
+    },
+    {
+     "project": "p136b",
+     "note": "Assumed: the set has no section. Ground floor only below the 1st floor (no podium or deck)."
+    }
+   ]
+  },
+  {
+   "id": "fp.height",
+   "label": "Building height",
+   "scale": "floorplate",
+   "group": "Vertical",
+   "kind": "derived",
+   "unit": "m",
+   "desc": "The single most connected quantity: it selects setbacks, building spacing, stairs, refuge floors, fire lifts and height caps.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.base_h]+[fp.floors]*[fp.f2f]"
+  },
+  {
+   "id": "fp.refuge",
+   "label": "Refuge floors",
+   "scale": "floorplate",
+   "group": "Vertical",
+   "kind": "derived",
+   "unit": "nos",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.refuge_req]",
+   "evidence": [
+    {
+     "project": "p136b",
+     "note": "One refuge floor (7th) for G + 13."
+    }
+   ]
+  },
+  {
+   "id": "fp.refuge_area",
+   "label": "Plate lost per refuge floor",
+   "scale": "floorplate",
+   "group": "Vertical",
+   "kind": "input",
+   "unit": "sqm",
+   "desc": "Each refuge floor gives up ~16.3 sqm of plate for a ~14 sqm refuge (Bandra). In the slim Bandra gridsel tower the refuge takes the shaft void beside the stair, so no unit is affected: a good trick to keep.",
+   "status": "active",
+   "source": "drawing",
+   "value": 115.34,
+   "min": 0,
+   "max": 200,
+   "evidence": [
+    {
+     "project": "bandra",
+     "note": "Typical plate 231 / 243.15 sqm vs refuge plate 215 / 226.77 sqm; refuge area 14 sqm"
+    },
+    {
+     "project": "bandra-gridsel",
+     "note": "REFUGE AREA 3 x 3.6 m in the shaft void"
+    },
+    {
+     "project": "p136b",
+     "note": "Refuge on the 7th floor: 115.34 sqm."
+    }
+   ]
+  },
+  {
+   "id": "fp.tower_units",
+   "label": "Units per tower",
+   "scale": "floorplate",
+   "group": "Vertical",
+   "kind": "derived",
+   "unit": "units",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.upf]*[fp.floors]"
+  },
+  {
+   "id": "fp.tower_fsi",
+   "label": "FSI area per tower",
+   "scale": "floorplate",
+   "group": "Vertical",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.fsi]*[fp.floors]-[fp.refuge]*[fp.refuge_area]"
+  },
+  {
+   "id": "fp.tower_bua",
+   "label": "Construction area per tower",
+   "scale": "floorplate",
+   "group": "Vertical",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.bua]*[fp.floors]"
+  },
+  {
+   "id": "ck.height_cap",
+   "label": "Within height cap",
+   "scale": "floorplate",
+   "group": "Floorplate checks",
+   "kind": "check",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.height_cap]-[fp.height]"
+  },
+  {
+   "id": "fp.class",
+   "label": "Height class",
+   "scale": "floorplate",
+   "group": "Vertical",
+   "kind": "derived",
+   "unit": "",
+   "desc": "Crossing a class boundary is a threshold event, not a gradual change: new stairs, refuge, fire systems, setbacks.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.height]>[reg.h_70] ? 'above 70 m' : [fp.height]>[reg.highrise_h] ? 'high-rise' : 'low/mid-rise'"
+  },
+  {
+   "id": "mp.plot_gross",
+   "label": "Plot area (gross)",
+   "scale": "masterplan",
+   "group": "Site",
+   "kind": "input",
+   "unit": "sqm",
+   "desc": "SilverSky FMB survey polygon 17,503.74 sqm (1,88,396 sqft = 78.50 grounds), ~93 x 226 m, tapering SE tail.",
+   "status": "active",
+   "source": "domain",
+   "value": 17504,
+   "min": 500,
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "FMB polygon 17,503.74 sqm; label PLOT AREA 17,504 SQ MTS"
+    }
+   ]
+  },
+  {
+   "id": "mp.road_widen",
+   "label": "Road widening / reservations",
+   "scale": "masterplan",
+   "group": "Site",
+   "kind": "input",
+   "unit": "sqm",
+   "desc": "SilverSky: 356.6 sqm east strip (Sept) / 331.8 sqm north strip (Oct); polygon after widening 17,140.94 sqm. Land surrendered for road widening or a reservation (SilverSky road widening strip; Khar P.G. reservation with 6 m access).",
+   "status": "active",
+   "source": "domain",
+   "value": 363,
+   "min": 0,
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "\"ROAD WIDENING\" strip along the north edge"
+    },
+    {
+     "project": "khar-design",
+     "note": "\"ACCESS FOR P.G. RESERVATION\", demarcation plan"
+    }
+   ]
+  },
+  {
+   "id": "mp.plot_net",
+   "label": "Net plot area",
+   "scale": "masterplan",
+   "group": "Site",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[mp.plot_gross]-[mp.road_widen]"
+  },
+  {
+   "id": "mp.perimeter",
+   "label": "Plot perimeter",
+   "scale": "masterplan",
+   "group": "Site",
+   "kind": "input",
+   "unit": "m",
+   "desc": "Used to estimate the area lost to the setback ring. 590 m reproduces SilverSky measured 8,423 sqm envelope at 13 m.",
+   "status": "active",
+   "source": "domain",
+   "value": 590,
+   "min": 50
+  },
+  {
+   "id": "mp.setback",
+   "label": "Setback provided",
+   "scale": "masterplan",
+   "group": "Buildable envelope",
+   "kind": "input",
+   "unit": "m",
+   "desc": "Distance actually kept from the plot line. If height grows, the required value can overtake it.",
+   "status": "active",
+   "source": "domain",
+   "value": 13,
+   "min": 0,
+   "max": 25,
+   "evidence": [
+    {
+     "project": "p136b",
+     "note": "Building line drawn (_BuildingLine): 23.3 x 25.2 m, 481 sqm."
+    }
+   ]
+  },
+  {
+   "id": "ck.setback",
+   "label": "Setback provided >= required",
+   "scale": "masterplan",
+   "group": "Approval checks",
+   "kind": "check",
+   "unit": "m",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[mp.setback]-[reg.setback_req]"
+  },
+  {
+   "id": "mp.setback_ref",
+   "label": "Setback measured from",
+   "scale": "masterplan",
+   "group": "Buildable envelope",
+   "kind": "decision",
+   "unit": "",
+   "desc": "Measuring the front setback from the road-widened line shifts the whole envelope by the widening depth.",
+   "status": "active",
+   "source": "domain",
+   "value": "Original boundary",
+   "options": [
+    "Original boundary",
+    "Road-widened line"
+   ],
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "OPTION1B -> \"OPTION1B-Revised Setback\": east 14 m re-measured from the widened line, envelope 8,304.7 -> 7,956.2 sqm (-348.5 for a 356.6 sqm strip); tower gap 5.50 -> 2.48 m"
+    }
+   ]
+  },
+  {
+   "id": "mp.buildable",
+   "label": "Buildable area (inside setbacks)",
+   "scale": "masterplan",
+   "group": "Buildable envelope",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "Net plot minus open space minus the setback ring. Bigger setbacks shrink it fast: each metre costs roughly one perimeter of strip.",
+   "status": "active",
+   "source": "domain",
+   "formula": "max(0,[mp.plot_net]-([mp.perimeter]*[mp.setback]-4*[mp.setback]*[mp.setback])-([mp.setback_ref]=='Road-widened line' ? [mp.road_widen] : 0))",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "Measured envelopes: 8,423 sqm at 13 m, 8,240 at 14 m, 7,956 with the revised reference line (48-49% of plot)"
+    }
+   ]
+  },
+  {
+   "id": "mp.units",
+   "label": "Total units",
+   "scale": "masterplan",
+   "group": "Yield",
+   "kind": "derived",
+   "unit": "units",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.tower_units]"
+  },
+  {
+   "id": "mp.fsi_area",
+   "label": "Total FSI area",
+   "scale": "masterplan",
+   "group": "Yield",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.tower_fsi]+[mp.amenity_fsi]"
+  },
+  {
+   "id": "mp.amenity_fsi",
+   "label": "Clubhouse / amenity FSI",
+   "scale": "masterplan",
+   "group": "Yield",
+   "kind": "input",
+   "unit": "sqm",
+   "desc": "Clubhouse, e-deck amenities counted in FSI.",
+   "status": "active",
+   "source": "domain",
+   "value": 141.1,
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "E-DECK / CLUBHOUSE LEVEL with AMENITIES and POOL WITH DECK"
+    },
+    {
+     "project": "p136b",
+     "note": "Ground-floor amenities: consumer market 106.2, vegetable vendor 14.01, tailor 11.31, library 9.59 sqm."
+    }
+   ]
+  },
+  {
+   "id": "mp.fsi_base_area",
+   "label": "Plot area FSI is computed on",
+   "scale": "masterplan",
+   "group": "Yield",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.fsi_gross] ? [mp.plot_gross] : [mp.plot_net]"
+  },
+  {
+   "id": "mp.fsi",
+   "label": "FSI consumed",
+   "scale": "masterplan",
+   "group": "Yield",
+   "kind": "derived",
+   "unit": "",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[mp.fsi_area]/[mp.fsi_base_area]"
+  },
+  {
+   "id": "ck.fsi",
+   "label": "FSI within permissible",
+   "scale": "masterplan",
+   "group": "Approval checks",
+   "kind": "check",
+   "unit": "",
+   "desc": "The governing yield constraint. Unused FSI is lost value; excess must be removed by cutting floors, units or area.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.fsi_perm]-[mp.fsi]"
+  },
+  {
+   "id": "mp.fsi_left",
+   "label": "FSI headroom",
+   "scale": "masterplan",
+   "group": "Yield",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "Positive = area still available to build (more floors or bigger units); negative = over the limit.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.fsi_perm]*[mp.fsi_base_area]-[mp.fsi_area]"
+  },
+  {
+   "id": "mp.bua",
+   "label": "Total construction area",
+   "scale": "masterplan",
+   "group": "Yield",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[fp.tower_bua]"
+  },
+  {
+   "id": "mp.members",
+   "label": "Existing members to rehouse",
+   "scale": "masterplan",
+   "group": "Redevelopment",
+   "kind": "input",
+   "unit": "units",
+   "desc": "Society members who get a new unit free in a redevelopment. 0 for a pure sale project like SilverSky.",
+   "status": "active",
+   "source": "drawing",
+   "value": 3,
+   "min": 0,
+   "evidence": [
+    {
+     "project": "lokhandwala",
+     "note": "Composite towers carry \"Lowest Member Unit Stacking\", \"Highest Member Unit Stacking\" and \"Sale Unit Stacking\""
+    },
+    {
+     "project": "merwanbaug",
+     "note": "Occupant units of 370-375 sqft alongside 1010/1425 sqft sale units"
+    },
+    {
+     "project": "p136b",
+     "note": "Rehab units 202, 402, 602."
+    }
+   ]
+  },
+  {
+   "id": "un.member_carpet",
+   "label": "Member unit carpet",
+   "scale": "unit",
+   "group": "Typology",
+   "kind": "input",
+   "unit": "sqft",
+   "desc": "Entitlement for rehoused members. Lokhandwala option 2 raised the smallest member unit from 600-775 to 840 sqft, which lengthened every member plate.",
+   "status": "active",
+   "source": "drawing",
+   "value": 650,
+   "min": 200,
+   "evidence": [
+    {
+     "project": "lokhandwala",
+     "note": "Option 1 member units 600 / 650 / 775 sqft 2BHK; option 2 minimum 840 sqft"
+    }
+   ]
+  },
+  {
+   "id": "mp.rehab_fsi",
+   "label": "FSI given to members",
+   "scale": "masterplan",
+   "group": "Redevelopment",
+   "kind": "derived",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "[mp.members]*sqm([un.member_carpet])*[un.fsi_ratio]"
+  },
+  {
+   "id": "mp.sale_units",
+   "label": "Units left for sale",
+   "scale": "masterplan",
+   "group": "Redevelopment",
+   "kind": "derived",
+   "unit": "units",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "max(0,[mp.units]-[mp.members])"
+  },
+  {
+   "id": "fp.stacking",
+   "label": "Tower stacking",
+   "scale": "floorplate",
+   "group": "Stacking",
+   "kind": "decision",
+   "unit": "",
+   "desc": "A composite tower stacks three plate types on one core and one column grid: lowest-member, highest-member and sale plates. The largest plate (the \"Highest Unit Stacking Line\") sets the façade line, so it governs distances to neighbours.",
+   "status": "active",
+   "source": "drawing",
+   "value": "Composite (members + sale)",
+   "options": [
+    "Pure sale",
+    "Composite (members + sale)"
+   ],
+   "evidence": [
+    {
+     "project": "lokhandwala",
+     "note": "OPTION 1A/2A \"5 composite & 1 pure sale tower\" vs 1B/2B \"6 composite towers\": T3 goes from one plate type to three; its footprint alternates and the T3-T6 gap changes"
+    },
+    {
+     "project": "lokhandwala",
+     "note": "\"Highest Unit Stacking Line\" drawn on every composite tower"
+    }
+   ]
+  },
+  {
+   "id": "fp.col_bay",
+   "label": "Column bay",
+   "scale": "floorplate",
+   "group": "Structure",
+   "kind": "input",
+   "unit": "m",
+   "desc": "The structural grid must serve both the parking below and the units above. 7.5 m = 3 cars of 2.5 m; 5.0 m = 2 cars. All plate types in a composite tower share the grid.",
+   "status": "active",
+   "source": "drawing",
+   "value": 7.5,
+   "min": 5,
+   "max": 12,
+   "evidence": [
+    {
+     "project": "lokhandwala",
+     "note": "7.5 / 5.0 m column bays shared by lowest-member, highest-member and sale plates; basement column grid layers per option"
+    },
+    {
+     "project": "p136b",
+     "note": "Columns up to 1500 x 750 mm, on a non-uniform grid set by the flat plan."
+    }
+   ]
+  },
+  {
+   "id": "fp.core_layout",
+   "label": "Lift grouping",
+   "scale": "floorplate",
+   "group": "Core",
+   "kind": "decision",
+   "unit": "",
+   "desc": "Merwanbaug tested 4 lifts grouped vs split 2+2: on the same podium the core shifts, the adjacent driveway narrows 4.8 -> 4.3 m, parking drops 95 -> 94 cars and the 3BHK loses 5 sqft.",
+   "status": "active",
+   "source": "drawing",
+   "value": "Lifts grouped",
+   "options": [
+    "Lifts grouped",
+    "Lifts split 2+2"
+   ],
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "TOWER PLAN OPTION-1 vs OPTION-2; \"Podium1 -3240 Sq.M. - 95 Cars\" vs \"94 Cars\"; RERA 900 vs 895 sqft"
+    }
+   ]
+  },
+  {
+   "id": "mp.park_req",
+   "label": "Parking required",
+   "scale": "masterplan",
+   "group": "Parking",
+   "kind": "derived",
+   "unit": "cars",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "formula": "ceil([mp.units]*[un.parking])",
+   "evidence": [
+    {
+     "project": "p136b",
+     "note": "Car-parking tower: one CAR PARKING TOWER bay on each of 13 floors plus a machine room."
+    }
+   ]
+  },
+  {
+   "id": "mp.park_mode",
+   "label": "Parking access mode",
+   "scale": "masterplan",
+   "group": "Parking",
+   "kind": "decision",
+   "unit": "",
+   "desc": "Khar studies the same plot with a ramp, 2 car lifts and 3 car lifts: lifts free the ramp footprint on a tight plot but cap throughput.",
+   "status": "active",
+   "source": "domain",
+   "value": "Car parking tower",
+   "options": [
+    "Car parking tower",
+    "Car lifts",
+    "Mechanical stack"
+   ],
+   "evidence": [
+    {
+     "project": "khar-design",
+     "note": "\"STUDIO + 1BHK OPTION WITH RAMP / WITH 2 CAR LIFT / WITH 3 CAR LIFT\""
+    },
+    {
+     "project": "bandra",
+     "note": "\"CAR LIFT-1 / CAR LIFT-2 3.8 X 6.45\""
+    }
+   ]
+  },
+  {
+   "id": "mp.car_lifts",
+   "label": "Car lifts installed",
+   "scale": "masterplan",
+   "group": "Parking",
+   "kind": "input",
+   "unit": "nos",
+   "desc": "",
+   "status": "active",
+   "source": "drawing",
+   "value": 2,
+   "min": 0,
+   "max": 12,
+   "evidence": [
+    {
+     "project": "khar-design",
+     "note": "2 and 3 car-lift options"
+    },
+    {
+     "project": "bandra",
+     "note": "CAR LIFT-1 / CAR LIFT-2 3.8 x 6.45 m"
+    },
+    {
+     "project": "p136b",
+     "note": "Two car lifts at the base of the car-parking tower; the tower runs through all 13 floors, machine room on top."
+    }
+   ]
+  },
+  {
+   "id": "ck.carlift",
+   "label": "Car lifts / parking tower can handle the cars",
+   "scale": "masterplan",
+   "group": "Approval checks",
+   "kind": "check",
+   "unit": "cars",
+   "desc": "Each car lift can serve roughly 40-50 cars at peak. Car lifts suit small plots (Khar, Bandra); on large schemes ramps win.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[mp.park_mode]=='Mechanical stack' ? 0 : [mp.car_lifts]*50-([mp.park_req]-[mp.upper_cars])"
+  },
+  {
+   "id": "mp.upper_cars",
+   "label": "Cars parked outside the tower (ground / podium)",
+   "scale": "masterplan",
+   "group": "Parking",
+   "kind": "input",
+   "unit": "cars",
+   "desc": "Parking carried above ground (stilt / podium decks). SilverSky package 1: ground 278 + podium 275.",
+   "status": "active",
+   "source": "domain",
+   "value": 0,
+   "min": 0,
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "PKG1 980 cars = basement 427 + ground 278 + podium 275; PKG2 946 = 496 + 228 + 222"
+    },
+    {
+     "project": "p136b",
+     "note": "Every car is in the parking tower; the ground floor holds amenities and services."
+    }
+   ]
+  },
+  {
+   "id": "mp.ecs_area",
+   "label": "Area per car (incl. aisles)",
+   "scale": "masterplan",
+   "group": "Parking",
+   "kind": "input",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "domain",
+   "value": 28,
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "Podium-1 3240 sqm holds 94-95 cars = 34.1-34.5 sqm per car"
+    },
+    {
+     "project": "silversky",
+     "note": "Basement 11,631 sqm holds 427 cars = 27.2 sqm per car; car block drawn 5.0 x 2.5 m (named 5.5 x 2.5) on 6 m aisles"
+    }
+   ]
+  },
+  {
+   "id": "fp.program",
+   "label": "Building programme",
+   "scale": "floorplate",
+   "group": "Programme",
+   "kind": "decision",
+   "unit": "",
+   "desc": "The same envelope, core and basement can carry very different uses. Khar tests studio+1BHK, student housing, office, hotel and mixed use on one plot, and the hospital set sits on exactly the same plot as a programme swap for the sale tower.",
+   "status": "active",
+   "source": "drawing",
+   "value": "Residential + amenity / commercial at ground",
+   "options": [
+    "Residential",
+    "Residential + amenity / commercial at ground",
+    "Studio / 1BHK",
+    "Office"
+   ],
+   "evidence": [
+    {
+     "project": "khar-design",
+     "note": "STUDIO + 1BHK / STUDENT ACCOMODATION / OFFICE / HOTEL PLAN / MIXED USE options on one envelope and core"
+    },
+    {
+     "project": "khar-hospital",
+     "note": "Hospital plot 2,210.5 sqm, building line 1,428.4 sqm and adjoining rehab tower match the Khar-Design polygons exactly"
+    },
+    {
+     "project": "p136b",
+     "note": "Ground: consumer market, library, tailor, vegetable vendor, FC room, meter room, DG set, pump room, security cabin, driver toilet. 1st: office (sale) 71.65 sqm."
+    }
+   ]
+  },
+  {
+   "id": "un.rehab_bua",
+   "label": "Rehab BUA per tenement (incl. shops share)",
+   "scale": "unit",
+   "group": "Typology",
+   "kind": "input",
+   "unit": "sqm",
+   "desc": "Each tenement is ~27.7 sqm carpet; with walls, its share of shops / temple / amenities it comes to ~42.6 sqm of rehab BUA.",
+   "status": "active",
+   "source": "drawing",
+   "value": 42.613,
+   "evidence": [
+    {
+     "project": "khar-design",
+     "note": "Rehab BUA 8,650.46 sqm for 203 tenements; 14 tenements per floor of ~27.7 sqm carpet"
+    }
+   ]
+  },
+  {
+   "id": "fp.k_rehab_upf",
+   "label": "Rehab tenements per floor",
+   "scale": "floorplate",
+   "group": "Rehab & sale floors",
+   "kind": "input",
+   "unit": "nos",
+   "desc": "",
+   "status": "active",
+   "source": "drawing",
+   "value": 1,
+   "evidence": [
+    {
+     "project": "khar-design",
+     "note": "Rehab tower 33.73 x 16.93 m, 14 tenements per floor"
+    },
+    {
+     "project": "p136b",
+     "note": "One rehab unit per rehab floor, beside the sale flat."
+    }
+   ]
+  },
+  {
+   "id": "fp.k_rehab_floors",
+   "label": "Rehab tower floors",
+   "scale": "floorplate",
+   "group": "Rehab & sale floors",
+   "kind": "derived",
+   "unit": "floors",
+   "desc": "Floors holding rehab units: members / rehab units per floor (p136b: 202, 402, 602, one per floor beside the sale flat).",
+   "status": "active",
+   "source": "domain",
+   "formula": "ceil([mp.members]/[fp.k_rehab_upf])"
+  },
+  {
+   "id": "fp.k_sale_plate",
+   "label": "Sale tower FSI per floor",
+   "scale": "floorplate",
+   "group": "Rehab & sale floors",
+   "kind": "input",
+   "unit": "sqm",
+   "desc": "",
+   "status": "active",
+   "source": "drawing",
+   "value": 566,
+   "evidence": [
+    {
+     "project": "khar-design",
+     "note": "1BHK version b: FSI area 6,093 sqft (566 sqm) per floor"
+    }
+   ]
+  },
+  {
+   "id": "fp.k_sale_floors",
+   "label": "Sale tower floors",
+   "scale": "floorplate",
+   "group": "Rehab & sale floors",
+   "kind": "derived",
+   "unit": "floors",
+   "desc": "Typical floors not holding a rehab unit.",
+   "status": "active",
+   "source": "drawing",
+   "formula": "max(0,[fp.floors]-[fp.k_rehab_floors])",
+   "evidence": [
+    {
+     "project": "khar-design",
+     "note": "TYPICAL FLOOR-1ST,5TH,9TH,13TH,17TH"
+    }
+   ]
+  },
+  {
+   "id": "ck.h_70",
+   "label": "Tower stays under 70 m (fire threshold)",
+   "scale": "floorplate",
+   "group": "Floorplate checks",
+   "kind": "check",
+   "unit": "m",
+   "desc": "Above 70 m the core and stairs grow (Bandra) and fire provisions tighten: costly for a plate already 17% core.",
+   "status": "active",
+   "source": "domain",
+   "formula": "[reg.h_70]-[fp.height]"
+  },
+  {
+   "id": "mp.road_width",
+   "label": "Abutting road width",
+   "scale": "masterplan",
+   "group": "Site",
+   "kind": "input",
+   "unit": "m",
+   "value": 18,
+   "min": 6,
+   "max": 60,
+   "desc": "Width of the road the plot fronts. Under DCPR 43(1) it sets how much front open space a tall tower needs.",
+   "status": "active",
+   "source": "domain"
+  },
+  {
+   "id": "reg.scheme",
+   "label": "Development scheme",
+   "scale": "regulation",
+   "group": "Code & thresholds",
+   "kind": "decision",
+   "unit": "",
+   "value": "Fresh development",
+   "options": [
+    "Fresh development",
+    "Redevelopment 33(x)"
+   ],
+   "desc": "Mumbai only. Redevelopment / rehab schemes under DCPR 33(5)-(20) get tighter building gaps (41(5)) and halved parking (44).",
+   "status": "active",
+   "source": "domain"
+  },
+  {
+   "id": "reg.front_req",
+   "label": "Front open space required",
+   "scale": "regulation",
+   "group": "Setbacks & spacing",
+   "kind": "derived",
+   "unit": "m",
+   "formula": "[reg.code]=='DCPR-2034' ? ([reg.scheme]=='Redevelopment 33(x)' && [fp.height]<=32 ? 3 : max(3, min([mp.road_width]<=9 ? 9 : 12, [fp.height]/3-[mp.road_width]))) : [reg.setback_req]",
+   "desc": "Margin on road edges. Mumbai DCPR 43(1): height may not exceed 3 x (road width + front open space); the limit falls away once the front space is 9 m (road up to 9 m) or 12 m (wider road). TN uses the height setback on all sides.",
+   "confidence": "high",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "DCPR 43(1) height vs road width; 41(5)(a)(i) 3 m front for rehab up to 32 m"
+    }
+   ],
+   "status": "active",
+   "source": "domain"
+  },
+  {
+   "id": "reg.stall_len",
+   "label": "Car stall length",
+   "scale": "regulation",
+   "group": "Parking",
+   "kind": "derived",
+   "unit": "m",
+   "formula": "[reg.code]=='DCPR-2034' ? 5.5 : 5.0",
+   "desc": "Stall depth used to lay out basements and podiums (stall width 2.5 m). Mumbai DCPR 44: 2.5 x 5.5 m for a medium car.",
+   "confidence": "high",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "DCPR 44 parking space size 2.5 m x 5.5 m"
+    }
+   ],
+   "status": "active",
+   "source": "domain"
+  }
+ ],
+ "edges": [
+  {
+   "id": "r001",
+   "from": "rm.living.w",
+   "to": "un.frontage",
+   "type": "formula",
+   "sign": "+",
+   "rule": "A wider living room lengthens the façade each unit needs.",
+   "confidence": "med",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "Unit blocks grow in width from 983 to 1471 sqft while depth stays similar."
+    }
+   ]
+  },
+  {
+   "id": "r002",
+   "from": "rm.mbr.w",
+   "to": "un.frontage",
+   "type": "formula",
+   "sign": "+",
+   "rule": "The master bedroom sits on the façade, so its width adds to unit frontage.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r003",
+   "from": "rm.bed2.w",
+   "to": "un.frontage",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Bedroom 2 is also a façade room.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r004",
+   "from": "rm.living.area",
+   "to": "un.net",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Every room adds to the net room area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r005",
+   "from": "un.net",
+   "to": "un.carpet",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Carpet = net room area plus internal partitions.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r006",
+   "from": "un.carpet",
+   "to": "un.fsi",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Each sqm of carpet consumes ~1.13 sqm of FSI.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "lokhandwala",
+     "note": "Per-floor statements give FSI/carpet 1.128-1.166."
+    }
+   ]
+  },
+  {
+   "id": "r007",
+   "from": "un.carpet",
+   "to": "reg.park_per_unit",
+   "type": "threshold",
+   "sign": "+",
+   "rule": "Crossing a carpet band changes the cars owed per unit.",
+   "confidence": "low",
+   "source": "domain",
+   "status": "active",
+   "threshold": "carpet 45 / 90 / 140 sqm"
+  },
+  {
+   "id": "r008",
+   "from": "un.bua",
+   "to": "un.depth",
+   "type": "formula",
+   "sign": "+",
+   "rule": "For a fixed frontage, more area means a deeper unit.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r009",
+   "from": "rm.kitchen.area",
+   "to": "rm.utility.area",
+   "type": "adjacency",
+   "sign": "~",
+   "rule": "Utility opens off the kitchen (wash + service entry). Seen in every 2-3BHK plan.",
+   "confidence": "med",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "Unit plans"
+    },
+    {
+     "project": "bandra-gridsel",
+     "note": "Typical floor unit plan"
+    }
+   ]
+  },
+  {
+   "id": "r010",
+   "from": "rm.kitchen.area",
+   "to": "rm.dining.area",
+   "type": "adjacency",
+   "sign": "~",
+   "rule": "Kitchen adjoins dining.",
+   "confidence": "med",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "Unit plans"
+    },
+    {
+     "project": "bandra-gridsel",
+     "note": "Typical floor unit plan"
+    }
+   ]
+  },
+  {
+   "id": "r011",
+   "from": "rm.dining.area",
+   "to": "rm.living.area",
+   "type": "adjacency",
+   "sign": "~",
+   "rule": "Living and dining read as one space (LIVING CUM DINING).",
+   "confidence": "med",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "Unit plans"
+    },
+    {
+     "project": "bandra-gridsel",
+     "note": "Typical floor unit plan"
+    }
+   ]
+  },
+  {
+   "id": "r012",
+   "from": "rm.living.area",
+   "to": "un.balcony",
+   "type": "adjacency",
+   "sign": "~",
+   "rule": "Balcony / deck opens off the living room.",
+   "confidence": "med",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "Unit plans"
+    },
+    {
+     "project": "bandra-gridsel",
+     "note": "Typical floor unit plan"
+    }
+   ]
+  },
+  {
+   "id": "r013",
+   "from": "rm.foyer.area",
+   "to": "rm.living.area",
+   "type": "adjacency",
+   "sign": "~",
+   "rule": "Entry foyer leads into living; no bedroom opens directly to the foyer in the sample plans.",
+   "confidence": "med",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "Unit plans"
+    },
+    {
+     "project": "bandra-gridsel",
+     "note": "Typical floor unit plan"
+    }
+   ]
+  },
+  {
+   "id": "r014",
+   "from": "rm.mbr.area",
+   "to": "rm.toilet.area",
+   "type": "adjacency",
+   "sign": "~",
+   "rule": "Master bedroom has an attached toilet + walk-in.",
+   "confidence": "med",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "Unit plans"
+    },
+    {
+     "project": "bandra-gridsel",
+     "note": "Typical floor unit plan"
+    }
+   ]
+  },
+  {
+   "id": "r015",
+   "from": "rm.toilet.area",
+   "to": "fp.core_area",
+   "type": "adjacency",
+   "sign": "~",
+   "rule": "Toilets and kitchens stack on ducts/shafts near the core so plumbing runs straight down.",
+   "confidence": "med",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "Unit plans"
+    },
+    {
+     "project": "bandra-gridsel",
+     "note": "Typical floor unit plan"
+    }
+   ]
+  },
+  {
+   "id": "r016",
+   "from": "un.frontage",
+   "to": "fp.corr_len",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Longer frontages per unit stretch the corridor that reaches every door.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r017",
+   "from": "un.bua",
+   "to": "fp.bua",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Bigger units make a bigger floorplate (units x unit area + core + corridor).",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "Towers built from larger unit blocks (T4-1471) are visibly larger than T1-983 towers."
+    }
+   ]
+  },
+  {
+   "id": "r018",
+   "from": "un.fsi",
+   "to": "fp.fsi",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Unit FSI area times units per floor is most of the floor FSI.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r019",
+   "from": "fp.upf",
+   "to": "fp.bua",
+   "type": "formula",
+   "sign": "+",
+   "rule": "More units per floor = bigger plate.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r020",
+   "from": "fp.upf",
+   "to": "fp.units_per_lift",
+   "type": "formula",
+   "sign": "~",
+   "rule": "More units per floor load the same lifts.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r021",
+   "from": "fp.config",
+   "to": "fp.corr_len",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Configuration sets how much corridor each unit needs.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r022",
+   "from": "fp.config",
+   "to": "fp.fill",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Pinwheels leave re-entrant corners: their bounding box is much bigger than their area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r023",
+   "from": "fp.core_type",
+   "to": "fp.cores",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Twin cores double lobbies and naturally give two stairs.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r024",
+   "from": "reg.stairs_req",
+   "to": "fp.stairs",
+   "type": "threshold",
+   "sign": "+",
+   "rule": "Crossing the height threshold adds a staircase to every core.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "threshold": "height > 70 m (Mumbai) / > 18.3 m (TN)",
+   "evidence": [
+    {
+     "project": "bandra",
+     "note": "Above-70 m plan adds a fire staircase."
+    }
+   ]
+  },
+  {
+   "id": "r025",
+   "from": "reg.fire_lift_req",
+   "to": "fp.core_area",
+   "type": "threshold",
+   "sign": "+",
+   "rule": "A fire lift + fire lobby adds ~6 sqm per floor once the building passes 15 m.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "threshold": "height > 15 m"
+  },
+  {
+   "id": "r026",
+   "from": "fp.core_area",
+   "to": "fp.eff",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Every sqm of core comes out of efficiency.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r027",
+   "from": "fp.bua",
+   "to": "fp.eff",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Efficiency = carpet / construction.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r028",
+   "from": "fp.f2f",
+   "to": "fp.height",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Same floors, taller floor-to-floor: 3.1 -> 3.3 m lifts SilverSky from 66 to 70 m.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "13 m setback / 66 m / 3.1 m vs 14 m setback / 70 m / 3.3 m"
+    }
+   ]
+  },
+  {
+   "id": "r029",
+   "from": "fp.floors",
+   "to": "fp.height",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Each floor adds one floor-to-floor height.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r030",
+   "from": "fp.height",
+   "to": "reg.setback_req",
+   "type": "threshold",
+   "sign": "+",
+   "rule": "Height steps the required setback: +1 m for every 6 m above 30 m (TN).",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "threshold": "every 6 m above 30 m",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "66 m -> 13 m, 70 m -> 14 m"
+    }
+   ]
+  },
+  {
+   "id": "r031",
+   "from": "fp.height",
+   "to": "reg.refuge_req",
+   "type": "threshold",
+   "sign": "+",
+   "rule": "Taller buildings need refuge floors at intervals.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "threshold": "> 24 m / every 7 floors",
+   "evidence": [
+    {
+     "project": "bandra",
+     "note": "Refuge at 6/13/20/27"
+    },
+    {
+     "project": "khar-hospital",
+     "note": "Refuge at L7, L14"
+    }
+   ]
+  },
+  {
+   "id": "r032",
+   "from": "fp.height",
+   "to": "reg.stairs_req",
+   "type": "threshold",
+   "sign": "+",
+   "rule": "Crossing 70 m (Mumbai) or the TN high-rise line demands two staircases.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "threshold": "70 m",
+   "evidence": [
+    {
+     "project": "bandra",
+     "note": "Two variants drawn either side of 70 m"
+    }
+   ]
+  },
+  {
+   "id": "r033",
+   "from": "fp.height",
+   "to": "reg.fire_lift_req",
+   "type": "threshold",
+   "sign": "+",
+   "rule": "Fire lift needed above 15 m.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "threshold": "15 m"
+  },
+  {
+   "id": "r034",
+   "from": "fp.height",
+   "to": "fp.class",
+   "type": "threshold",
+   "sign": "+",
+   "rule": "Height class flips at 18.3 / 32 / 70 m.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "threshold": "18.3 / 32 / 70 m"
+  },
+  {
+   "id": "r035",
+   "from": "fp.refuge",
+   "to": "fp.tower_fsi",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Each refuge floor gives up part of a plate (FSI-free refuge area).",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "bandra",
+     "note": "Refuge plates 185-227 sqm vs typical 215-243 sqm"
+    }
+   ]
+  },
+  {
+   "id": "r036",
+   "from": "fp.floors",
+   "to": "fp.tower_units",
+   "type": "formula",
+   "sign": "+",
+   "rule": "More floors, more units.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r037",
+   "from": "fp.bua",
+   "to": "fp.L",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Plate area and configuration fix the tower footprint dimensions.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r042",
+   "from": "reg.setback_req",
+   "to": "ck.setback",
+   "type": "constraint",
+   "sign": "-",
+   "rule": "Provided setback must be at least the required setback.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "\"OPTION1B-Revised Setback\" sheet: the 70 m option needed its setback redrawn to 14 m"
+    }
+   ]
+  },
+  {
+   "id": "r043",
+   "from": "mp.setback",
+   "to": "mp.buildable",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Each extra metre of setback removes about one perimeter-length strip of buildable land.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "Revised-setback option pulls every tower in"
+    }
+   ]
+  },
+  {
+   "id": "r049",
+   "from": "fp.tower_fsi",
+   "to": "mp.fsi_area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Tower FSI x number of towers + amenities = project FSI.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r050",
+   "from": "mp.fsi_area",
+   "to": "mp.fsi",
+   "type": "formula",
+   "sign": "+",
+   "rule": "FSI consumed = FSI area / net plot.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r051",
+   "from": "reg.fsi_perm",
+   "to": "ck.fsi",
+   "type": "constraint",
+   "sign": "-",
+   "rule": "Total FSI must stay within permissible.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r052",
+   "from": "ck.fsi",
+   "to": "fp.floors",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Over the FSI limit: drop floors or units. Under it: headroom invites more floors, which feeds back into height-triggered rules.",
+   "confidence": "high",
+   "source": "inferred",
+   "status": "proposed"
+  },
+  {
+   "id": "r053",
+   "from": "mp.fsi_left",
+   "to": "fp.floors",
+   "type": "influence",
+   "sign": "+",
+   "rule": "FSI headroom is usually converted into floors, until a height threshold bites.",
+   "confidence": "med",
+   "source": "inferred",
+   "status": "proposed"
+  },
+  {
+   "id": "r054",
+   "from": "mp.plot_net",
+   "to": "mp.fsi_base_area",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Where FSI is on net plot (Mumbai), road widening or reservations shrink the FSI base; TN keeps the gross FMB area.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "FSI on full FMB area"
+    },
+    {
+     "project": "khar-design",
+     "note": "PROFORMA-A deducts road set-back and reservation before applying FSI"
+    }
+   ]
+  },
+  {
+   "id": "r058",
+   "from": "mp.units",
+   "to": "mp.park_req",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Every unit owes parking; more units = more basement.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r072",
+   "from": "un.typology",
+   "to": "fp.config",
+   "type": "influence",
+   "sign": "~",
+   "rule": "The unit mix decides the plate shape: 4 large 3BHKs make a point block, 8 mid units a pinwheel, 6 units a linear slab.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "\"6 units linear\", \"single tower\", \"SIDE FLATS\" blocks"
+    }
+   ]
+  },
+  {
+   "id": "r073",
+   "from": "un.typology",
+   "to": "rm.bed3.area",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Typology fixes the room programme (a 2BHK drops bedroom 3; 3.5BHK adds a study/staff room).",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "2BHK 1010 / 3BHK 1425 / occupant 370-375 sqft types"
+    },
+    {
+     "project": "nh5",
+     "note": "Villa typologies add home theatre, staff rooms, lift, courtyards"
+    }
+   ]
+  },
+  {
+   "id": "r080",
+   "from": "reg.code",
+   "to": "reg.setback_req",
+   "type": "formula",
+   "sign": "~",
+   "rule": "The rulebook decides how setback grows with height.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r082",
+   "from": "reg.code",
+   "to": "reg.fsi_base",
+   "type": "formula",
+   "sign": "~",
+   "rule": "FSI regime differs completely by code.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r083",
+   "from": "ck.setback",
+   "to": "mp.setback",
+   "type": "influence",
+   "sign": "~",
+   "rule": "A failing setback must be fixed by redrawing the setback, which shrinks the buildable area (and may push towers together).",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "Option 1B \"Revised Setback\""
+    }
+   ]
+  },
+  {
+   "id": "r084",
+   "from": "ck.lifts",
+   "to": "fp.lifts_core",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Overloaded lifts: add a lift per core, which grows the core and lowers efficiency.",
+   "confidence": "high",
+   "source": "inferred",
+   "status": "proposed"
+  },
+  {
+   "id": "r085",
+   "from": "ck.eff",
+   "to": "fp.upf",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Low efficiency is usually fixed by adding units around the same core.",
+   "confidence": "med",
+   "source": "inferred",
+   "status": "proposed"
+  },
+  {
+   "id": "r086",
+   "from": "ck.rm_depth",
+   "to": "rm.living.w",
+   "type": "influence",
+   "sign": "~",
+   "rule": "If the living room gets too deep, widen it instead, which lengthens frontage.",
+   "confidence": "med",
+   "source": "inferred",
+   "status": "proposed"
+  },
+  {
+   "id": "r087",
+   "from": "ck.un_depth",
+   "to": "fp.config",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Units too deep for daylight push toward plate shapes with more façade per unit (pinwheel, point block).",
+   "confidence": "med",
+   "source": "inferred",
+   "status": "proposed"
+  },
+  {
+   "id": "r096",
+   "from": "mp.setback_ref",
+   "to": "mp.buildable",
+   "type": "threshold",
+   "sign": "-",
+   "rule": "Measuring the setback from the road-widened line instead of the original boundary costs roughly the widening strip again and can make towers touch.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "OPTION1B-Revised: envelope -348.5 sqm, tower gap 5.50 -> 2.48 m"
+    }
+   ]
+  },
+  {
+   "id": "r097",
+   "from": "un.grow",
+   "to": "un.frontage",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Width growth lengthens frontage (and the wing); depth growth keeps frontage and pushes the plate outward.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "Side units 11.03 -> 13.42 m wide at a constant 11.80 m depth"
+    }
+   ]
+  },
+  {
+   "id": "r098",
+   "from": "un.grow",
+   "to": "un.depth",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Depth growth keeps the façade and makes the unit deeper, toward the daylight limit.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "End units 7.76 -> 10.01 m deep at a constant 15.0 m frontage"
+    }
+   ]
+  },
+  {
+   "id": "r099",
+   "from": "fp.core_area",
+   "to": "un.typology",
+   "type": "influence",
+   "sign": "~",
+   "rule": "The core is a fixed block: unit sizes change around it, it does not change with them.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "5.80 x 23.30 m core identical in T1-T4 (983 to 1471 sqft units)"
+    }
+   ]
+  },
+  {
+   "id": "r101",
+   "from": "fp.height",
+   "to": "mp.setback",
+   "type": "influence",
+   "sign": "~",
+   "rule": "The architect's real lever: trimming floor-to-floor 3.3 -> 3.1 m keeps the same storeys under the 66 m step and saves 1 m of setback on every side (about 183 sqm of envelope and 1 m of tower gap).",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "silversky",
+     "note": "13 m / 66 m / 3.1 m vs 14 m / 70 m / 3.3 m sheets; envelope 8,423 -> 8,240 sqm"
+    }
+   ]
+  },
+  {
+   "id": "r127",
+   "from": "un.member_carpet",
+   "to": "fp.L",
+   "type": "influence",
+   "sign": "+",
+   "rule": "Bigger member entitlements lengthen every member plate (Lokhandwala single-core plates 47.0-48.2 -> 50.2-51.0 m) and collapse the gaps between towers (T2-T6 10.3-11.3 -> 4.2-4.4 m).",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "lokhandwala",
+     "note": "Option 1 -> Option 2 tower outlines and gaps"
+    }
+   ]
+  },
+  {
+   "id": "r130",
+   "from": "fp.stacking",
+   "to": "fp.eff",
+   "type": "influence",
+   "sign": "-",
+   "rule": "Small member units around the same core lower efficiency: member plates 0.66-0.68 vs sale plates 0.73.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "lokhandwala",
+     "note": "Carpet / construction by plate type"
+    }
+   ]
+  },
+  {
+   "id": "r131",
+   "from": "mp.members",
+   "to": "mp.sale_units",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Every rehoused member takes a unit (and FSI) off the sale side.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r132",
+   "from": "mp.members",
+   "to": "fp.stacking",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Any members to rehouse turn some towers composite (member floors below, sale floors above) or justify a separate rehab tower.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "lokhandwala",
+     "note": "\"5 composite & 1 pure sale\" vs \"6 composite\" options"
+    },
+    {
+     "project": "khar-hospital",
+     "note": "\"REHAB TOWER (BY OTHERS)\" next to the Khar hospital"
+    }
+   ]
+  },
+  {
+   "id": "r133",
+   "from": "fp.col_bay",
+   "to": "mp.ecs_area",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Column bays that are a multiple of 2.5 m (3 cars in 7.5 m, 2 in 5.0 m) keep basement parking efficient; off-module grids waste a stall per bay.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "lokhandwala",
+     "note": "Basement ~32 sqm per car on the 7.5 / 5.0 m grid"
+    }
+   ]
+  },
+  {
+   "id": "r134",
+   "from": "fp.col_bay",
+   "to": "un.frontage",
+   "type": "adjacency",
+   "sign": "~",
+   "rule": "Unit party walls fall on the column grid, so unit widths come in steps of the bay.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "lokhandwala",
+     "note": "All plate types share the 7.5 / 5.0 m bays"
+    }
+   ]
+  },
+  {
+   "id": "r135",
+   "from": "fp.core_layout",
+   "to": "mp.upper_cars",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Moving lifts shifts the core footprint on the podium: the adjacent driveway narrows and a car is lost (95 -> 94).",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "Driveway 4.8 -> 4.3 m"
+    }
+   ]
+  },
+  {
+   "id": "r136",
+   "from": "fp.core_layout",
+   "to": "un.carpet",
+   "type": "influence",
+   "sign": "~",
+   "rule": "A different lift grouping nudges unit areas (3BHK 900 -> 895 sqft).",
+   "confidence": "med",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "RERA 900 vs 895 sqft"
+    }
+   ]
+  },
+  {
+   "id": "r139",
+   "from": "fp.f2f",
+   "to": "fp.risers",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Taller floors need more 150 mm risers, so stairs get longer and the core grows.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "bandra",
+     "note": "22 / 24 / 28 risers for 3.3 / 3.6 / 4.2 m"
+    }
+   ]
+  },
+  {
+   "id": "r140",
+   "from": "fp.class",
+   "to": "fp.floors",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Projects often stop just under 70 m to avoid the bigger core: Bandra G+19 at 67.2 m gives ~4,357 sqm above ground; G+31 at 106.8 m gives ~6,197 sqm but loses 12.6% of every plate.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "bandra",
+     "note": "Height = 4.2 + 3.6 + (N-1) x 3.3; under-70 vs over-70 schemes"
+    }
+   ]
+  },
+  {
+   "id": "r141",
+   "from": "fp.upf",
+   "to": "fp.lifts",
+   "type": "formula",
+   "sign": "+",
+   "rule": "One passenger lift per unit on the floor (+ service + fire): 6 units -> 8 lifts, 7 -> 9.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "lokhandwala",
+     "note": "6 -> 8 and 7 -> 9 lifts"
+    },
+    {
+     "project": "silversky",
+     "note": "6 units, 8 lifts"
+    }
+   ]
+  },
+  {
+   "id": "r142",
+   "from": "un.edit_mode",
+   "to": "un.net",
+   "type": "formula",
+   "sign": "~",
+   "rule": "In absorb mode the unit total is held, so the cascade stops at the unit and the neighbouring rooms pay for the change.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "merwanbaug",
+     "note": "Same-area 2BHK variants with a wider living room"
+    }
+   ]
+  },
+  {
+   "id": "r143",
+   "from": "ck.absorb",
+   "to": "un.edit_mode",
+   "type": "influence",
+   "sign": "~",
+   "rule": "If the neighbours cannot give enough area, the edit must grow the unit after all and cascade outward.",
+   "confidence": "high",
+   "source": "inferred",
+   "status": "proposed"
+  },
+  {
+   "id": "r144",
+   "from": "fp.refuge_area",
+   "to": "fp.tower_fsi",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Refuge area is FSI-free but comes out of the plate.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r145",
+   "from": "fp.program",
+   "to": "fp.upf",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Programme sets units per floor on the same plate: studio+1BHK 9, single 340 sqft units 10, student rooms 15 (13 on collab floors), hotel ~13 keys, office 2 tenancies.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "khar-design",
+     "note": "Unit counts per option"
+    }
+   ]
+  },
+  {
+   "id": "r146",
+   "from": "fp.program",
+   "to": "fp.f2f",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Hospitals need 4.2 m floors for OT / ICU / imaging and 4.8 m for service basements; residential 3.0-3.3 m.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "khar-hospital",
+     "note": "F-F 3.30 / 4.20 / 4.80 by department"
+    }
+   ]
+  },
+  {
+   "id": "r147",
+   "from": "fp.program",
+   "to": "reg.park_per_unit",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Parking norms switch with the use (offices by area, hotels by keys, hospitals by beds).",
+   "confidence": "med",
+   "source": "domain",
+   "status": "active"
+  },
+  {
+   "id": "r148",
+   "from": "fp.program",
+   "to": "fp.eff",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Office floors pack 1.85x the residential sellable area on the same plate (5,995 sqft in 2 tenancies vs ~3,240 sqft of studios).",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "khar-design",
+     "note": "OFFICE OPTION: tenancies 3,210 + 2,785 sqft"
+    }
+   ]
+  },
+  {
+   "id": "r149",
+   "from": "un.carpet",
+   "to": "un.fsi_ratio",
+   "type": "influence",
+   "sign": "-",
+   "rule": "Small units carry proportionally more walls and lobby: Khar 1BHK carpet/FSI is 0.781 (FSI/carpet 1.28) against 1.12-1.17 for Lokhandwala's larger units.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "khar-design",
+     "note": "Efficiency diagram: carpet 4,760 / FSI 6,093 / construction 6,758 sqft, corridor FSI-free"
+    },
+    {
+     "project": "lokhandwala",
+     "note": "FSI/carpet 1.12-1.17"
+    }
+   ]
+  },
+  {
+   "id": "r150",
+   "from": "mp.park_mode",
+   "to": "fp.upf",
+   "type": "influence",
+   "sign": "~",
+   "rule": "Re-planning the whole building around the ramp (\"optimised for ramp\") changed the typical floor to 11 units, but parking fell to 34 cars and shops to 2,955 sqft.",
+   "confidence": "high",
+   "source": "drawing",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "khar-design",
+     "note": "STUDIO + 1BHK OPTION (optimised for ramp)"
+    }
+   ]
+  },
+  {
+   "id": "r158",
+   "from": "fp.k_sale_floors",
+   "to": "fp.height",
+   "type": "influence",
+   "sign": "+",
+   "rule": "Sale floors push the sale tower toward the height thresholds (refuge, 70 m) that then reshape its core.",
+   "confidence": "med",
+   "source": "inferred",
+   "status": "proposed"
+  },
+  {
+   "id": "r170",
+   "from": "reg.code",
+   "to": "reg.highrise_h",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Applicable code is an input to the formula for High-rise threshold.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r171",
+   "from": "reg.code",
+   "to": "reg.fsi_gross",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Applicable code is an input to the formula for FSI computed on gross plot.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r172",
+   "from": "reg.code",
+   "to": "reg.fsi_premium",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Applicable code is an input to the formula for Premium FSI.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r173",
+   "from": "reg.code",
+   "to": "reg.fungible",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Applicable code is an input to the formula for Fungible FSI factor.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r174",
+   "from": "reg.fsi_base",
+   "to": "reg.fsi_perm",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Base FSI is an input to the formula for Permissible FSI.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r175",
+   "from": "reg.fsi_premium",
+   "to": "reg.fsi_perm",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Premium FSI is an input to the formula for Permissible FSI.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r176",
+   "from": "reg.tdr",
+   "to": "reg.fsi_perm",
+   "type": "formula",
+   "sign": "+",
+   "rule": "TDR loaded is an input to the formula for Permissible FSI.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r177",
+   "from": "reg.fungible",
+   "to": "reg.fsi_perm",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Fungible FSI factor is an input to the formula for Permissible FSI.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r182",
+   "from": "reg.code",
+   "to": "reg.stairs_req",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Applicable code is an input to the formula for Staircases required.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r183",
+   "from": "reg.highrise_h",
+   "to": "reg.stairs_req",
+   "type": "formula",
+   "sign": "~",
+   "rule": "High-rise threshold is an input to the formula for Staircases required.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r184",
+   "from": "reg.code",
+   "to": "reg.refuge_req",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Applicable code is an input to the formula for Refuge floors required.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r185",
+   "from": "fp.floors",
+   "to": "reg.refuge_req",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Typical floors is an input to the formula for Refuge floors required.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r186",
+   "from": "rm.living.w",
+   "to": "rm.living.area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Living width is an input to the formula for Living area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r187",
+   "from": "rm.living.d",
+   "to": "rm.living.area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Living depth is an input to the formula for Living area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r188",
+   "from": "rm.mbr.w",
+   "to": "rm.mbr.area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Master bedroom width is an input to the formula for Master bedroom area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r189",
+   "from": "rm.mbr.d",
+   "to": "rm.mbr.area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Master bedroom depth is an input to the formula for Master bedroom area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r190",
+   "from": "rm.bed2.w",
+   "to": "rm.bed2.area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Bedroom 2 width is an input to the formula for Bedroom 2 area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r191",
+   "from": "rm.bed2.d",
+   "to": "rm.bed2.area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Bedroom 2 depth is an input to the formula for Bedroom 2 area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r192",
+   "from": "rm.kitchen.w",
+   "to": "rm.kitchen.area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Kitchen width is an input to the formula for Kitchen area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r193",
+   "from": "rm.kitchen.d",
+   "to": "rm.kitchen.area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Kitchen depth is an input to the formula for Kitchen area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r194",
+   "from": "rm.toilet.n",
+   "to": "rm.toilet.area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Number of toilets is an input to the formula for Toilets total.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r195",
+   "from": "rm.toilet.w",
+   "to": "rm.toilet.area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Toilet width is an input to the formula for Toilets total.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r196",
+   "from": "rm.toilet.d",
+   "to": "rm.toilet.area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Toilet depth is an input to the formula for Toilets total.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r197",
+   "from": "rm.mbr.area",
+   "to": "ck.rm_area",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Master bedroom area is an input to the formula for Bedrooms meet min area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r198",
+   "from": "rm.bed2.area",
+   "to": "ck.rm_area",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Bedroom 2 area is an input to the formula for Bedrooms meet min area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r199",
+   "from": "rm.bed3.area",
+   "to": "ck.rm_area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Bedroom 3 area is an input to the formula for Bedrooms meet min area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r200",
+   "from": "reg.min_hab_area",
+   "to": "ck.rm_area",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Min habitable room area is an input to the formula for Bedrooms meet min area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r201",
+   "from": "rm.living.w",
+   "to": "ck.rm_width",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Living width is an input to the formula for Rooms meet min width.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r202",
+   "from": "rm.mbr.w",
+   "to": "ck.rm_width",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Master bedroom width is an input to the formula for Rooms meet min width.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r203",
+   "from": "rm.bed2.w",
+   "to": "ck.rm_width",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Bedroom 2 width is an input to the formula for Rooms meet min width.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r204",
+   "from": "reg.min_hab_width",
+   "to": "ck.rm_width",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Min habitable room width is an input to the formula for Rooms meet min width.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r205",
+   "from": "rm.kitchen.area",
+   "to": "ck.rm_kitchen",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Kitchen area is an input to the formula for Kitchen meets min area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r206",
+   "from": "reg.min_kitchen",
+   "to": "ck.rm_kitchen",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Min kitchen area is an input to the formula for Kitchen meets min area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r207",
+   "from": "rm.toilet.w",
+   "to": "ck.rm_toilet",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Toilet width is an input to the formula for Toilets meet min width.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r208",
+   "from": "reg.min_toilet_w",
+   "to": "ck.rm_toilet",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Min bathroom width is an input to the formula for Toilets meet min width.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r209",
+   "from": "reg.max_room_depth",
+   "to": "ck.rm_depth",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Max room depth from window is an input to the formula for Living lit from façade.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r210",
+   "from": "rm.living.d",
+   "to": "ck.rm_depth",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Living depth is an input to the formula for Living lit from façade.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r211",
+   "from": "rm.living.area",
+   "to": "un.rooms",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Living area is an input to the formula for Sum of room areas.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r212",
+   "from": "rm.dining.area",
+   "to": "un.rooms",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Dining area is an input to the formula for Sum of room areas.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r213",
+   "from": "rm.foyer.area",
+   "to": "un.rooms",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Foyer + passage is an input to the formula for Sum of room areas.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r214",
+   "from": "rm.mbr.area",
+   "to": "un.rooms",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Master bedroom area is an input to the formula for Sum of room areas.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r215",
+   "from": "rm.bed2.area",
+   "to": "un.rooms",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Bedroom 2 area is an input to the formula for Sum of room areas.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r216",
+   "from": "rm.bed3.area",
+   "to": "un.rooms",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Bedroom 3 area is an input to the formula for Sum of room areas.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r217",
+   "from": "rm.kitchen.area",
+   "to": "un.rooms",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Kitchen area is an input to the formula for Sum of room areas.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r218",
+   "from": "rm.utility.area",
+   "to": "un.rooms",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Utility area is an input to the formula for Sum of room areas.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r219",
+   "from": "rm.toilet.area",
+   "to": "un.rooms",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Toilets total is an input to the formula for Sum of room areas.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r220",
+   "from": "un.net_locked",
+   "to": "un.net",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Locked unit net area is an input to the formula for Net room area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r221",
+   "from": "un.rooms",
+   "to": "un.net",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Sum of room areas is an input to the formula for Net room area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r222",
+   "from": "un.rooms",
+   "to": "un.absorb_need",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Sum of room areas is an input to the formula for Area neighbours must give up.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r223",
+   "from": "un.net_locked",
+   "to": "un.absorb_need",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Locked unit net area is an input to the formula for Area neighbours must give up.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r224",
+   "from": "rm.bed2.area",
+   "to": "un.absorb_slack",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Bedroom 2 area is an input to the formula for Spare area in neighbouring rooms.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r225",
+   "from": "reg.min_hab_area",
+   "to": "un.absorb_slack",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Min habitable room area is an input to the formula for Spare area in neighbouring rooms.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r226",
+   "from": "rm.bed3.area",
+   "to": "un.absorb_slack",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Bedroom 3 area is an input to the formula for Spare area in neighbouring rooms.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r227",
+   "from": "rm.kitchen.area",
+   "to": "un.absorb_slack",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Kitchen area is an input to the formula for Spare area in neighbouring rooms.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r228",
+   "from": "reg.min_kitchen",
+   "to": "un.absorb_slack",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Min kitchen area is an input to the formula for Spare area in neighbouring rooms.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r229",
+   "from": "rm.dining.area",
+   "to": "un.absorb_slack",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Dining area is an input to the formula for Spare area in neighbouring rooms.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r230",
+   "from": "rm.foyer.area",
+   "to": "un.absorb_slack",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Foyer + passage is an input to the formula for Spare area in neighbouring rooms.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r231",
+   "from": "un.edit_mode",
+   "to": "ck.absorb",
+   "type": "formula",
+   "sign": "~",
+   "rule": "When a room changes… is an input to the formula for Edit can be absorbed.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r232",
+   "from": "un.absorb_slack",
+   "to": "ck.absorb",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Spare area in neighbouring rooms is an input to the formula for Edit can be absorbed.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r233",
+   "from": "un.absorb_need",
+   "to": "ck.absorb",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Area neighbours must give up is an input to the formula for Edit can be absorbed.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r234",
+   "from": "un.iwf",
+   "to": "un.carpet",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Internal wall factor is an input to the formula for RERA carpet area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r235",
+   "from": "un.carpet",
+   "to": "un.carpet_sqft",
+   "type": "formula",
+   "sign": "+",
+   "rule": "RERA carpet area is an input to the formula for RERA carpet (sqft).",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r236",
+   "from": "rm.balcony.d",
+   "to": "un.balcony",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Balcony depth is an input to the formula for Balcony area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r237",
+   "from": "rm.balcony.l",
+   "to": "un.balcony",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Balcony length is an input to the formula for Balcony area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r238",
+   "from": "un.carpet",
+   "to": "un.bua",
+   "type": "formula",
+   "sign": "+",
+   "rule": "RERA carpet area is an input to the formula for Unit built-up (construction).",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r239",
+   "from": "un.balcony",
+   "to": "un.bua",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Balcony area is an input to the formula for Unit built-up (construction).",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r240",
+   "from": "un.ewf",
+   "to": "un.bua",
+   "type": "formula",
+   "sign": "+",
+   "rule": "External wall + shaft factor is an input to the formula for Unit built-up (construction).",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r241",
+   "from": "un.fsi_ratio",
+   "to": "un.fsi",
+   "type": "formula",
+   "sign": "+",
+   "rule": "FSI area / carpet is an input to the formula for Unit FSI area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r242",
+   "from": "un.edit_mode",
+   "to": "un.frontage",
+   "type": "formula",
+   "sign": "~",
+   "rule": "When a room changes… is an input to the formula for Unit frontage.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r243",
+   "from": "un.frontage_locked",
+   "to": "un.frontage",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Locked unit frontage is an input to the formula for Unit frontage.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r244",
+   "from": "un.frontage",
+   "to": "un.depth",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Unit frontage is an input to the formula for Unit depth.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r245",
+   "from": "un.depth",
+   "to": "ck.un_depth",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Unit depth is an input to the formula for Unit depth within daylight limit.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r248",
+   "from": "reg.park_per_unit",
+   "to": "un.parking",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Cars required per unit is an input to the formula for Cars needed per unit.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r249",
+   "from": "reg.visitor_pct",
+   "to": "un.parking",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Visitor parking share is an input to the formula for Cars needed per unit.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r251",
+   "from": "fp.lift_extra",
+   "to": "fp.lifts",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Extra lifts (beyond the standard) is an input to the formula for Lifts per tower.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r252",
+   "from": "reg.code",
+   "to": "fp.lifts",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Applicable code is an input to the formula for Lifts per tower.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r253",
+   "from": "fp.height",
+   "to": "fp.lifts",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Building height is an input to the formula for Lifts per tower.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r254",
+   "from": "reg.h_70",
+   "to": "fp.lifts",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Mumbai 70 m fire threshold is an input to the formula for Lifts per tower.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r255",
+   "from": "fp.lifts",
+   "to": "fp.lifts_core",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Lifts per tower is an input to the formula for Lifts per core.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r256",
+   "from": "fp.cores",
+   "to": "fp.lifts_core",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Cores per tower is an input to the formula for Lifts per core.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r257",
+   "from": "fp.cores",
+   "to": "fp.stairs",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Cores per tower is an input to the formula for Staircases per tower.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r258",
+   "from": "fp.risers",
+   "to": "fp.stair_each",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Risers per floor is an input to the formula for Area per staircase.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r259",
+   "from": "reg.code",
+   "to": "fp.stair_each",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Applicable code is an input to the formula for Area per staircase.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r260",
+   "from": "fp.height",
+   "to": "fp.stair_each",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Building height is an input to the formula for Area per staircase.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r261",
+   "from": "reg.h_70",
+   "to": "fp.stair_each",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Mumbai 70 m fire threshold is an input to the formula for Area per staircase.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r262",
+   "from": "fp.lifts",
+   "to": "fp.core_area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Lifts per tower is an input to the formula for Core area per floor.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r263",
+   "from": "fp.cores",
+   "to": "fp.core_area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Cores per tower is an input to the formula for Core area per floor.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r264",
+   "from": "fp.stairs",
+   "to": "fp.core_area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Staircases per tower is an input to the formula for Core area per floor.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r265",
+   "from": "fp.stair_each",
+   "to": "fp.core_area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Area per staircase is an input to the formula for Core area per floor.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r266",
+   "from": "fp.tower_units",
+   "to": "fp.units_per_lift",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Units per tower is an input to the formula for Units served per lift.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r267",
+   "from": "fp.lifts",
+   "to": "fp.units_per_lift",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Lifts per tower is an input to the formula for Units served per lift.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r268",
+   "from": "reg.units_per_lift_max",
+   "to": "ck.lifts",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Max units served per lift is an input to the formula for Lift service level.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r269",
+   "from": "fp.units_per_lift",
+   "to": "ck.lifts",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Units served per lift is an input to the formula for Lift service level.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r270",
+   "from": "fp.upf",
+   "to": "fp.corr_len",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Units per floor is an input to the formula for Corridor length.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r271",
+   "from": "fp.corr_w",
+   "to": "fp.corr_area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Corridor width is an input to the formula for Corridor area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r272",
+   "from": "fp.corr_len",
+   "to": "fp.corr_area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Corridor length is an input to the formula for Corridor area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r273",
+   "from": "fp.upf",
+   "to": "fp.carpet",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Units per floor is an input to the formula for Carpet per floor.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r274",
+   "from": "un.carpet",
+   "to": "fp.carpet",
+   "type": "formula",
+   "sign": "+",
+   "rule": "RERA carpet area is an input to the formula for Carpet per floor.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r275",
+   "from": "fp.core_area",
+   "to": "fp.bua",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Core area per floor is an input to the formula for Construction area per floor.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r276",
+   "from": "fp.corr_area",
+   "to": "fp.bua",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Corridor area is an input to the formula for Construction area per floor.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r277",
+   "from": "fp.upf",
+   "to": "fp.fsi",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Units per floor is an input to the formula for FSI area per floor.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r278",
+   "from": "fp.common_fsi",
+   "to": "fp.fsi",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Share of core counted in FSI is an input to the formula for FSI area per floor.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r279",
+   "from": "fp.core_area",
+   "to": "fp.fsi",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Core area per floor is an input to the formula for FSI area per floor.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r280",
+   "from": "fp.corr_area",
+   "to": "fp.fsi",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Corridor area is an input to the formula for FSI area per floor.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r281",
+   "from": "fp.carpet",
+   "to": "fp.eff",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Carpet per floor is an input to the formula for Plate efficiency (carpet / construction).",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r282",
+   "from": "fp.eff",
+   "to": "ck.eff",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Plate efficiency (carpet / construction) is an input to the formula for Efficiency target met.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r283",
+   "from": "fp.config",
+   "to": "fp.aspect",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Tower configuration is an input to the formula for Footprint aspect (L/W).",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r284",
+   "from": "fp.fill",
+   "to": "fp.L",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Footprint fill of bounding box is an input to the formula for Footprint length.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r285",
+   "from": "fp.aspect",
+   "to": "fp.L",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Footprint aspect (L/W) is an input to the formula for Footprint length.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r286",
+   "from": "fp.L",
+   "to": "fp.W",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Footprint length is an input to the formula for Footprint width.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r287",
+   "from": "fp.aspect",
+   "to": "fp.W",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Footprint aspect (L/W) is an input to the formula for Footprint width.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r293",
+   "from": "fp.base_h",
+   "to": "fp.height",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Ground + podium + deck height is an input to the formula for Building height.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r294",
+   "from": "reg.refuge_req",
+   "to": "fp.refuge",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Refuge floors required is an input to the formula for Refuge floors.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r295",
+   "from": "fp.upf",
+   "to": "fp.tower_units",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Units per floor is an input to the formula for Units per tower.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r296",
+   "from": "fp.fsi",
+   "to": "fp.tower_fsi",
+   "type": "formula",
+   "sign": "+",
+   "rule": "FSI area per floor is an input to the formula for FSI area per tower.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r297",
+   "from": "fp.floors",
+   "to": "fp.tower_fsi",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Typical floors is an input to the formula for FSI area per tower.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r298",
+   "from": "fp.bua",
+   "to": "fp.tower_bua",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Construction area per floor is an input to the formula for Construction area per tower.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r299",
+   "from": "fp.floors",
+   "to": "fp.tower_bua",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Typical floors is an input to the formula for Construction area per tower.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r300",
+   "from": "reg.height_cap",
+   "to": "ck.height_cap",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Height cap (AAI / road width / zone) is an input to the formula for Within height cap.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r301",
+   "from": "fp.height",
+   "to": "ck.height_cap",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Building height is an input to the formula for Within height cap.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r302",
+   "from": "reg.h_70",
+   "to": "fp.class",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Mumbai 70 m fire threshold is an input to the formula for Height class.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r303",
+   "from": "reg.highrise_h",
+   "to": "fp.class",
+   "type": "formula",
+   "sign": "~",
+   "rule": "High-rise threshold is an input to the formula for Height class.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r304",
+   "from": "mp.plot_gross",
+   "to": "mp.plot_net",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Plot area (gross) is an input to the formula for Net plot area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r305",
+   "from": "mp.road_widen",
+   "to": "mp.plot_net",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Road widening / reservations is an input to the formula for Net plot area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r310",
+   "from": "mp.setback",
+   "to": "ck.setback",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Setback provided is an input to the formula for Setback provided >= required.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r313",
+   "from": "mp.plot_net",
+   "to": "mp.buildable",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Net plot area is an input to the formula for Buildable area (inside setbacks).",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r315",
+   "from": "mp.perimeter",
+   "to": "mp.buildable",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Plot perimeter is an input to the formula for Buildable area (inside setbacks).",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r316",
+   "from": "mp.road_widen",
+   "to": "mp.buildable",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Road widening / reservations is an input to the formula for Buildable area (inside setbacks).",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r331",
+   "from": "fp.tower_units",
+   "to": "mp.units",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Units per tower is an input to the formula for Total units.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r333",
+   "from": "mp.amenity_fsi",
+   "to": "mp.fsi_area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Clubhouse / amenity FSI is an input to the formula for Total FSI area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r334",
+   "from": "reg.fsi_gross",
+   "to": "mp.fsi_base_area",
+   "type": "formula",
+   "sign": "~",
+   "rule": "FSI computed on gross plot is an input to the formula for Plot area FSI is computed on.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r335",
+   "from": "mp.plot_gross",
+   "to": "mp.fsi_base_area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Plot area (gross) is an input to the formula for Plot area FSI is computed on.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r336",
+   "from": "mp.fsi_base_area",
+   "to": "mp.fsi",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Plot area FSI is computed on is an input to the formula for FSI consumed.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r337",
+   "from": "mp.fsi",
+   "to": "ck.fsi",
+   "type": "formula",
+   "sign": "-",
+   "rule": "FSI consumed is an input to the formula for FSI within permissible.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r338",
+   "from": "reg.fsi_perm",
+   "to": "mp.fsi_left",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Permissible FSI is an input to the formula for FSI headroom.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r339",
+   "from": "mp.fsi_base_area",
+   "to": "mp.fsi_left",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Plot area FSI is computed on is an input to the formula for FSI headroom.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r340",
+   "from": "mp.fsi_area",
+   "to": "mp.fsi_left",
+   "type": "formula",
+   "sign": "-",
+   "rule": "Total FSI area is an input to the formula for FSI headroom.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r342",
+   "from": "fp.tower_bua",
+   "to": "mp.bua",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Construction area per tower is an input to the formula for Total construction area.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r350",
+   "from": "mp.members",
+   "to": "mp.rehab_fsi",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Existing members to rehouse is an input to the formula for FSI given to members.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r351",
+   "from": "un.member_carpet",
+   "to": "mp.rehab_fsi",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Member unit carpet is an input to the formula for FSI given to members.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r352",
+   "from": "un.fsi_ratio",
+   "to": "mp.rehab_fsi",
+   "type": "formula",
+   "sign": "~",
+   "rule": "FSI area / carpet is an input to the formula for FSI given to members.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r353",
+   "from": "mp.units",
+   "to": "mp.sale_units",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Total units is an input to the formula for Units left for sale.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r356",
+   "from": "un.parking",
+   "to": "mp.park_req",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Cars needed per unit is an input to the formula for Parking required.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r361",
+   "from": "mp.park_mode",
+   "to": "ck.carlift",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Parking access mode is an input to the formula for Car lifts can handle the cars.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r362",
+   "from": "mp.car_lifts",
+   "to": "ck.carlift",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Car lifts installed is an input to the formula for Car lifts can handle the cars.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r363",
+   "from": "mp.park_req",
+   "to": "ck.carlift",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Parking required is an input to the formula for Car lifts can handle the cars.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r364",
+   "from": "mp.upper_cars",
+   "to": "ck.carlift",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Cars on ground + podium is an input to the formula for Car lifts can handle the cars.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r423",
+   "from": "fp.k_rehab_upf",
+   "to": "fp.k_rehab_floors",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Rehab tenements per floor is an input to the formula for Rehab tower floors.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r424",
+   "from": "fp.k_sale_plate",
+   "to": "fp.k_sale_floors",
+   "type": "formula",
+   "sign": "~",
+   "rule": "Sale tower FSI per floor is an input to the formula for Sale tower floors.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r435",
+   "from": "reg.h_70",
+   "to": "ck.h_70",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Mumbai 70 m fire threshold is an input to the formula for Hospital stays under 70 m.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "auto": true
+  },
+  {
+   "id": "r436",
+   "from": "mp.road_width",
+   "to": "reg.front_req",
+   "type": "formula",
+   "sign": "-",
+   "rule": "A wider road lets a tall tower keep a smaller front open space: H <= 3 x (road + front).",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "A wider road lets a tall tower keep a smaller front open space: H <= 3 x (road + front)."
+    }
+   ]
+  },
+  {
+   "id": "r437",
+   "from": "fp.height",
+   "to": "reg.front_req",
+   "type": "threshold",
+   "sign": "+",
+   "rule": "A taller tower needs more front open space, up to 9 / 12 m when the height limit falls away.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "A taller tower needs more front open space, up to 9 / 12 m when the height limit falls away."
+    }
+   ]
+  },
+  {
+   "id": "r438",
+   "from": "reg.code",
+   "to": "reg.front_req",
+   "type": "influence",
+   "sign": "+",
+   "rule": "The rulebook decides how the road-side margin is set.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "The rulebook decides how the road-side margin is set."
+    }
+   ]
+  },
+  {
+   "id": "r439",
+   "from": "reg.front_req",
+   "to": "mp.setback",
+   "type": "constraint",
+   "sign": "+",
+   "rule": "Road edges must keep at least the front open space.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "Road edges must keep at least the front open space."
+    }
+   ]
+  },
+  {
+   "id": "r440",
+   "from": "reg.scheme",
+   "to": "reg.setback_req",
+   "type": "influence",
+   "sign": "-",
+   "rule": "Redevelopment schemes allow 3 / 6 / 9 / 12 m side spaces.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "Redevelopment schemes allow 3 / 6 / 9 / 12 m side spaces."
+    }
+   ]
+  },
+  {
+   "id": "r442",
+   "from": "reg.scheme",
+   "to": "reg.park_per_unit",
+   "type": "influence",
+   "sign": "-",
+   "rule": "Redevelopment schemes need half the parking.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "Redevelopment schemes need half the parking."
+    }
+   ]
+  },
+  {
+   "id": "r445",
+   "from": "reg.code",
+   "to": "reg.visitor_pct",
+   "type": "influence",
+   "sign": "+",
+   "rule": "DCPR asks 25% visitor parking.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "DCPR asks 25% visitor parking."
+    }
+   ]
+  },
+  {
+   "id": "r446",
+   "from": "reg.code",
+   "to": "reg.stall_len",
+   "type": "influence",
+   "sign": "+",
+   "rule": "DCPR stalls are 5.5 m long.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "DCPR stalls are 5.5 m long."
+    }
+   ]
+  },
+  {
+   "id": "r447",
+   "from": "reg.stall_len",
+   "to": "mp.ecs_area",
+   "type": "formula",
+   "sign": "+",
+   "rule": "Longer stalls take more area per car.",
+   "confidence": "high",
+   "source": "domain",
+   "status": "active",
+   "evidence": [
+    {
+     "project": "dcpr2034",
+     "note": "Longer stalls take more area per car."
+    }
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "id": "silversky",
+   "name": "SilverSky",
+   "location": "Padi, Ambattur, Chennai (TN)",
+   "type": "4-tower high-rise residential; TNCDBR 2019",
+   "files": [
+    "21092026 SILVERSKY (TO GULREZ).dwg",
+    "261010-silversky-option1 package.dxf",
+    "261010-silversky-option2 package.dxf"
+   ],
+   "facts": [
+    "FMB plot 17,503.74 sqm (78.50 grounds); FSI 3.0 on gross = 52,512 sqm; OSR 1,750 sqm (10%)",
+    "Height/setback pairs: 66 m @ 3.1 m F-F -> 13 m, 70 m @ 3.3 m -> 14 m (earlier scheme 12 m)",
+    "Buildable envelope 8,423 (13 m) / 8,240 (14 m) / 7,956 sqm (setback from road-widened line)",
+    "Sept: 2 combined linear blocks 29.76 x 90.35 m or 4 singles 13-14 m apart; Oct: 4 cruciform towers on a fixed 5.80 x 23.30 m core",
+    "Unit ladder per tower T1-T4: 983/1107 ... 1357/1471 sqft; footprints 874.6 -> 1,053.9 sqm",
+    "6 units / 8 lifts per tower; corridor 2.55 m; parking 673-1,055 cars across options; EIA greenbelt 18-21%",
+    "Data warnings: a \"14.0\" dimension is really 13.45 m; Sept unit outlines were not redrawn when labels changed; car block \"5.5x2.5\" is drawn 5.0 x 2.5 m; OPTION-1B greenbelt label is stale"
+   ]
+  },
+  {
+   "id": "lokhandwala",
+   "name": "Lokhandwala",
+   "location": "Mumbai (DCPR 2034)",
+   "type": "Redevelopment: composite (member + sale) towers",
+   "files": [
+    "260901-lokhandwala package-option1&2.dwg"
+   ],
+   "facts": [
+    "Stringent plot 20,907.86 sqm; RG 1,939.2 sqm (9.3%), AOS 1,587 sqm (7.6%)",
+    "FSI area = carpet x 1.12-1.17; construction = FSI area + constant common block per core (165 / 176 / 156 sqm)",
+    "Option 1 -> 2: bigger member and sale units, plates 2.3-3.4 m longer, T2-T6 gap 10.3-11.3 -> 4.2-4.4 m; twin tower 7 -> 6 units per wing to recover",
+    "1A/2A \"5 composite + 1 pure sale\" vs 1B/2B \"6 composite\": only T3 changes plate types",
+    "6 units -> 8 lifts, 7 units -> 9 lifts; 2 stairs per core; 7.5 / 5.0 m column bays = 3 / 2 cars",
+    "Basement 14,707.6 sqm (70% of plot) ~32 sqm/car (B1 36-37 with tanks); ramps 36-37 m at ~1:11 = 3.3 m storey; small cars 38% -> 64%"
+   ]
+  },
+  {
+   "id": "merwanbaug",
+   "name": "Merwanbaug",
+   "location": "Mumbai",
+   "type": "Redevelopment tower (rehab occupants + sale)",
+   "files": [
+    "merwanbaug floor plan.dwg"
+   ],
+   "facts": [
+    "Podium-1 3,240 sqm: 95 cars (lifts grouped) vs 94 (lifts split 2+2); adjacent driveway 4.8 -> 4.3 m; 3BHK 900 -> 895 sqft",
+    "2BHK 1,010 sqft in two layouts at the same area: living 3.40 -> 3.60 m while three rooms narrow 0.15 m",
+    "Rehab occupant units 370 / 375 sqft, each in two layouts",
+    "Rooms add up to 86-89% of stated unit areas",
+    "Fire lift 2.4 x 2.3, stretcher lift, passenger lifts 3.0 x 2.5, ELV / electrical / FHC shafts sized"
+   ]
+  },
+  {
+   "id": "bandra",
+   "name": "Bandra feasibility",
+   "location": "Bandra, Mumbai",
+   "type": "Single-tower feasibility either side of 70 m",
+   "files": [
+    "bandra feasibility.dwg"
+   ],
+   "facts": [
+    "975 sqm plot, 15.5 x 22.5 m envelope; setbacks 9 / 6 / 4.5 / 6 m in both schemes",
+    "G+19 (67.2 m) vs G+31 (106.8 m): +1 lift, bigger stairs, core 95.3 -> 124.3 sqm, net plate 231 -> 202 sqm",
+    "Refuge at 6th and every 7th floor: floor((N-6)/7)+1; ~16.3 sqm of plate per refuge floor",
+    "Risers 150 mm: 22 / 24 / 28 for 3.3 / 3.6 / 4.2 m; height = 4.2 + 3.6 + (N-1) x 3.3",
+    "2 car lifts 3.8 x 6.45 m instead of a ramp; basement 76% of plot at 27.5 sqm/car"
+   ]
+  },
+  {
+   "id": "bandra-gridsel",
+   "name": "Bandra gridsel",
+   "location": "Bandra, Mumbai",
+   "type": "Slim tower typical + refuge floor",
+   "files": [
+    "bandra-gridsel-feasibility.dwg"
+   ],
+   "facts": [
+    "1,456 sqft unit with full room schedule (living 5.15 x 4.5, bedrooms 3.45 x 3.80 / 3.75 x 3.50, toilets 1.5 x 2.4)",
+    "Refuge area 3 x 3.6 m slotted into the shaft void beside the stair: no unit lost"
+   ]
+  },
+  {
+   "id": "khar-design",
+   "name": "Khar design",
+   "location": "Khar, Mumbai (CTS 1143A/1144, 18.30 m W. Ambedkar Rd)",
+   "type": "SRA scheme: rehab tower + sale tower, many use variants",
+   "files": [
+    "Khar-Design 01.dwg"
+   ],
+   "facts": [
+    "PROFORMA-A (x11): gross 8,295 -> net 2,225.75 -> FSI plot 3,040 -> permissible 11,626.5 -> rehab 8,650.46 + amenity 2,157.47 -> sale x0.85 = 9,186.74 -> total 17,837.20 (FSI 5.87)",
+    "P.G. reservation 5,255 sqm (63%) not added back; 6 m public access road crosses the site",
+    "Parking on a 1,756 sqm basement: ramp 39 cars, 2 car lifts 45, 3 car lifts 42; ground shops 4,125 / 5,015 / 4,765 sqft",
+    "Same envelope as studio+1BHK, student housing (15 rooms), office (2 tenancies), hotel (~13 keys), mixed use",
+    "Rehab tower: 14 tenements/floor of ~27.7 sqm, ~15 floors; 6 m between towers and on the east margin"
+   ]
+  },
+  {
+   "id": "khar-hospital",
+   "name": "Khar hospital",
+   "location": "Khar, Mumbai (same plot as Khar design)",
+   "type": "19-level hospital, programme swap of the sale tower",
+   "files": [
+    "Khar_Hospital_CAD_Set_MASTER.dwg"
+   ],
+   "facts": [
+    "B2 + B1 + G + 17 floors, roof +62.1 m; F-F 3.3 (wards), 4.2 (OT / ICU / imaging), 4.8 (service basement)",
+    "Plate 670.6 sqm typical, 450.4 ground, 481.9 basements; fixed core 115.8 sqm (17%), 7 lift slots / 6 lifts",
+    "Ward module 3.6 x 6.05 m (21.8 sqm) on a 2.55 m corridor; 144 beds; ~82 sqm per bed",
+    "Refuge on L7 (first above 24 m) and L14; each costs 3 beds",
+    "CSSD below OT, plant floor between OT and ICU; ambulance in from the road, out via the east fire lane; terrace oxygen plant"
+   ]
+  },
+  {
+   "id": "nh5",
+   "name": "NH-5 Terrum",
+   "location": "SSG Group (site levels 944-947 m)",
+   "type": "24 luxury villas + clubhouse",
+   "files": [
+    "250919-nh5-sample unit plans.dwg",
+    "250924-nh5-sample unit- typology 1to3.dwg",
+    "251010-nh5-all typology-for area statement.dwg"
+   ],
+   "facts": [
+    "5.04 ac; villa block 18.45 x 10.0 m with fixed 60' x 23' lawn; ~850 sqm land per villa; 21.7% coverage (36.9% with lawns)",
+    "Mix T1 9 / T2 4 / T3 6 / T4 2 / T5 3; T2-T4 are T1 turned 90 deg for narrow frontage; T5 adds a basement under the lawn",
+    "Basements at -3.90 m lit by courtyards / skylights; 7.5 m spine + 6 m cluster drives per 3 villas; 3 bays per villa",
+    "Floors 3.6 m, terrace room 3.2 m, parapet 1.2 m; villas step 0.5 m along contours",
+    "Typology 1 variants 5000 / 4700 / 4400 / 4150 sqft (labels not updated: low confidence); the typology 1-3 file could only be read partially"
+   ]
+  },
+  {
+   "id": "dcpr2034",
+   "name": "DCPR 2034 (Mumbai)",
+   "location": "Greater Mumbai",
+   "type": "Regulation: Development Control & Promotion Regulations 2034, sanctioned",
+   "files": [
+    "https://portal.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Chief%20Engineer%20(Development%20Plan)/Docs/SANCTIONED%20DP2034/DCPR/DCPR%202034.pdf"
+   ],
+   "facts": [
+    "41(2) Table A: side/rear H/4, min 3.6 m to 32 m, max 12 m to 70 m, max 16 m to 120 m, 20 m above",
+    "41(1)(a): open spaces separate for each building/wing (gap = sum of both)",
+    "43(1): H <= 3 x (road + front); no limit with 9 m (road <= 9 m) / 12 m front",
+    "27: LOS 15/20/25%; 14(A): amenity 5% / 500 sqm + 10% beyond 10000 sqm",
+    "31(3): fungible 35%; 44: 1/4, 1/2, 1, 2 cars by carpet 45/60/90 sqm + 25% visitors, stall 2.5 x 5.5 m"
+   ]
+  },
+  {
+   "id": "p136b",
+   "name": "p136b · approval drawing set (reference)",
+   "location": "Mumbai (rehab + sale redevelopment)",
+   "type": "One residential tower, PreDCR layers: G + 13 + terrace + OHT, one flat per floor, car-parking tower",
+   "files": [
+    "source/p136b-20261019_clean.dxf"
+   ],
+   "facts": [
+    "17 floor plans on _Floor; one flat per typical floor, RERA carpet 373-402 sqm (4,018-4,323 sqft)",
+    "Core: 3 passenger lifts, 2 staircases + external fire staircase, 5.28 sqm lift-lobby passage",
+    "Rehab units 202, 402, 602; ground-floor amenities (consumer market, library, tailor, vegetable vendor); 1st-floor office (sale)",
+    "Car-parking tower with 2 car lifts, 13 levels, machine room; refuge 115.34 sqm on the 7th floor",
+    "Services: FC room, meter room, DG set, pump room, alternate source meter, fire tank, OHT; chajjas 200 mm, ODU service slabs"
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "living15",
+   "label": "Enlarge living room +15% (depth)",
+   "start": "rm.living.d",
+   "factor": 1.15,
+   "desc": "Your example: a bigger living room grows the unit, the plate, the tower footprint, and eats the gap between towers."
+  },
+  {
+   "id": "livingw",
+   "label": "Widen living room by 0.6 m",
+   "start": "rm.living.w",
+   "delta": 0.6,
+   "desc": "Widening (not deepening) lengthens the façade: frontage, corridor and footprint all grow."
+  },
+  {
+   "id": "f2f33",
+   "label": "Floor-to-floor 3.1 → 3.3 m (SilverSky 1A→1B)",
+   "start": "fp.f2f",
+   "set": 3.3,
+   "desc": "Exactly the SilverSky option pair: same 20 floors, height 66 → 70 m, setback required 13 → 14 m."
+  },
+  {
+   "id": "floors4",
+   "label": "Add 4 floors",
+   "start": "fp.floors",
+   "delta": 4,
+   "desc": "Uses FSI headroom, but height crosses thresholds: setback steps, refuge floors, lift load."
+  },
+  {
+   "id": "roadw",
+   "label": "Road widening +1,500 sqm",
+   "start": "mp.road_widen",
+   "delta": 1500,
+   "desc": "Less buildable land; in TN FSI stays on the gross plot, in Mumbai it falls with the net plot."
+  },
+  {
+   "id": "mum70",
+   "label": "Mumbai: push the tower past 70 m",
+   "start": "fp.floors",
+   "set": 19,
+   "base": {
+    "reg.code": "DCPR-2034",
+    "reg.tdr": 1.0
+   },
+   "desc": "Bandra under-70 vs over-70: one more lift, larger stairs, refuge floors, and a smaller net plate."
+  },
+  {
+   "id": "absorb",
+   "label": "Widen living 0.2 m but keep the unit area",
+   "start": "rm.living.w",
+   "delta": 0.2,
+   "base": {
+    "un.edit_mode": "Absorb inside the unit"
+   },
+   "desc": "Merwanbaug-style: the unit total is held, the cascade stops at the unit and the neighbours narrow."
+  },
+  {
+   "id": "absorb2",
+   "label": "Widen living 2.4 m inside a locked unit",
+   "start": "rm.living.w",
+   "delta": 2.4,
+   "base": {
+    "un.edit_mode": "Absorb inside the unit"
+   },
+   "desc": "Too big to absorb: the neighbours hit their minimums, so the edit has to grow the unit after all."
+  },
+  {
+   "id": "setref",
+   "label": "Measure setback from road-widened line",
+   "start": "mp.setback_ref",
+   "set": "Road-widened line",
+   "desc": "SilverSky OPTION1B-Revised: the envelope loses about the widening strip again."
+  }
+ ],
+ "layout": {},
+ "changelog": []
+}
