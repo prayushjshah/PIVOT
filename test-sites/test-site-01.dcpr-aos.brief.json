@@ -1,0 +1,88 @@
+{
+  "name": "Test site 01 - DCPR 2034 + 7.5% amenity open space",
+  "site": [
+    [
+      0,
+      0
+    ],
+    [
+      146,
+      0
+    ],
+    [
+      163,
+      58
+    ],
+    [
+      151,
+      112
+    ],
+    [
+      112,
+      150
+    ],
+    [
+      66,
+      147
+    ],
+    [
+      63,
+      122
+    ],
+    [
+      24,
+      127
+    ],
+    [
+      -9,
+      70
+    ]
+  ],
+  "edges": {
+    "default": {
+      "margin": 7,
+      "auto": true,
+      "type": "side"
+    },
+    "road": {
+      "y": 0,
+      "margin": 15,
+      "auto": false
+    }
+  },
+  "code": "DCPR-2034",
+  "fsi": 3.0,
+  "fsiBasis": "gross",
+  "heightCap": 0,
+  "baseHeight": 4.5,
+  "osMode": "pct",
+  "osPct": 10,
+  "osWhere": "end-b",
+  "osClear": 3,
+  "osNatural": true,
+  "program": "Residential",
+  "mix": [
+    {
+      "type": "3BHK",
+      "sqft": 1250,
+      "pct": 50
+    },
+    {
+      "type": "2.5BHK",
+      "sqft": 1000,
+      "pct": 30
+    },
+    {
+      "type": "2BHK",
+      "sqft": 800,
+      "pct": 20
+    }
+  ],
+  "cars": 0,
+  "basementOffset": 3,
+  "maxBasements": 2,
+  "parkMode": "Ramp",
+  "allowPodium": true,
+  "maxTowers": 8,
+  "aosArea": 1550
+}
