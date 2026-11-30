@@ -1,0 +1,1714 @@
+{
+ "project": {
+  "name": "SilverSky",
+  "location": "Survey Nos. 327/1B, 327/2 & 328, Padi village, Ambattur taluk, Chennai, Tamil Nadu (ex-Britannia Industries Ltd., Padi land; context roads M.T.H. Road, Appadurai St, Vanniar St, Seeralan St; HT power line nearby)",
+  "type": "High-rise residential group development, 4 towers (phases 1-4), basement + ground + podium + E-deck/clubhouse + typical floors",
+  "units": "metres in model space (INSUNITS 4 in big file, 0 in packages); areas in sqm unless stated; unit labels in sq.ft",
+  "plot": {
+   "FMB_polygon_sqm": 17503.74,
+   "label_sqm": 17504,
+   "label_sqft": "1,88,396 sqft = 78.50 grounds",
+   "bbox_m": "93.24 x 225.94 (long N-S, irregular, tapering SE tail)",
+   "post_road_widening_polygon_sqm": 17140.94
+  },
+  "FSI": {
+   "permissible": 3.0,
+   "total_FSI_area_sqm": 52512,
+   "total_FSI_area_sqft": 565239,
+   "source": "big file texts @(1250..1306, 1864..1881): 'PLOT AREA - 17,504 SQ MTS', 'FSI - 3.0', 'TOTAL FSI GENERATED - 52,512 SQ MTS', '5,65,239 SQ FT'"
+  },
+  "timeline": "21-09-2026 master file (options 1/1A/1B/1B-revised/2, EIA, vastu) -> 10-10-2026 option packages (cruciform towers). Package sheets also exist inside the big file at identical coordinates.",
+  "method": "ezdxf extraction cached to pickles (texts incl. nested block texts, inserts with bboxes, closed polylines with areas, lines, dimensions); shapely for setback/clearance measurement; hatch areas via ezdxf.path; ~25 renders (ezdxf drawing frontend + fast wireframe) in scratchpad/png/silversky_*.png"
+ },
+ "files": [
+  {
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "size": "79 MB, 136,847 entities",
+   "extents": "x -281..22104, y -6358..1968",
+   "contents": "Land survey sketches + FSI note (y 400..1900); early massing studies (x 3300..8200, y 400..1300) incl. 13m-vs-14m setback comparison sheet; OPTION1, OPTION2 (y ~-1400..-975); OPTION1A (y -2834..-2381); OPTION1B (y -4185..-3732); vastu entry; EIA Details (x 8202..9260, y -4936..-4529); OPTION1B-Revised Setback (y -6358..-5904); early RERA-1675 scheme site plan (x 9651..10058); package studies & copies of the Oct packages (x 15758..22104, y -2636..-1040)."
+  },
+  {
+   "file": "261010-silversky-option1 package.dxf",
+   "size": "1.4 MB, 1,843 entities",
+   "extents": "x 16975..18167, y -2414..-1863",
+   "contents": "Option 1 package: BASEMENT / GROUND / PODIUM / E-DECK LEVEL / TYPICAL FLOOR PLAN sheets (each 167.6 x 237.0 m frame, 200 m pitch, titles at y -2034.5)."
+  },
+  {
+   "file": "261010-silversky-option2 package.dxf",
+   "size": "1.8 MB, 3,174 entities",
+   "extents": "x 19158..20350, y -2414..-1863",
+   "contents": "Option 2 package: BASEMENT / GROUND / PODIUM / TYPICAL / CLUBHOUSE LEVEL FLOOR PLAN sheets."
+  }
+ ],
+ "sheets": [
+  {
+   "id": "S01",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "title": "SKETCH SHOWING LAND BUILDING IN SURVEY NUMBER 327/1B, 327/2 & 328, PADI VILLAGE, AMBATTUR TALUK (x12 copies) + BRITANNIA INDUSTRIES LTD., PADI",
+   "window": [
+    -300,
+    380,
+    3000,
+    1900
+   ],
+   "png": "png/silversky_M_land.png",
+   "shows": "Existing industrial campus survey, plot carve-out and many early massing overlays on the survey.",
+   "key_numbers": {
+    "plot_alt_A": "1,88,303 Sqft labelled '77.46 Ground' (188303/2400 = 78.46 -> label looks like a typo)",
+    "plot_alt_B": "1,88,396 Sqft = 78.50 Ground (= 17,502.6 sqm ~ FMB 17,503.74)",
+    "road_strip": "Road - 3838 sft (= 356.6 sqm; DIMENSIONS-layer strip 6.0 x 135.7 m bbox on the EAST edge)",
+    "parent_land": "AREA = 2 ACRES AND 16.25 CENTS OUT OF 8 ACRES 60 CENTS MARKED IN RED",
+    "context": "High Tension Power Line; 'Tower Line Ht: 8.639m'; existing building heights Ht 3.42..15.59 m; (G+1)/(G+2)/(G+3) neighbours; M.T.H. ROAD; Bus stop",
+    "early_envelopes": "WALL-03 polygons 8,764.03 and 8,614.75 sqm (71.2 x 193.4 m)"
+   }
+  },
+  {
+   "id": "S02",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "title": "FSI note",
+   "window": [
+    1240,
+    1855,
+    1320,
+    1885
+   ],
+   "key_numbers": {
+    "plot_area": "17,504 sqm",
+    "FSI": 3.0,
+    "FSI_area": "52,512 sqm = 5,65,239 sqft"
+   }
+  },
+  {
+   "id": "S03",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "title": "Early massing row (untitled site studies)",
+   "window": [
+    3250,
+    380,
+    8150,
+    1300
+   ],
+   "png": "png/silversky_N_upper_row.png",
+   "shows": "~18 site-plan massings on the 17,140.94 sqm (post-widening) plot; room-labelled typical (BEDROOM-1/2/3, LIVING, DINING, KITCHEN, UTILITY, BALCONY, FOYER, POWDER TOILET, STAFF ROOM/TOILET, STUDY).",
+   "key_numbers": {
+    "unit_labels": "900 2.5bhk, 1150 3bhk, 1300 3bhk, 1200 3bhk, 1350 3bhk",
+    "envelopes": "8,097.03 / 8,118.46 / 8,240.37 / 8,580.35 sqm with 14.0 m W/N setbacks and 14.0-14.8 m E (from original boundary); 47.2-50.1% of plot",
+    "unit_polygons_per_floor": "12, 14, 16, 16, 16, 20, 20 (Duct SPA unit outlines ~111.84 sqm)",
+    "OSR": "1,761.78 sqm (10.07% of FMB plot), 14.0 m from envelope"
+   }
+  },
+  {
+   "id": "S04",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "title": "'14m setback - Building height-70m & Floor to FLoor 3.3m' vs '13m setback - Building height-66m & Floor to FLoor 3.1m' + 'Combined tower' / 'Single Tower'",
+   "window": [
+    6055,
+    331,
+    6918,
+    757
+   ],
+   "png": "png/silversky_H_setback_cmp.png",
+   "shows": "Same 2-block (combined tower) layout tested under 14 m and 13 m setbacks; tower-type legend.",
+   "key_numbers": {
+    "envelope_14m": "8,240.37 sqm (48.1% of 17,140.94); W 14.00, N 13.92, E 14.79 to original boundary, OSR 13.99",
+    "envelope_13m": "8,423.48 sqm (49.1%); W 13.00, N 12.85, E 14.05, OSR 13.00",
+    "delta": "-183.1 sqm (-2.2%) for +1 m setback",
+    "blocks": "two 29.76 m deep x 90.35 m blocks in both",
+    "combined_tower_block": "29.76 x 90.35 m, 12 units/floor, 4 cores, 16 lifts",
+    "single_tower_block": "29.76 x 46.07 m, 6 units/floor, 2 cores, 8 lifts",
+    "OSR_14m": "1,727.74 sqm",
+    "OSR_13m": "1,855.47 sqm"
+   }
+  },
+  {
+   "id": "S05",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "title": "OPTION1: BASEMENT PLAN / GROUND FLOOR PLAN / PODIUM FLOOR PLAN / SITE PLAN (+typical-floor study)",
+   "window": [
+    6119.7,
+    -1610,
+    7077.7,
+    -975
+   ],
+   "png": [
+    "png/silversky_A_opt1_sheets.png",
+    "png/silversky_C_opt1_site.png",
+    "png/silversky_E_opt1_typ.png",
+    "png/silversky_V_opt1_cores.png"
+   ],
+   "shows": "Two linear COMBINED towers (Tower 1&2 NE block, Tower 3&4 SW block) staggered N-S, pool with deck between them, OSR in SE tail, EIA greenbelt along W/N/E edges.",
+   "key_numbers": {
+    "towers": "2 blocks x (2 towers x 6 units) = 24 units/floor",
+    "block_dims": "29.76 x 90.35 m each; T1&2 x 6927.00-6956.77, y -1225.09..-1134.74; T3&4 x 6890.75-6920.51, y -1313.62..-1223.28",
+    "unit_mix_per_floor": "16 x 1350 SQ.FT 3BHK + 8 x 1200 SQ.FT 3BHK (per tower 4x1350 + 2x1200)",
+    "setbacks": "W 13.0, N 13 (12.85-13.1), E 14.0 to ORIGINAL boundary (10.5-11.2 to road-widened line), to OSR 15.0 / 14.4",
+    "envelope": "8,386.76 sqm L-shape (66.02 x 180.50 m; 48.9% of 17,140.94)",
+    "inter_block": "corner clear gap 6.50 m (blocks overlap only 1.81 m in plan length)",
+    "parking": "basement 450 + ground 308 + podium 87 = 845 cars (block car_5.5x2.5, actual 5.0 x 2.5 m)",
+    "basement": "13,661.3 sqm outer (3.0 m from boundary; 0.45 m wall), 79.7% of plot",
+    "driveways": "6 m wide (2-way) driveways, 7.8 m wide driveway, 7.5 m wide 2-way ramp",
+    "services": "FIRE TANK 1&2 400 cu.m, FIRE TANK 3 200, FIRE TANK 4 200; U.G. TANK (PHASE 1&2) 180, (PHASE 3&4) 180; RAIN WATER TANK 30 per phase-pair; S.T.P 150 cu.m per phase-pair; PUMP ROOMs",
+    "pool": "15 x 24 m = 360 sqm (podium/E-deck)",
+    "lobbies": "LOBBY TOWER 1&2, LOBBY TOWER 3&4",
+    "OSR": "O.S.R 1750 SQ.MT",
+    "EIA_greenbelt": "3,707 sqm (21% of total plot) per EIA sheet; hatch measured 3,707.34",
+    "core_per_tower": "Core A: PASSENGER LIFT1 2.60X2.7M x2 + 2.61X2.7M x1, FIRE LIFT 2.30X2.30M + FIRE LOBBY 2.60X2.25M, stair, FF/ELV/P.S/F.S 0.60X0.90 shafts; Core B: PASSENGER LIFT2 2.3X2.7M x3, SERVICE LIFT 3.10X2.50M, LOBBY 2.0X2.0M, ELE. DUCT 1.35X2.7M, stair; PASSAGE 2.55M WIDE",
+    "unit_outline_polygons": "Duct SPA ~111.84 sqm (9.46 x 15.25 m; 1,204 sqft) for BOTH 1350- and 1200-labelled units (geometry not updated to labels)"
+   }
+  },
+  {
+   "id": "S06",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "title": "OPTION2: BASEMENT PLAN / GROUND FLOOR PLAN / PODIUM 1&2 FLOOR PLAN / SITE PLAN (+typical study)",
+   "window": [
+    7095.6,
+    -1430,
+    8320,
+    -975
+   ],
+   "png": [
+    "png/silversky_B_opt2_sheets.png",
+    "png/silversky_D_opt2_site.png",
+    "png/silversky_G_opt2_typ.png"
+   ],
+   "shows": "Four SEPARATE towers in a N-S zig-zag with alternating orientation (T1 & T3 long axis E-W, T2 & T4 N-S), two podiums with per-tower ramps, central pool, OSR SE.",
+   "key_numbers": {
+    "towers": "4 x 6 units = 24 units/floor; tower blocks 29.76 x 40.53 ('6 units linear') and 29.91 x 53.48 ('single tower') / 29.91 x 58.88",
+    "unit_mix_per_floor": "16 x 1350 + 8 x 1200 (same as option 1)",
+    "setbacks": "13.0 W, 13.0 N, 13.1 E, 13.0 S (dims)",
+    "tower_spacing": "13.0 / 13.9 / 13.0 / 13.0 m (dims between towers)",
+    "parking": "basement 426 + ground 174 + podium 73 = 673 cars",
+    "ramps": "6M WIDE 2 WAY RAMP (4 labels) + 7.5M WIDE 2 WAY RAMP",
+    "driveways": "6m wide 2way Driveway",
+    "services": "FIRE TANK 1..4 200 Cu.m each; U.G. TANK PHASE 1/2/4 85 Cu.m each (+ PHASE 3 with pump room); S.T.P 150 Cu.m per phase-pair; Rain Water Tank -1&2",
+    "lobbies": "LOBBY TOWER 1, 2, 3, 4",
+    "basement": "13,727.3 sqm (196.2 m long; 3.0 m from boundary)",
+    "EIA_greenbelt": "3,480 sqm (20%) label; hatch 3,479.1 sqm (19.9%)"
+   }
+  },
+  {
+   "id": "S07",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "title": "OPTION1A (4 sheets + typical study)",
+   "window": [
+    6119.7,
+    -3160,
+    7077.7,
+    -2380.8
+   ],
+   "png": [
+    "png/silversky_F_opt1A_typ.png"
+   ],
+   "shows": "Option 1 site/basement/parking unchanged; larger units in the same tower blocks.",
+   "key_numbers": {
+    "unit_mix_per_floor": "16 x 1450 SQ.FT 3BHK + 8 x 1250 SQ.FT 3BHK",
+    "block_dims": "29.76 x 90.35 m (identical to option 1)",
+    "unit_polygons": "1250 -> 116.57 sqm (1,254.7 sqft, 9.46 x 15.25); 1450 -> 132.39-139.94 sqm (1,425-1,506 sqft; 14.73 x 14.40 / 12.48 x 16.09)",
+    "parking": "450 + 308 + 87 = 845",
+    "setbacks_envelope": "same as option 1 (8,386.76 sqm)",
+    "EIA_greenbelt": "3,707 sqm (21%)"
+   }
+  },
+  {
+   "id": "S08",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "title": "OPTION1B (4 sheets + 'OPTION-1B' typical 'TOWER 1 & 2' / 'TOWER 3 & 4')",
+   "window": [
+    7119.7,
+    -4185.2,
+    8310,
+    -3731.7
+   ],
+   "png": [
+    "png/silversky_K_opt1B_sheets.png",
+    "png/silversky_K2_opt1B_typ.png"
+   ],
+   "shows": "Option 1 combined-tower layout re-dimensioned to 14 m everywhere; surface parking added along the west setback.",
+   "key_numbers": {
+    "setbacks": "14.0 W, 14.0 N, 14.0 E (to original boundary), 14.0 to OSR, 14.04 block-to-OSR",
+    "envelope": "8,304.70 sqm (65.02 x 180.5; 48.4%) [alt outline 8,691.05 with 12.46 W]",
+    "inter_block": "corner gap 5.50 m",
+    "unit_mix": "16 x 1350 + 8 x 1200 labels",
+    "parking": "basement 390 + ground 398 + podium 177 + surface 90 = 1,055",
+    "EIA_greenbelt": "label 3,707 sqm (21%) but measured green hatch on EIA sheet only 2,359 sqm (13.5%) -> label stale; west strip reduced by surface parking"
+   }
+  },
+  {
+   "id": "S09",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "title": "vastu entry (OPTION-1B typical, TOWER 1 & 2 / TOWER 3 & 4)",
+   "window": [
+    7462,
+    -4752,
+    7612,
+    -4646
+   ],
+   "png": "png/silversky_L_vastu.png",
+   "shows": "Same Option-1B typical with unit entrance markers re-checked for Vastu; door inserts identical to 1B typical (no geometric change detected).",
+   "key_numbers": {
+    "unit_mix": "per block 8 x 1350 + 4 x 1200"
+   }
+  },
+  {
+   "id": "S10",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "title": "EIA Details: OPTION-1 / OPTION-1A / OPTION-1B / OPTION-2 ground plans with EIA GREENBELT",
+   "window": [
+    8201.7,
+    -4936.1,
+    9260,
+    -4529.3
+   ],
+   "png": "png/silversky_I_eia.png",
+   "key_numbers": {
+    "OPTION-1": "3707 sq.mt (21% of total Plot) [hatch 3,707.34 = 1,939.83 L-band + 1,211.86 W strip (6.5 m) + 555.65 N wedge]",
+    "OPTION-1A": "3707 (21%) [hatch 3,707.34]",
+    "OPTION-1B": "label 3707 (21%) [hatch only 2,359.35]",
+    "OPTION-2": "3480 (20%) [hatch 3,479.13]",
+    "parking_shown": "ground 308 / 308 / 398 / 174"
+   }
+  },
+  {
+   "id": "S11",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "title": "OPTION1B-Revised Setback (4 sheets + OPTION-1B typical)",
+   "window": [
+    7077.7,
+    -6357.8,
+    8270,
+    -5904.3
+   ],
+   "png": [
+    "png/silversky_J_rev_sheets.png",
+    "png/silversky_J2_rev_typ.png"
+   ],
+   "shows": "1B with the 14 m east setback measured from the ROAD-WIDENED boundary; blocks pushed west and nearly touching.",
+   "key_numbers": {
+    "setbacks": "W 14.0, N 14.0, E 14.0-14.17 from widened line (17.0 from original), S 16.0, OSR 14.0",
+    "envelope": "7,956.20 sqm (62.01 x 176.70; 46.4%)",
+    "blocks": "T1&2 x 7881.94-7911.71, T3&4 x 7849.70-7879.47 (29.76 deep each)",
+    "inter_block": "corner gap 2.48 m, plan overlap 4.0 m",
+    "parking": "basement 360 + ground 452 + podium 64 = 876; BIKE PARKING added",
+    "basement": "13,637.7 sqm",
+    "OSR_polygon": "1,748.70 sqm (9.99% of FMB)"
+   }
+  },
+  {
+   "id": "S12",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "title": "Early RERA-area scheme site plan (untitled)",
+   "window": [
+    9640,
+    -1560,
+    10070,
+    -1310
+   ],
+   "key_numbers": {
+    "plot_polygon": "15,722.40 sqm (93.24 x 222.30) - earlier boundary",
+    "envelope": "9,341.58 sqm with 12.00 m setback all round (59.4%)",
+    "OSR": "1,758-1,768 sqm as a 10-11 m strip along the east edge",
+    "towers": "'building block typical' 31.84 x 49.55 m: 4 x 'RERA AREA - 1675 SQ FT' (block '1660 sq ft 3bhk unit', 11.27 x 14.92 m) + 2 x 'RERA AREA - 1627 SQ FT' ('SIDE FLATS', 11.09 x 17.29 m) = 6 units/floor; cores block 'full core' 10.0 x 18.11",
+    "driveways": "6MTS WIDE (TWO-WAY DRIVEWAY), 4.8 MTS WIDE (ONE-WAY DRIVEWAY)"
+   }
+  },
+  {
+   "id": "S13",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "title": "Package study sheets (site plans + typical unit-mix study)",
+   "window": [
+    15758.7,
+    -2600,
+    16488.6,
+    -1040
+   ],
+   "png": "png/silversky_T_typstudy.png",
+   "key_numbers": {
+    "greenbelt": "3306 sq.mt (19%) and 3194 sq.mt (18%) variants",
+    "typ_study": "towers of 4x983 SQ.FT 2.5BHK + 2x1107; 4x1107 + 2x1214; 4x1214 + 2x1357; 4x1357 + 2x1471 SQ.FT 3BHK (6 units each)",
+    "setback_layer": "A-SETBACK envelope 8,665.15 sqm = 14.0 m offset of FMB plot all round (49.5%); A-OSR 3,044.99"
+   }
+  },
+  {
+   "id": "S14",
+   "file": "261010-silversky-option1 package.dxf",
+   "title": "Option 1 package: BASEMENT / GROUND / PODIUM / E-DECK LEVEL / TYPICAL FLOOR PLAN",
+   "window": [
+    17033,
+    -2278,
+    18001,
+    -2041
+   ],
+   "png": [
+    "png/silversky_o1_full.png",
+    "png/silversky_P1_pkg1_typ.png",
+    "png/silversky_P1b_pkg1_tower1.png",
+    "png/silversky_U_pkgcore.png"
+   ],
+   "shows": "Four separate cruciform point towers (single towers), staggered/interlocking N-S; ROAD WIDENING hatched along the NORTH edge; E-deck with amenities and pool.",
+   "key_numbers": {
+    "towers": "T1 (983 2.5BHK x4 + 1107 x2) 29.65 x 40.61 m; T2 (1107 x4 + 1214 x2) 30.44 x 42.01; T3 (1214 x4 + 1357 x2) 32.04 x 43.71; T4 (1357 x4 + 1471 x2) 34.44 x 45.11 (bbox). Union-of-block footprints 874.6 / 914.2 / 976.9 / 1,053.9 sqm",
+    "core": "'CORE REDESIGNED' 5.80 x 23.30 m identical in all towers (2 stairs, ~6 lift shafts + 2 small shafts, central spine corridor)",
+    "units_per_floor": "6 per tower, 24 site; labelled per floor 6,146 / 6,856 / 7,570 / 8,370 sqft (total 28,942 sqft)",
+    "setbacks": "14.0 W, 14.0 E, 14.0 N (from road-widening line; 18.3 m from FMB edge), 14.0 S and to OSR",
+    "envelope": "8,452.15 sqm (65.21 x 166.74, rounded corners; 48.3% of FMB)",
+    "tower_clearances": "corner-to-corner 6.61-11.36 m between staggered towers (not dimensioned)",
+    "parking": "basement 427 + ground 278 + podium 275 = 980 (E-deck 0)",
+    "basement": "11,631 / 11,495 sqm wall outlines (~7 m from boundary)",
+    "driveways": "6MTS WIDE DRIVE WAY (TWO-WAY), 7.2MTS WIDE DRIVE WAY (TWO-WAY) at ground, 7.5 MTS WIDE RAMP (TWO - WAY)",
+    "road_widening": "331.83 sqm hatch (ANSI31) along north edge",
+    "EIA_greenbelt": "3306 sq.mt (19% of total Plot); solid green hatch = 3,306.16 sqm (18.9% of 17,503.74)",
+    "OSR": "1,752.85 sqm polygon (10.01%)",
+    "pool": "15 x 20 = 300 sqm, deck 524.6 sqm"
+   }
+  },
+  {
+   "id": "S15",
+   "file": "261010-silversky-option2 package.dxf",
+   "title": "Option 2 package: BASEMENT / GROUND / PODIUM / TYPICAL / CLUBHOUSE LEVEL FLOOR PLAN",
+   "window": [
+    19256,
+    -2278,
+    20224,
+    -2041
+   ],
+   "png": [
+    "png/silversky_o2_full.png",
+    "png/silversky_P2_pkg2_typ.png",
+    "png/silversky_P2b_pkg2_clubhouse.png"
+   ],
+   "shows": "Same 4 cruciform towers joined into 2 COMBINED pairs (T1+T4 north pair 65.0 x 67.1 m bbox; T2+T3 south pair), clubhouse = amenities replacing the flats of the NE tower at clubhouse level.",
+   "key_numbers": {
+    "pair_spacing": "dimension text '14.0' but measured 13.45 m (text override)",
+    "setbacks": "14.0 all sides",
+    "parking": "basement 496 + ground 228 + podium 222 = 946 (+22 'SMALL CAR LATEST' 4.0 x 2.5 off-sheet)",
+    "ramps": "7.0 MTS WIDE RAMP (TWO - WAY) x5, 7.5 MTS x2; 6M WIDE DRIVEWAY",
+    "basement": "11,894.6 / 11,744.3 sqm (68%; 6.8-7.1 m from W/N boundary, ~3 m at OSR side)",
+    "EIA_greenbelt": "3194 sq.mt (18% of total Plot)",
+    "OSR": "1,764.60 sqm",
+    "pool": "15 x 20 m; deck 1,095 sqm"
+   }
+  },
+  {
+   "id": "S16",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "title": "Latest typical-floor variants (2 sheets, 'TYPICAL FLOOR PLAN')",
+   "window": [
+    20856,
+    -2278,
+    21224,
+    -2041
+   ],
+   "png": "png/silversky_Q_variant_typ.png",
+   "key_numbers": {
+    "greenbelt": "3177.75 sq.mt (18% of total Plot)",
+    "dims": "14.0 m to every boundary, to OSR and between the two paired blocks (measured 14.37 m)",
+    "towers": "2 paired cruciform blocks (65.0 x 67.1 and 55.9 x 73.9 bbox) / separate-tower variant"
+   }
+  }
+ ],
+ "option_diffs": [
+  {
+   "id": "D1",
+   "a": "OPTION1 (combined towers)",
+   "b": "OPTION2 (single towers)",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "changed": "4 separate 6-unit towers instead of 2 linear 12-unit combined blocks; towers rotated alternately and chained N-S with 13.0-13.9 m gaps; 4 lobbies instead of 2; 2 podiums (PODIUM 1&2) with per-tower 6 m ramps.",
+   "unchanged": "24 units/floor, mix 16x1350 + 8x1200, core types and lift complement (8 lifts per 6-unit tower), 13 m setbacks, OSR 1750, plot.",
+   "consequences": [
+    "parking 845 -> 673 (-20%): ground 308 -> 174, podium 87 -> 73, basement 450 -> 426",
+    "services split per tower: UG tank 2x180 -> 4x85 cu.m, fire tanks 400+200+200 -> 4x200 cu.m (total fire storage 800 cu.m in both)",
+    "inter-tower spacing becomes a governing dimension (13.0 m = setback) instead of a 6.5 m corner offset",
+    "EIA greenbelt 3707 (21.2%) -> 3480 (19.9%): perimeter strips lost to ramps/driveways",
+    "basement shortened 212.7 -> 196.2 m long (13,661 -> 13,727 sqm outline, different shape)"
+   ],
+   "evidence": "texts LOBBY TOWER 1&2 / 3&4 vs LOBBY TOWER 1..4; car insert counts per sheet frame; dims 13.0/13.9 in option2 site plan; EIA sheet labels + hatch areas"
+  },
+  {
+   "id": "D2",
+   "a": "OPTION1",
+   "b": "OPTION1A",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "changed": "unit sizes 1350 -> 1450 and 1200 -> 1250 sq.ft (+7.4% / +4.2%); per floor 31,200 -> 33,200 sq.ft (+6.4%).",
+   "unchanged": "tower blocks 29.76 x 90.35 m (measured identical), site plan, basement, parking 845, greenbelt 3707, services.",
+   "consequences": [
+    "growth absorbed INSIDE the fixed floorplate by eating internal voids/recesses (unit outlines 111.84 -> 116.57 and 132.4-139.9 sqm)",
+    "with FSI fixed at 3.0, +6.4% unit area per floor implies ~6% fewer floors/units (inferred, not drawn)"
+   ],
+   "evidence": "typical-floor study windows (6877..7027, -1606..-1499) vs (6877..7027, -3150..-3043): wall SPA extents both 29.76 x 90.35; Duct SPA polygon areas"
+  },
+  {
+   "id": "D3",
+   "a": "OPTION1 (13 m)",
+   "b": "OPTION1B (14 m)",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "changed": "all setbacks dimensioned 14.0 (W 13 -> 14, N 13 -> 14; E already 14.0 from original boundary; OSR clearance 15.0/14.4 -> 14.0/14.04). Tied to the 70 m / 3.3 m F-F variant of the setback-comparison sheet.",
+   "consequences": [
+    "envelope 8,386.8 -> 8,304.7 sqm (-1.0%); SW block shifted 1 m east -> corner gap between blocks 6.50 -> 5.50 m",
+    "parking redesigned: 845 -> 1,055 incl. 90 surface cars inside the west setback; ground 308 -> 398, podium 87 -> 177, basement 450 -> 390",
+    "measured EIA greenbelt on 1B sheet drops to 2,359 sqm (13.5%) although label still says 3707 (21%) -> surface parking competes with greenbelt"
+   ],
+   "evidence": "dims in 1B site sheet (all 14.0); ss_setbacks edge distances; car counts; EIA hatch areas"
+  },
+  {
+   "id": "D4",
+   "a": "OPTION1B",
+   "b": "OPTION1B-Revised Setback",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "changed": "east 14 m setback re-measured from the ROAD-WIDENED boundary instead of the original one (+3.0 m effective); south 16 m.",
+   "consequences": [
+    "envelope 8,304.7 -> 7,956.2 sqm (-348.5, -4.2%); envelope width 65.02 -> 62.01 m, length 180.5 -> 176.7 m",
+    "tower depth fixed at 29.76 m so the inter-block corner gap collapses 5.50 -> 2.48 m and plan overlap grows 1.8 -> 4.0 m (blocks almost touch -> effectively one connected building)",
+    "parking 1,055 -> 876 (basement 360, ground 452, podium 64), bike parking introduced"
+   ],
+   "evidence": "revised site plan dims 14.0 (p2 at widened line), shapely distances 14.17 to widened vs 17.03 to original; tower bboxes"
+  },
+  {
+   "id": "D5",
+   "a": "13 m setback / H 66 m / F-F 3.1 m",
+   "b": "14 m setback / H 70 m / F-F 3.3 m",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "changed": "floor-to-floor 3.1 -> 3.3 m raises height 66 -> 70 m for the same storey count (~21) and pushes setback 13 -> 14 m.",
+   "consequences": [
+    "buildable envelope 8,423.5 -> 8,240.4 sqm (-2.2%)",
+    "same 2 combined blocks fit; spacing/clearances tighten by 1 m on each side (see D3/D4)"
+   ],
+   "evidence": "notes @(6130,677) and @(6494,674); envelopes 2C600 vs 29F49 measured 14.00 vs 13.00 m"
+  },
+  {
+   "id": "D6",
+   "a": "Sept options (big file)",
+   "b": "Oct packages (261010)",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf vs 261010-silversky-option1 package.dxf/261010-silversky-option2 package.dxf",
+   "changed": "linear double-loaded 6-unit towers (29.76 m deep, 2 cores, uniform 1200/1350 mix) -> cruciform point towers with one central 5.80 x 23.30 core and a graded unit ladder (983/1107, 1107/1214, 1214/1357, 1357/1471 sq.ft) so each tower has a different footprint; 14 m setbacks everywhere; road widening shown on the NORTH edge (331.8 sqm) instead of the east strip (356.6 sqm); basement pulled in from 3 m to ~7 m from boundary.",
+   "consequences": [
+    "tower footprint varies with its unit pair: 874.6 -> 1,053.9 sqm (T1 -> T4)",
+    "basement 13,661 -> 11,495-11,895 sqm (-13..-16%) yet parking 845 -> 980 (pkg1) / 946 (pkg2) thanks to more podium parking (87 -> 275/222)",
+    "greenbelt 3707/3480 -> 3306/3194 sqm (18-19%)",
+    "pool 15x24 -> 15x20 m",
+    "amenities move to an E-deck level (pkg1) or a clubhouse level inside one tower (pkg2)"
+   ],
+   "evidence": "package inserts (T1-1107, tower1-983-left/right, CORE REDESIGNED ...), polygons and hatches"
+  },
+  {
+   "id": "D7",
+   "a": "Package Option 1 (4 single cruciform towers)",
+   "b": "Package Option 2 (2 combined pairs)",
+   "file": "261010-silversky-option1 package.dxf vs 261010-silversky-option2 package.dxf",
+   "changed": "towers joined in pairs (T1+T4, T2+T3) -> 2 buildings; pair-to-pair spacing dimensioned 14.0 (geometry 13.45 m); E-deck replaced by CLUBHOUSE LEVEL inside the NE tower; ramp 7.5 -> 7.0 m two-way.",
+   "consequences": [
+    "greenbelt 3306 (18.9%) -> 3194 (18.2%)",
+    "parking 980 -> 946 (basement 427 -> 496, ground 278 -> 228, podium 275 -> 222)",
+    "basement 11,631 -> 11,895 sqm",
+    "one tower loses the flats of the clubhouse level (amenity floor in a residential tower)"
+   ],
+   "evidence": "package typical sheets, dims, car counts, hatch areas"
+  },
+  {
+   "id": "D8",
+   "a": "early RERA-1675 scheme (12 m setback, plot 15,722 sqm, OSR as east strip)",
+   "b": "Sept options (13/14 m, plot 17,141/17,504, OSR in SE corner)",
+   "file": "21092026 SILVERSKY (TO GULREZ).dxf",
+   "changed": "plot boundary grew 15,722 -> 17,504 sqm; setback 12 -> 13/14 m; OSR relocated from a 10-11 m east strip to the SE tail; units 1675/1627 (RERA) -> 1200/1350.",
+   "consequences": [
+    "envelope 9,341.6 sqm (59.4%) -> 8,240-8,423 sqm (48-49%) despite larger plot because of bigger setbacks and the consolidated OSR"
+   ],
+   "evidence": "WALL polygons 1BEFB/1BD30 (12.00 m offsets), WALL 1,758-1,768 sqm strips, texts 'RERA AREA - 1675/1627 SQ FT'"
+  }
+ ],
+ "parameters": [
+  {
+   "name": "plot_area",
+   "scale": "masterplan",
+   "units": "sqm",
+   "values": [
+    17503.74,
+    17504,
+    15722.4
+   ],
+   "note": "FMB polygon 17,503.74 (=1,88,396 sqft = 78.50 grounds); early boundary 15,722.40",
+   "source": "FMB layer polygons; FSI note; early sheet"
+  },
+  {
+   "name": "plot_area_after_road_widening",
+   "scale": "masterplan",
+   "units": "sqm",
+   "values": [
+    17140.94
+   ],
+   "source": "'construction area' plot polygon in all Sept option sheets"
+  },
+  {
+   "name": "road_widening_area",
+   "scale": "masterplan",
+   "units": "sqm",
+   "values": [
+    356.6,
+    331.83
+   ],
+   "note": "356.6 = 'Road - 3838 sft' strip on east (Sept); 331.83 hatched strip on north (Oct packages)",
+   "source": "DIMENSIONS polygon; ANSI31 hatch"
+  },
+  {
+   "name": "plot_bbox",
+   "scale": "masterplan",
+   "units": "m",
+   "values": [
+    "93.24 x 225.94"
+   ],
+   "source": "FMB polygon"
+  },
+  {
+   "name": "FSI_permissible",
+   "scale": "regulation",
+   "units": "ratio",
+   "values": [
+    3.0
+   ],
+   "source": "big file note"
+  },
+  {
+   "name": "FSI_area_max",
+   "scale": "masterplan",
+   "units": "sqm",
+   "values": [
+    52512
+   ],
+   "note": "= 5,65,239 sqft",
+   "source": "big file note"
+  },
+  {
+   "name": "OSR_area",
+   "scale": "masterplan",
+   "units": "sqm",
+   "values": [
+    1750,
+    1727.74,
+    1748.7,
+    1752.85,
+    1761.78,
+    1764.6,
+    1769.78,
+    1855.47
+   ],
+   "note": "labelled 1750 everywhere; drawn 9.9-10.6% of FMB plot",
+   "source": "O.S.R 1750 SQ.MT texts + polygons"
+  },
+  {
+   "name": "OSR_percent",
+   "scale": "regulation",
+   "units": "% of plot",
+   "values": [
+    10.0
+   ],
+   "source": "1750/17504"
+  },
+  {
+   "name": "setback_all_sides",
+   "scale": "masterplan",
+   "units": "m",
+   "values": [
+    12,
+    13,
+    14
+   ],
+   "note": "12 (early RERA scheme), 13 (H 66 m), 14 (H 70 m); revised: measured from road-widened line; south 16 in revised",
+   "source": "dims + envelope offsets"
+  },
+  {
+   "name": "setback_reference_line",
+   "scale": "regulation",
+   "units": "enum",
+   "values": [
+    "original plot boundary",
+    "road-widened boundary"
+   ],
+   "source": "OPTION1B vs OPTION1B-Revised Setback"
+  },
+  {
+   "name": "setback_to_OSR",
+   "scale": "masterplan",
+   "units": "m",
+   "values": [
+    13,
+    14,
+    14.4,
+    15
+   ],
+   "source": "dims to OSR edge"
+  },
+  {
+   "name": "buildable_envelope_area",
+   "scale": "masterplan",
+   "units": "sqm",
+   "values": [
+    7956.2,
+    8097.03,
+    8240.37,
+    8289.15,
+    8304.7,
+    8386.76,
+    8423.48,
+    8452.15,
+    8580.35,
+    8665.15,
+    9341.58
+   ],
+   "note": "46-51% of plot (59% at 12 m)",
+   "source": "construction area / A-SETBACK / WALL polygons"
+  },
+  {
+   "name": "building_to_building_distance",
+   "scale": "masterplan",
+   "units": "m",
+   "values": [
+    2.48,
+    5.5,
+    6.5,
+    13.0,
+    13.45,
+    13.9,
+    14.0,
+    14.37
+   ],
+   "note": "13-14 when towers face each other (dims); 2.5-6.5 m corner offsets for staggered combined blocks; 6.6-11.4 m corner-to-corner for interlocking cruciform towers (pkg1, undimensioned)",
+   "source": "dims + shapely clearances"
+  },
+  {
+   "name": "tower_count",
+   "scale": "masterplan",
+   "units": "count",
+   "values": [
+    4
+   ],
+   "note": "4 towers = 4 phases; built as 2 combined blocks (opt1/1A/1B/rev, pkg2) or 4 single towers (opt2, pkg1)",
+   "source": "LOBBY TOWER texts, PHASE labels"
+  },
+  {
+   "name": "tower_arrangement",
+   "scale": "masterplan",
+   "units": "enum",
+   "values": [
+    "combined (2 towers joined)",
+    "single (separate)"
+   ],
+   "source": "'Combined tower' / 'Single Tower' labels"
+  },
+  {
+   "name": "tower_orientation",
+   "scale": "masterplan",
+   "units": "enum",
+   "values": [
+    "long axis N-S (combined blocks)",
+    "alternating E-W / N-S (option 2)",
+    "cruciform (packages)"
+   ],
+   "source": "site plans"
+  },
+  {
+   "name": "EIA_greenbelt_area",
+   "scale": "masterplan",
+   "units": "sqm",
+   "values": [
+    3707,
+    3480,
+    3306,
+    3194,
+    3177.75,
+    2359.35
+   ],
+   "note": "% of total plot 21 / 20 / 19 / 18 / 18; 2,359 = measured hatch of OPTION-1B EIA sheet",
+   "source": "EIA labels + solid green hatches"
+  },
+  {
+   "name": "basement_outline_area",
+   "scale": "masterplan",
+   "units": "sqm",
+   "values": [
+    13661.3,
+    13727.3,
+    13637.7,
+    11631.1,
+    11894.6
+   ],
+   "source": "construction area / wall SPA polygons"
+  },
+  {
+   "name": "basement_offset_from_boundary",
+   "scale": "masterplan",
+   "units": "m",
+   "values": [
+    3.0,
+    3.45,
+    6.8,
+    7.1
+   ],
+   "note": "3.0 outer/3.45 inner (Sept); ~7 m (Oct packages)",
+   "source": "polygon offsets"
+  },
+  {
+   "name": "car_parking_count",
+   "scale": "masterplan",
+   "units": "cars",
+   "values": {
+    "OPTION1": 845,
+    "OPTION1A": 845,
+    "OPTION1B": 1055,
+    "OPTION1B-Revised": 876,
+    "OPTION2": 673,
+    "PKG1": 980,
+    "PKG2": 946
+   },
+   "source": "car_5.5x2.5 inserts per sheet frame"
+  },
+  {
+   "name": "car_stall_size",
+   "scale": "masterplan",
+   "units": "m",
+   "values": [
+    "5.0 x 2.5 (block named car_5.5x2.5)",
+    "4.0 x 2.5 small car"
+   ],
+   "source": "block bboxes"
+  },
+  {
+   "name": "driveway_width",
+   "scale": "masterplan",
+   "units": "m",
+   "values": [
+    4.8,
+    6.0,
+    7.2,
+    7.8
+   ],
+   "note": "4.8 one-way; 6.0 two-way (all schemes); 7.2/7.8 main two-way",
+   "source": "texts"
+  },
+  {
+   "name": "ramp_width",
+   "scale": "masterplan",
+   "units": "m",
+   "values": [
+    6.0,
+    7.0,
+    7.5
+   ],
+   "note": "all two-way",
+   "source": "texts"
+  },
+  {
+   "name": "pool_size",
+   "scale": "masterplan",
+   "units": "m",
+   "values": [
+    "15 x 24 (360 sqm)",
+    "15 x 20 (300 sqm)"
+   ],
+   "source": "polygons/hatches"
+  },
+  {
+   "name": "fire_tank_capacity",
+   "scale": "regulation",
+   "units": "cu.m",
+   "values": [
+    200,
+    400
+   ],
+   "note": "200 per tower (400 for a combined pair)",
+   "source": "basement texts"
+  },
+  {
+   "name": "domestic_UG_tank",
+   "scale": "floorplate",
+   "units": "cu.m",
+   "values": [
+    85,
+    180
+   ],
+   "note": "85 per tower / 180 per pair",
+   "source": "basement texts"
+  },
+  {
+   "name": "STP_capacity",
+   "scale": "masterplan",
+   "units": "cu.m",
+   "values": [
+    150
+   ],
+   "note": "per phase-pair (2 towers)",
+   "source": "basement texts"
+  },
+  {
+   "name": "rain_water_tank",
+   "scale": "masterplan",
+   "units": "cu.m",
+   "values": [
+    30
+   ],
+   "note": "per phase-pair",
+   "source": "basement texts"
+  },
+  {
+   "name": "building_height",
+   "scale": "floorplate",
+   "units": "m",
+   "values": [
+    66,
+    70
+   ],
+   "source": "setback-comparison notes"
+  },
+  {
+   "name": "floor_to_floor_height",
+   "scale": "floorplate",
+   "units": "m",
+   "values": [
+    3.1,
+    3.3
+   ],
+   "source": "setback-comparison notes"
+  },
+  {
+   "name": "storeys_above_ground",
+   "scale": "floorplate",
+   "units": "count",
+   "values": [
+    21
+   ],
+   "note": "inferred: 66/3.1 = 21.3, 70/3.3 = 21.2",
+   "source": "derived"
+  },
+  {
+   "name": "units_per_floor_per_tower",
+   "scale": "floorplate",
+   "units": "count",
+   "values": [
+    6
+   ],
+   "note": "12 for a combined block; 24 per site floor",
+   "source": "typical floor labels/blocks"
+  },
+  {
+   "name": "tower_depth_linear",
+   "scale": "floorplate",
+   "units": "m",
+   "values": [
+    29.76,
+    29.91
+   ],
+   "source": "wall SPA extents"
+  },
+  {
+   "name": "tower_length_linear",
+   "scale": "floorplate",
+   "units": "m",
+   "values": [
+    40.08,
+    40.53,
+    46.07,
+    53.48,
+    58.88,
+    90.35,
+    107.58
+   ],
+   "note": "46.07 single 6-unit tower; 90.35 combined (=2 x 46.07 - 1.79); 107.58 'tower' block",
+   "source": "wall extents / block bboxes"
+  },
+  {
+   "name": "cruciform_tower_bbox",
+   "scale": "floorplate",
+   "units": "m",
+   "values": {
+    "T1(983/1107)": "29.65 x 40.61",
+    "T2(1107/1214)": "30.44 x 42.01",
+    "T3(1214/1357)": "32.04 x 43.71",
+    "T4(1357/1471)": "34.44 x 45.11"
+   },
+   "source": "package inserts"
+  },
+  {
+   "name": "tower_footprint_area",
+   "scale": "floorplate",
+   "units": "sqm",
+   "values": [
+    874.6,
+    914.2,
+    976.9,
+    1053.9
+   ],
+   "note": "union of unit+core block bboxes (incl. balconies)",
+   "source": "package inserts"
+  },
+  {
+   "name": "core_block",
+   "scale": "floorplate",
+   "units": "m",
+   "values": [
+    "5.80 x 23.30 (CORE REDESIGNED, packages)",
+    "two cores per linear tower (core A + core B, ~7.7 m wide zone)",
+    "full core 10.0 x 18.11 (early)"
+   ],
+   "source": "blocks"
+  },
+  {
+   "name": "cores_per_tower",
+   "scale": "floorplate",
+   "units": "count",
+   "values": [
+    1,
+    2
+   ],
+   "source": "plans"
+  },
+  {
+   "name": "lifts_per_tower",
+   "scale": "floorplate",
+   "units": "count",
+   "values": [
+    8
+   ],
+   "note": "6 passenger + 1 fire + 1 service per 6-unit tower (16 per combined block)",
+   "source": "lift label counts"
+  },
+  {
+   "name": "passenger_lift_shaft",
+   "scale": "floorplate",
+   "units": "m",
+   "values": [
+    "2.60 x 2.7",
+    "2.61 x 2.7",
+    "2.3 x 2.7"
+   ],
+   "source": "texts"
+  },
+  {
+   "name": "fire_lift_shaft",
+   "scale": "floorplate",
+   "units": "m",
+   "values": [
+    "2.30 x 2.30"
+   ],
+   "source": "texts"
+  },
+  {
+   "name": "fire_lobby",
+   "scale": "floorplate",
+   "units": "m",
+   "values": [
+    "2.60 x 2.25"
+   ],
+   "source": "texts"
+  },
+  {
+   "name": "service_lift_shaft",
+   "scale": "floorplate",
+   "units": "m",
+   "values": [
+    "3.10 x 2.50"
+   ],
+   "source": "texts"
+  },
+  {
+   "name": "lift_lobby",
+   "scale": "floorplate",
+   "units": "m",
+   "values": [
+    "2.0 x 2.0"
+   ],
+   "source": "texts"
+  },
+  {
+   "name": "corridor_width",
+   "scale": "floorplate",
+   "units": "m",
+   "values": [
+    2.55
+   ],
+   "source": "'PASSAGE 2.55M WIDE'"
+  },
+  {
+   "name": "shafts",
+   "scale": "floorplate",
+   "units": "m",
+   "values": [
+    "ELE. DUCT 1.35 x 2.7",
+    "F.S 0.60 x 0.90",
+    "ELV 0.60",
+    "FF",
+    "P.S"
+   ],
+   "source": "texts"
+  },
+  {
+   "name": "staircases_per_tower",
+   "scale": "floorplate",
+   "units": "count",
+   "values": [
+    2
+   ],
+   "source": "plans (Stair SPA)"
+  },
+  {
+   "name": "amenity_level",
+   "scale": "floorplate",
+   "units": "enum",
+   "values": [
+    "podium (opt1/2)",
+    "E-deck (pkg1)",
+    "clubhouse level inside a tower (pkg2)"
+   ],
+   "source": "sheet titles"
+  },
+  {
+   "name": "saleable_per_floor",
+   "scale": "floorplate",
+   "units": "sqft",
+   "values": {
+    "OPTION1/2/1B": 31200,
+    "OPTION1A": 33200,
+    "PKG": 28942
+   },
+   "source": "sum of unit labels"
+  },
+  {
+   "name": "unit_typology_area",
+   "scale": "unit",
+   "units": "sqft",
+   "values": [
+    900,
+    983,
+    1107,
+    1150,
+    1200,
+    1214,
+    1250,
+    1300,
+    1350,
+    1357,
+    1450,
+    1471,
+    1627,
+    1660,
+    1675
+   ],
+   "note": "900/983 = 2.5BHK; others 3BHK; 1627/1675 are 'RERA AREA' labels",
+   "source": "texts"
+  },
+  {
+   "name": "unit_mix_per_tower",
+   "scale": "unit",
+   "units": "count",
+   "values": {
+    "opt1/2/1B": "4x1350 + 2x1200",
+    "opt1A": "4x1450 + 2x1250",
+    "pkgT1": "4x983 + 2x1107",
+    "pkgT2": "4x1107 + 2x1214",
+    "pkgT3": "4x1214 + 2x1357",
+    "pkgT4": "4x1357 + 2x1471",
+    "early": "4x1675 + 2x1627 (RERA)"
+   },
+   "source": "labels/blocks"
+  },
+  {
+   "name": "end_unit_dims",
+   "scale": "unit",
+   "units": "m",
+   "values": {
+    "1107": "15.00 x 7.76",
+    "1214": "15.00 x 8.46",
+    "1357": "15.00 x 9.31",
+    "1471": "15.00 x 10.01"
+   },
+   "source": "T#-#### block bboxes"
+  },
+  {
+   "name": "side_unit_dims",
+   "scale": "unit",
+   "units": "m",
+   "values": {
+    "983": "11.03 x 11.80",
+    "1107": "11.42 x 11.80",
+    "1214": "12.22 x 11.80",
+    "1357": "13.42 x 11.80"
+   },
+   "source": "tower#-####-left/right block bboxes"
+  },
+  {
+   "name": "linear_tower_unit_outline",
+   "scale": "unit",
+   "units": "sqm",
+   "values": [
+    111.84,
+    112.01,
+    114.01,
+    114.45,
+    116.57,
+    132.39,
+    139.94
+   ],
+   "note": "Duct SPA outlines; 9.46 x 15.25 m typical",
+   "source": "polygons"
+  },
+  {
+   "name": "doors_per_unit",
+   "scale": "unit",
+   "units": "count",
+   "values": [
+    7
+   ],
+   "source": "door inserts in each unit block"
+  },
+  {
+   "name": "RERA_area",
+   "scale": "unit",
+   "units": "sqft",
+   "values": [
+    1627,
+    1675
+   ],
+   "note": "on early blocks 'SIDE FLATS' (11.09 x 17.29 m, poly 136.76 sqm) and '1660 sq ft 3bhk unit' (11.27 x 14.92 m, poly 134.8 sqm)",
+   "source": "texts in blocks"
+  },
+  {
+   "name": "room_program_3BHK",
+   "scale": "room",
+   "units": "list",
+   "values": [
+    "FOYER",
+    "LIVING",
+    "DINING",
+    "KITCHEN",
+    "UTILITY",
+    "BALCONY x1-2",
+    "BEDROOM-1/2/3",
+    "TOILET x2-3",
+    "POWDER TOILET",
+    "STAFF ROOM + STAFF TOILET (1300 type)",
+    "STUDY (one variant)"
+   ],
+   "note": "room labels only, no room dimensions in text/DIMENSION entities",
+   "source": "Text SPA labels @(3735..3840, 1195..1240)"
+  }
+ ],
+ "relationships": [
+  {
+   "id": "R01",
+   "from": "building_height",
+   "to": "setback_all_sides",
+   "kind": "threshold-trigger",
+   "rule": "Height decides the uniform side/front/rear setback of the high-rise; the team paired 66 m with 13 m and 70 m with 14 m.",
+   "numeric": "H <= 66 m -> 13 m; 66 < H <= 70 m -> 14 m (consistent with 7 m up to 30 m + 1 m per 6 m or part above 30 m: 66 -> 13.0, 70 -> 13.67 -> 14; early 12 m scheme -> H <= 60 m)",
+   "evidence": "21092026 SILVERSKY (TO GULREZ).dxf: notes '14m setback - Building height-70m & Floor to FLoor 3.3m' @(6130,677) and '13m setback - Building height-66m & Floor to FLoor 3.1m' @(6494,674); envelopes measured 14.00 vs 13.00 m",
+   "confidence": "high (pairing) / med (general step rule)",
+   "source": "drawing + domain knowledge (TNCDBR 2019 high-rise setback table)"
+  },
+  {
+   "id": "R02",
+   "from": "floor_to_floor_height",
+   "to": "building_height",
+   "kind": "formula",
+   "rule": "Height = storeys x floor-to-floor (+ base levels); storey count held at ~21 while F-F changes.",
+   "numeric": "H ~= N x FF: 21 x 3.1 = 65.1 <= 66; 21 x 3.3 = 69.3 <= 70",
+   "evidence": "same notes; N inferred",
+   "confidence": "med",
+   "source": "drawing"
+  },
+  {
+   "id": "R03",
+   "from": "floor_to_floor_height",
+   "to": "setback_all_sides",
+   "kind": "design-preference",
+   "rule": "Lever used by the architect: trim F-F from 3.3 to 3.1 m (-6%) to keep the same storey count under the 66 m step and save 1 m of setback on every side.",
+   "numeric": "dFF = -0.2 m x 21 storeys = -4.2 m height -> setback 14 -> 13 m",
+   "evidence": "setback-comparison sheet S04",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R04",
+   "from": "setback_all_sides",
+   "to": "buildable_envelope_area",
+   "kind": "formula",
+   "rule": "Envelope = plot (post road widening) offset inward by the setback, minus OSR and its setback strip (L-shaped).",
+   "numeric": "+1 m setback: 8,423.5 -> 8,240.4 sqm (-183 sqm, -2.2%); perimeter ~ 183 m effective",
+   "evidence": "S04 polygons 29F49 (13 m) vs 2C600 (14 m)",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R05",
+   "from": "setback_all_sides",
+   "to": "building_to_building_distance",
+   "kind": "formula",
+   "rule": "With two staggered linear blocks of fixed depth inside the envelope, the corner gap between blocks is what is left of the envelope width.",
+   "numeric": "gap = envelope_width - 2 x 29.76: 66.02 -> 6.50 (opt1), 65.02 -> 5.50 (1B), 62.01 -> 2.49 (revised)",
+   "evidence": "tower bboxes in site sheets of OPTION1 / 1B / 1B-Revised",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R06",
+   "from": "buildable_envelope_area",
+   "to": "tower_length_linear",
+   "kind": "constraint",
+   "rule": "Envelope length bounds the two staggered 90.35 m blocks; a shorter envelope forces larger plan overlap of the blocks.",
+   "numeric": "L_env ~= 2 x L_block - overlap: 180.5 ~ 2 x 90.35 - 1.8; 176.7 = 2 x 90.35 - 4.0",
+   "evidence": "OPTION1 vs revised tower bboxes",
+   "confidence": "med",
+   "source": "drawing"
+  },
+  {
+   "id": "R07",
+   "from": "setback_all_sides",
+   "to": "building_to_building_distance",
+   "kind": "constraint",
+   "rule": "Facing towers are separated by the same distance as the height-based setback.",
+   "numeric": "spacing >= setback: option 2 towers 13.0/13.9 m with 13 m setbacks; packages 14.0 m with 14 m setbacks",
+   "evidence": "dims in OPTION2 site plan and package typicals",
+   "confidence": "med-high",
+   "source": "drawing + domain knowledge (TNCDBR spacing between blocks = setback of taller block)"
+  },
+  {
+   "id": "R08",
+   "from": "setback_all_sides",
+   "to": "setback_to_OSR",
+   "kind": "constraint",
+   "rule": "OSR is treated like a boundary: buildings keep the full setback from the OSR edge.",
+   "numeric": "OSR clearance 13 (13 m schemes, 15.0/14.4 drawn), 14.0 (14 m schemes)",
+   "evidence": "dims p1/p2 at OSR edge in OPTION1, 1B, revised, packages",
+   "confidence": "med",
+   "source": "drawing"
+  },
+  {
+   "id": "R09",
+   "from": "plot_area",
+   "to": "OSR_area",
+   "kind": "formula",
+   "rule": "Open Space Reservation = 10% of plot area, kept constant at 1750 sqm across all options.",
+   "numeric": "OSR = 0.10 x 17,504 = 1,750 sqm (drawn 9.9-10.6%)",
+   "evidence": "O.S.R 1750 SQ.MT texts; OSR polygons",
+   "confidence": "high",
+   "source": "drawing + domain knowledge (TN: 10% OSR for sites >= 3,000 sqm)"
+  },
+  {
+   "id": "R10",
+   "from": "plot_area",
+   "to": "FSI_area_max",
+   "kind": "formula",
+   "rule": "Max FSI floor area = plot area x permissible FSI.",
+   "numeric": "17,504 x 3.0 = 52,512 sqm = 5,65,239 sqft",
+   "evidence": "FSI note in big file",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R11",
+   "from": "road_widening_area",
+   "to": "plot_area",
+   "kind": "formula",
+   "rule": "Road widening strip is deducted from the plot for planning (setbacks/greenbelt), but FSI was computed on the full FMB area.",
+   "numeric": "17,503.74 - 356.6 (- 6 drafting) = 17,140.94; FSI base kept 17,504",
+   "evidence": "plot polygons; FSI note",
+   "confidence": "med",
+   "source": "drawing + domain knowledge (TN allows FSI on gifted road-widening land)"
+  },
+  {
+   "id": "R12",
+   "from": "setback_reference_line",
+   "to": "buildable_envelope_area",
+   "kind": "threshold-trigger",
+   "rule": "Measuring the front setback from the road-widened line instead of the original boundary shifts the envelope by the widening depth.",
+   "numeric": "east edge moves 3.0 m west: envelope 8,304.7 -> 7,956.2 sqm (-4.2%), width 65.02 -> 62.01 m",
+   "evidence": "OPTION1B vs OPTION1B-Revised Setback",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R13",
+   "from": "FSI_area_max",
+   "to": "EIA_applicability",
+   "kind": "threshold-trigger",
+   "rule": "Built-up area above 20,000 sqm triggers environmental clearance; the scheme carries EIA sheets and an EIA greenbelt.",
+   "numeric": "52,512 sqm (FSI only) > 20,000 sqm -> EC required (< 1,50,000 sqm: building/construction category)",
+   "evidence": "'EIA Details' sheet, 'EIA GREENBELT' labels",
+   "confidence": "high (trigger crossed) / med (rule)",
+   "source": "drawing + domain knowledge (EIA Notification 2006, item 8(a))"
+  },
+  {
+   "id": "R14",
+   "from": "EIA_applicability",
+   "to": "EIA_greenbelt_area",
+   "kind": "constraint",
+   "rule": "EIA greenbelt is laid as a perimeter band and reported as a % of the total plot on every option.",
+   "numeric": "21.2% (3,707) opt1/1A; 19.9% (3,480) opt2; 18.9% (3,306) pkg1; 18.2% (3,194 / 3,177.75) pkg2/variant; never below 18% in labelled schemes",
+   "evidence": "EIA labels; hatch areas",
+   "confidence": "high (values) / low (minimum % rule)",
+   "source": "drawing + domain knowledge (SEIAA-TN EC greenbelt condition, % not shown)"
+  },
+  {
+   "id": "R15",
+   "from": "tower_arrangement",
+   "to": "EIA_greenbelt_area",
+   "kind": "design-preference",
+   "rule": "Separate towers need more perimeter driveways/ramps, which eat greenbelt strips.",
+   "numeric": "combined -> single: 3,707 -> 3,480 sqm (-227 sqm); pkg single -> pkg paired: 3,306 -> 3,194 (-112)",
+   "evidence": "EIA sheet OPTION-1 vs OPTION-2; packages",
+   "confidence": "med",
+   "source": "drawing"
+  },
+  {
+   "id": "R16",
+   "from": "car_parking_count",
+   "to": "EIA_greenbelt_area",
+   "kind": "constraint",
+   "rule": "Surface parking placed in the setback displaces greenbelt.",
+   "numeric": "OPTION1B adds 90 surface cars on the west edge; measured greenbelt hatch 2,359 sqm vs 3,707 elsewhere",
+   "evidence": "1B site sheet car count; EIA OPTION-1B hatch",
+   "confidence": "med",
+   "source": "drawing"
+  },
+  {
+   "id": "R17",
+   "from": "EIA_greenbelt_area",
+   "to": "basement_outline_area",
+   "kind": "design-preference",
+   "rule": "Greenbelt bands are kept on natural ground, so the basement is pulled in behind them.",
+   "numeric": "basement offset 3.0 m (Sept, 13,661 sqm = 79.7%) -> ~7 m (Oct, 11,495-11,895 sqm = 66-68%); greenbelt band widths 6.5-10 m",
+   "evidence": "basement polygons vs green hatches",
+   "confidence": "med (inferred)",
+   "source": "drawing"
+  },
+  {
+   "id": "R18",
+   "from": "basement_outline_area",
+   "to": "car_parking_count",
+   "kind": "formula",
+   "rule": "Basement parking ~ basement area / gross area per car.",
+   "numeric": "450 cars / 13,661 sqm = 30.4 sqm per car; 427 / 11,631 = 27.2; 496 / 11,895 = 24.0",
+   "evidence": "car counts per basement sheet",
+   "confidence": "med",
+   "source": "drawing"
+  },
+  {
+   "id": "R19",
+   "from": "tower_arrangement",
+   "to": "car_parking_count",
+   "kind": "dependency",
+   "rule": "Single towers break the podium into separate pieces with their own ramps, lowering ground/podium parking yield.",
+   "numeric": "OPTION1 845 -> OPTION2 673 (-20%); ground 308 -> 174",
+   "evidence": "car counts",
+   "confidence": "med",
+   "source": "drawing"
+  },
+  {
+   "id": "R20",
+   "from": "tower_arrangement",
+   "to": "tower_length_linear",
+   "kind": "formula",
+   "rule": "Combining two 6-unit towers end-to-end creates one block and removes the inter-tower gap.",
+   "numeric": "L_combined = 2 x 46.07 - 1.79 = 90.35 m; saves >= 13-14 m of separation per pair",
+   "evidence": "'Combined tower' 29.76 x 90.35 vs 'Single Tower' 29.76 x 46.07 (S04)",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R21",
+   "from": "tower_depth_linear",
+   "to": "tower_arrangement",
+   "kind": "constraint",
+   "rule": "Envelope width (~62-66 m) cannot hold two 29.76 m deep towers face-to-face with a 13-14 m gap, so blocks are staggered N-S (combined) or chained with 13 m gaps (single).",
+   "numeric": "2 x 29.76 + 13 = 72.5 m > 66.0 m available",
+   "evidence": "envelope widths; site plans",
+   "confidence": "med (inferred)",
+   "source": "drawing"
+  },
+  {
+   "id": "R22",
+   "from": "units_per_floor_per_tower",
+   "to": "lifts_per_tower",
+   "kind": "formula",
+   "rule": "Each 6-unit tower gets two cores: A (3 passenger + fire lift + fire lobby + stair) and B (3 passenger + service lift + lobby + stair).",
+   "numeric": "per 6 units/floor: 6 passenger + 1 fire + 1 service = 8 lifts, 2 stairs; combined 12-unit block = 16 lifts, 4 cores; ~21 storeys -> ~21 flats per passenger lift",
+   "evidence": "lift label counts in typical studies (e.g., opt1: 12 x PL2, 8 x PL1 2.60, 4 x PL1 2.61, 4 service, 4 fire for 24 units)",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R23",
+   "from": "building_height",
+   "to": "fire_lift_shaft",
+   "kind": "threshold-trigger",
+   "rule": "High-rise status brings a fire lift with a pressurised fire lobby in every tower and two staircases.",
+   "numeric": "H > 18.3 m (here 66-70 m) -> FIRE LIFT 2.30 x 2.30 + FIRE LOBBY 2.60 x 2.25 per tower, 2 stairs",
+   "evidence": "core labels in every linear tower",
+   "confidence": "high (data) / med (rule)",
+   "source": "drawing + domain knowledge (TNCDBR/NBC high-rise fire provisions)"
+  },
+  {
+   "id": "R24",
+   "from": "tower_count",
+   "to": "fire_tank_capacity",
+   "kind": "formula",
+   "rule": "Fire water storage is provided per tower.",
+   "numeric": "200 cu.m per tower: combined pair 400 cu.m; total 800 cu.m for 4 towers in both option 1 and 2",
+   "evidence": "basement texts FIRE TANK 1&2 400 / 3 200 / 4 200 vs FIRE TANK 1..4 200",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R25",
+   "from": "units_per_floor_per_tower",
+   "to": "domestic_UG_tank",
+   "kind": "formula",
+   "rule": "Domestic storage and STP scale with flats per phase.",
+   "numeric": "UG 85-90 cu.m per tower (~6 x 20 flats); STP 150 cu.m and RWH 30 cu.m per 2 towers",
+   "evidence": "basement texts",
+   "confidence": "med",
+   "source": "drawing"
+  },
+  {
+   "id": "R26",
+   "from": "tower_count",
+   "to": "phasing",
+   "kind": "design-preference",
+   "rule": "Each tower is a construction phase; services are grouped by phase pairs (1&2, 3&4) when towers are combined.",
+   "numeric": "PHASE 1&2 / PHASE 3&4 labels on UG tanks, STP, RWH",
+   "evidence": "basement texts",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R27",
+   "from": "unit_typology_area",
+   "to": "end_unit_dims",
+   "kind": "formula",
+   "rule": "End-wing units keep a 15.0 m frontage and grow in depth.",
+   "numeric": "depth 7.76 / 8.46 / 9.31 / 10.01 m for 1107 / 1214 / 1357 / 1471 sqft -> ~ +150-160 sqft per +1 m depth (15 m x 10.76)",
+   "evidence": "package block bboxes T1-1107, T2-1214, T3-1357, T4-1471",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R28",
+   "from": "unit_typology_area",
+   "to": "side_unit_dims",
+   "kind": "formula",
+   "rule": "Side-wing units keep an 11.80 m depth and grow in width.",
+   "numeric": "width 11.42 / 12.22 / 13.42 m for 1107 / 1214 / 1357 sqft -> ~ +125-135 sqft per +1 m width (11.8 m x 10.76); 983 (2.5BHK) = 11.03 m",
+   "evidence": "package blocks tower1-983, tower2-1107, tower3-1214, tower4-1375(=1357)",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R29",
+   "from": "unit_mix_per_tower",
+   "to": "tower_footprint_area",
+   "kind": "formula",
+   "rule": "Cruciform tower footprint = core (constant 5.80 x 23.30) + 2 end units + 4 side units; it grows with the unit pair.",
+   "numeric": "874.6 / 914.2 / 976.9 / 1,053.9 sqm for (983,1107) / (1107,1214) / (1214,1357) / (1357,1471); dFootprint ~ 0.87 x d(sum unit area); bbox 29.65 x 40.61 -> 34.44 x 45.11 m",
+   "evidence": "package inserts union",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R30",
+   "from": "tower_footprint_area",
+   "to": "building_to_building_distance",
+   "kind": "constraint",
+   "rule": "Bigger towers shrink the gaps between interlocking towers inside a fixed envelope.",
+   "numeric": "pkg1 corner-to-corner clearances 8.52 (T1-T2), 6.61 (T2-T3), 11.36 m (T3-T4) with 43.7-45.1 m wide towers interlocking their wings; pkg2 joins them into pairs with 13.45-14 m between pairs",
+   "evidence": "ss_towers clearances in package typicals",
+   "confidence": "low-med",
+   "source": "drawing"
+  },
+  {
+   "id": "R31",
+   "from": "unit_typology_area",
+   "to": "tower_footprint_area",
+   "kind": "design-preference",
+   "rule": "In the Sept linear towers, bigger units were fitted inside an unchanged floorplate by absorbing voids and recesses.",
+   "numeric": "1350/1200 -> 1450/1250 (+6.4% per floor) with tower still 29.76 x 90.35 m",
+   "evidence": "OPTION1 vs OPTION1A typical studies",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R32",
+   "from": "saleable_per_floor",
+   "to": "storeys_above_ground",
+   "kind": "formula",
+   "rule": "With FSI capped, more area per floor means fewer floors (or fewer units).",
+   "numeric": "N ~= FSI_area / area_per_floor: 565,239 / 31,200 = 18.1 (opt1); / 33,200 = 17.0 (opt1A); / 28,942 = 19.5 (packages) - assumes labels ~ FSI-countable area",
+   "evidence": "unit labels; FSI note",
+   "confidence": "low-med (inferred)",
+   "source": "drawing"
+  },
+  {
+   "id": "R33",
+   "from": "storeys_above_ground",
+   "to": "building_height",
+   "kind": "formula",
+   "rule": "Height = storeys x F-F; adding storeys can cross the 66 m step.",
+   "numeric": "N = 21 at 3.1 m -> 65.1 m (13 m setback); a 22nd floor -> 68.2 m -> 14 m setback -> envelope -2.2% and inter-block gap -2 m",
+   "evidence": "derived from S04 notes and measured envelopes",
+   "confidence": "med",
+   "source": "drawing"
+  },
+  {
+   "id": "R34",
+   "from": "OSR_location",
+   "to": "buildable_envelope_area",
+   "kind": "adjacency",
+   "rule": "OSR is put in the irregular SE tail of the plot, which makes the buildable zone an L and decides where the second block steps.",
+   "numeric": "OSR 77.6 x 73.4 m in SE; envelope steps at x = W-edge + 29.76 (south block) and y = OSR edge + setback",
+   "evidence": "site plans; envelope vertices",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R35",
+   "from": "tower_arrangement",
+   "to": "amenity_level",
+   "kind": "design-preference",
+   "rule": "Separate-tower and paired schemes move the clubhouse/amenities between podium, E-deck and a residential floor.",
+   "numeric": "pkg1: E-DECK LEVEL with amenities + pool; pkg2: CLUBHOUSE LEVEL = 6 x AMENITIES inside the NE tower (loses that tower's 6 flats on that level)",
+   "evidence": "package sheet titles and texts",
+   "confidence": "med",
+   "source": "drawing"
+  },
+  {
+   "id": "R36",
+   "from": "tower_arrangement",
+   "to": "lobby_count",
+   "kind": "formula",
+   "rule": "Combined towers share one entrance lobby.",
+   "numeric": "combined: LOBBY TOWER 1&2, LOBBY TOWER 3&4 (2); single: LOBBY TOWER 1..4 (4)",
+   "evidence": "ground floor texts",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R37",
+   "from": "site_access",
+   "to": "tower_placement",
+   "kind": "adjacency",
+   "rule": "Main ENTRY at the NE corner and EXIT at the NW, both on the north road frontage; a separate SERVICE ENTRY/EXIT (SW corner in OPTION1/1A/1B, east side in OPTION2 and the packages); towers are ringed by a 6 m two-way fire/drive loop inside the setback.",
+   "numeric": "ENTRY/EXIT/SERVICE ENTRY-EXIT texts in every sheet; '6m wide 2way Driveway' loops",
+   "evidence": "site/ground plans",
+   "confidence": "med",
+   "source": "drawing"
+  },
+  {
+   "id": "R38",
+   "from": "driveway_width",
+   "to": "circulation_type",
+   "kind": "constraint",
+   "rule": "Driveway width depends on one- or two-way traffic.",
+   "numeric": "one-way 4.8 m; two-way 6.0 m minimum, 7.2-7.8 m main; ramps two-way 6.0/7.0/7.5 m",
+   "evidence": "texts",
+   "confidence": "high (values) / med (rule)",
+   "source": "drawing + domain knowledge (TNCDBR parking/driveway norms)"
+  },
+  {
+   "id": "R39",
+   "from": "FSI_area_max",
+   "to": "car_parking_count",
+   "kind": "constraint",
+   "rule": "Parking supply is checked against floor area / dwelling units.",
+   "numeric": "supply 673-1,055 cars = 1 per 50-78 sqm of FSI area; ~1 per 75 sqm would need ~700 (option 2 at 673 is the only scheme below)",
+   "evidence": "car counts vs 52,512 sqm",
+   "confidence": "low",
+   "source": "drawing + domain knowledge (parking norm not shown in drawings)"
+  },
+  {
+   "id": "R40",
+   "from": "building_height",
+   "to": "refuge_floor",
+   "kind": "threshold-trigger",
+   "rule": "Very tall towers normally need refuge areas at intervals; none drawn in these files.",
+   "numeric": "NBC 2016: refuge area for H > 24 m, first at ~24 m then every 15 m (~every 5th floor at 3.1-3.3 m F-F)",
+   "evidence": "absent in drawings (no REFUGE text)",
+   "confidence": "low",
+   "source": "domain knowledge"
+  },
+  {
+   "id": "R41",
+   "from": "dimension_text",
+   "to": "building_to_building_distance",
+   "kind": "constraint",
+   "rule": "Labelled dimensions can be overridden; PIVOT should measure geometry.",
+   "numeric": "pkg2 pair spacing labelled '14.0' but measured 13.45 m (DIMENSION text override)",
+   "evidence": "261010-silversky-option2 package.dxf dimension at (19934.7,-2144.1)->(19934.7,-2157.6)",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R42",
+   "from": "unit_label",
+   "to": "unit_outline_polygon",
+   "kind": "constraint",
+   "rule": "In the Sept linear towers, unit labels were updated without redrawing the unit outlines.",
+   "numeric": "both '1350' and '1200' units are ~111.8-114.5 sqm (1,204-1,232 sqft) outlines in OPTION1/2/1B; only OPTION1A outlines were enlarged (1,255; 1,425-1,506)",
+   "evidence": "Duct SPA polygons vs labels",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R43",
+   "from": "unit_typology_area",
+   "to": "tower_assignment",
+   "kind": "design-preference",
+   "rule": "Packages build a price ladder: each tower pairs two neighbouring sizes and towers rise in size T1 -> T4.",
+   "numeric": "T1 983/1107, T2 1107/1214, T3 1214/1357, T4 1357/1471 (4 smaller + 2 larger per floor)",
+   "evidence": "package blocks; S13 study labels",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R44",
+   "from": "core_block",
+   "to": "unit_typology_area",
+   "kind": "design-preference",
+   "rule": "The core is fixed and does not depend on unit size; only the wings change.",
+   "numeric": "CORE REDESIGNED 5.80 x 23.30 m identical in T1-T4",
+   "evidence": "package inserts",
+   "confidence": "high",
+   "source": "drawing"
+  },
+  {
+   "id": "R45",
+   "from": "RERA_area",
+   "to": "unit_typology_area",
+   "kind": "formula",
+   "rule": "Early units carry a RERA area that is a bit above the nominal label.",
+   "numeric": "'1660 sq ft 3bhk unit' -> 'RERA AREA - 1675 SQ FT' (+0.9%); drawn outline 134.8 sqm = 1,451 sqft (ratio 1.15)",
+   "evidence": "block texts/polygons",
+   "confidence": "low",
+   "source": "drawing"
+  },
+  {
+   "id": "R46",
+   "from": "vastu",
+   "to": "unit_entry_orientation",
+   "kind": "design-preference",
+   "rule": "A Vastu check of unit entrances was run on the Option-1B typical; no geometry changed.",
+   "numeric": "'vastu entry' sheet; door inserts identical to 1B typical",
+   "evidence": "S09",
+   "confidence": "low",
+   "source": "drawing"
+  }
+ ],
+ "notes": [
+  "Coordinates: the Oct packages are exact copies of big-file regions (option 1 package at x 16975-18167, option 2 at x 19158-20350, y -2414..-1863).",
+  "Car blocks are named car_5.5x2.5 but their geometry is 5.0 x 2.5 m.",
+  "'tower4-1375-left' is a 1357 unit (same 11.80 x 13.42 m block as T4-1357); '1375' is a naming typo.",
+  "Two plot labels: '1,88,303 Sqft / 77.46 Ground' (188,303/2400 = 78.46, so the label looks like a typo) and '1,88,396 Sqft / 78.50 Ground' (= FMB 17,503.74 sqm). 1 Tamil Nadu ground = 2,400 sqft.",
+  "Road widening is drawn differently in the two sets: a 356.6 sqm east strip ('Road - 3838 sft') in Sept, and a 331.83 sqm hatched north strip ('ROAD WIDENING') in the Oct packages.",
+  "The OPTION-1B EIA sheet greenbelt label (3707 sqm, 21%) does not match its hatch (2,359 sqm); treat the label as stale.",
+  "The storey count (~21) is inferred from height / F-F; no section or level schedule is present, and no refuge floors are drawn.",
+  "Unit area labels look like carpet/RERA-type areas: in the packages the gross footprint per flat is 1.35-1.5 x the label. In the Sept linear towers, the drawn outlines (~1,204 sqft) do not change with the 1350/1200 labels.",
+  "Lift complement per 6-unit linear tower is unusually generous (8 lifts). It was verified on the zoomed core render png/silversky_V_opt1_cores.png.",
+  "Regulatory statements marked 'domain knowledge' (TNCDBR 2019 setback steps, spacing = setback, 10% OSR, EIA 20,000 sqm, NBC refuge, parking norms) are not written in the drawings; only the numeric pairings are.",
+  "Rendering the big file with the ezdxf frontend segfaulted on some windows (setback sheet, land survey, package-copy sheets). Fast wireframe renders (scripts/cheap_render.py) were used for those.",
+  "Scripts: scripts/ss_dump.py (cache), ssq.py (queries), ss_setbacks.py, ss_towers.py, ss_unitpolys.py, ss_extent.py, ss_hatches.py, ss_blocks.py, render_multi.py, cheap_render.py."
+ ]
+}

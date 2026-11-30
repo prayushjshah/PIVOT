@@ -1,0 +1,556 @@
+{
+  "projects": [
+    {
+      "id": "KHAR-SRA",
+      "name": "Khar redevelopment, CTS 1143 A / 1144 (Khar West, Mumbai)",
+      "type": "SRA-type scheme: in-situ rehab tower plus sale component, on a plot with a large P.G. (playground) reservation",
+      "site": {
+        "frontage": "18.30 m Dr. Babasaheb (W.) Ambedkar Road on the west; the road line follows the R.L. remark, so a road set-back strip is surrendered",
+        "neighbours": "CTS 935, 1144/3, 1144/5, 1144/6 (north); 1144/9-1144/12 (east); 1144/14 (south)",
+        "gross_plot_m2": 8295.0,
+        "crz_affected_m2": 194.0,
+        "non_crz_m2": 8101.0,
+        "road_setback_m2": 760.0,
+        "pg_reservation_m2": 5255.0,
+        "police_station_reservation_m2": 54.25,
+        "balance_net_plot_m2": 2225.75,
+        "plot_for_fsi_m2": 3040.0,
+        "developable_plot_polygon_m2": 2210.47,
+        "developable_plot_bbox_m": "44.19 x 66.22",
+        "buildable_envelope_m2": 1428.42,
+        "buildable_envelope_bbox_m": "34.20 x 57.12",
+        "basement_footprint_m2": 1756.18,
+        "pg_block_polygon_m2": 4761.92,
+        "pg_block_bbox_m": "72.55 x 66.21"
+      },
+      "components": [
+        "Rehab Bldg 1: tower with 14 tenements per floor (block A$Cb1bdf9e3, bbox 31.6 x 18.15 m). Tenement statement: 203 residential rehab tenements, 21 rehab shops, 1 temple, 9 rehab amenities",
+        "Sale tower on the south part of the envelope, 6 m from the rehab tower. It is tested as studio+1BHK, student housing, office, hotel, mixed use and a hospital (separate CAD set)",
+        "P.G. reservation block to the east of the demarcation line, with a 6 m access for it along the south edge (later schemes) or between the buildings (IOA and revised concepts)",
+        "Approved IOA also had Bldg 2 (amenities, 186.85 m2 footprint) and Bldg 3 (sale)"
+      ]
+    },
+    {
+      "id": "KHAR-HOSP",
+      "name": "Khar hospital tower, CAD set A-100..A-112 (sale-plot alternative on the same plot)",
+      "type": "Mid-size general hospital, 144 beds (12 critical + 124 ward + 8 premium suites), 2 basements + G + 17 floors",
+      "site": {
+        "plot_C-PLOT_m2": 2210.5,
+        "building_line_C-BLDGLINE_m2": 1428.4,
+        "adjoining_rehab_tower_C-ADJ_m2": 523.7,
+        "adjoining_rehab_tower_bbox_m": "33.73 x 16.93",
+        "note": "C-PLOT, C-BLDGLINE and C-ADJ match the Khar-Design 01 plot polygon (2210.47), envelope (1428.42) and rehab block (33.73 x 16.93 m at GF) exactly. The hospital is a program swap for the sale tower only."
+      },
+      "stack": "B2 -9.00 (F-F 4.2) | B1 -4.80 (4.8) | G 0.00 (3.3) | L1 +3.30 (3.3) | L2 +6.60 (4.2) | L3 +10.80 (3.3) | L4 +14.10 (4.2) | L5 +18.30 (3.3) | L6 +21.60 (4.2) | L7 +25.80 (3.3, refuge 1) | L8-L13 (3.3) | L14 +48.90 (3.3, refuge 2) | L15-L16 (3.3) | L17 +58.80 (3.3); roof slab ~ +62.10",
+      "areas": {
+        "typical_plate_m2": 670.6,
+        "G_plate_m2": 450.4,
+        "basement_plate_m2": 481.9,
+        "above_ground_GFA_m2": 11850.6,
+        "total_with_basements_m2": 12814.4,
+        "beds_total": 144
+      }
+    }
+  ],
+  "files": [
+    {
+      "file": "Khar-Design 01.dxf",
+      "units": "mm ($INSUNITS 4). Dimension text is in m (DIMLFAC 0.001, e.g. 3.0034); A-_ANOT dims are in mm (2000/3000/6000)",
+      "entities": 22460,
+      "notes": [
+        "Model space holds about 40 sheets laid out on a huge canvas (x 0..5.2e6, y -1.7e6..+0.25e6). Extents are useless because of outliers, so every render used a window",
+        "Most unit room tags sit inside nested blocks (1BHK+STUDIO, STUDIO+1BHK UNIT, 1BHK STUDIO, room set2, roomset-4, ROOM CONCEPT-1, A$Cb1bdf9e3 rehab block). Unit counts were taken from recursively exploded block texts (khar_deeptext.py)",
+        "PROFORMA-A and the tenement statement are repeated 11 times, all with identical values",
+        "The rehab block A$Cb1bdf9e3 is identical in every scheme: a fixed node",
+        "Python/ezdxf renders on this machine crash randomly (access violations, illegal instruction). Each render was retried; the scripts skip outputs that already exist"
+      ]
+    },
+    {
+      "file": "Khar_Hospital_CAD_Set_MASTER.dxf",
+      "units": "mm. Dimension override text shows the value x100 (e.g. '2605000' = 26.05 m, '360000' = 3.6 m)",
+      "entities": 4988,
+      "notes": [
+        "13 floor sheets side by side every 60 m along x (B2 at x~21-65 m ... L17 at x~741-785 m). Titles carry FFL, F-F and plate area",
+        "Room tags (A-ANNO-TAG) carry code + name + area + beds. Zoning hatches Z-* give zone areas per floor. Grid A-F (N-S) and 1-4 (E-W)",
+        "Looks like a clean, possibly generated, schematic set: consistent modules and areas"
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "id": "K-IOA",
+      "file": "Khar-Design 01.dxf",
+      "title": "APPROVED IOA LAYOUT (layout plan 1:100) + 2nd copy (podium/upper outline)",
+      "location": "x 0-130000, y 0-135000 (title @95539,129767)",
+      "shows": "Approved Intimation-of-Approval layout. Bldg 1 (rehab): ground floor with 21 rehab shops (Annex numbers, each showing C.A. required vs proposed), police station, substation, temple, pump room, meter room, store, pantry. Bldg 2 (amenities, 7.4 x 25.25 m, 186.85 m2). Bldg 3 (sale) to the south. 6.0 m internal access road + paved R.G. along the north. 'ACCESS FOR P.G. RESERVATION' 9.0 m (6.0 m road + 1.5 + 1.5 m) between Bldg 1 and Bldg 3. U.G. fire water tank. Road set-back strip hatched along the 18.30 m road.",
+      "key_numbers": {
+        "bldg1_footprint_m2": 907.89,
+        "bldg1_bbox_m": "45.93 x 22.55",
+        "bldg2_footprint_m2": 186.85,
+        "margins_from_road_line_m": [3.0034, 3.0683, 4.0746],
+        "north_access_road_m": [6.0224, 6.0731],
+        "east_margin_m": 6.6731,
+        "pg_access_total_m": 9.0,
+        "shop_CA_required_vs_proposed_m2": [[15.61, 15.66], [20.9, 22.93], [14.12, 17.23], [10.03, 17.23], [26.01, 26.9], [11.15, 16.56], [40.88, 41.35], [8.92, 9.04], [18.12, 42.1]]
+      },
+      "evidence": "png/khar_ioa.png"
+    },
+    {
+      "id": "K-PROFORMA",
+      "file": "Khar-Design 01.dxf",
+      "title": "PROFORMA-A AREA STATEMENT + TENEMENT STATEMENT",
+      "location": "e.g. x 247900-262300, y 102800-119500 (on every REVISED CONCEPT sheet)",
+      "shows": "Three columns: A = CRZ-affected, B = non-CRZ, C = A+B. Rows: 1 plot 194.00/8101.00/8295.00; 2 deductions a) road set-back 185.72/574.28/760.00, b) P.G. reservation -/5255.00/5255.00, c) police station reservation -/54.25/54.25, total 185.72/5883.53/6069.25; 3 balance 8.28/2217.47/2225.75; 4 RG 15% (Reg 58) nil; 5 net 2225.75; 6 additions for FSI a) 100% road set-back 760.00, b) 100% police station reservation 54.25, total 814.25; 7 plot for FSI 194.00/2846.00/3040.00; 8 FSI 1.25 (CRZ) / 4.00 (non-CRZ); 9-10 permissible BUA 242.50 + 11384.00 = 11626.50; 11 existing floor area nil; 12 proposed rehab BUA (Bldg 1) 8650.46; 13 passage + amenity structure area 2157.47; 14 rehab component 10807.93; 15 sale component (14 x 0.85) 9186.74; 16 total BUA sanctioned (12+15) 17837.20; 17 permissible sale in situ (16-12) 9186.74. Tenements: 203 resi, 21 shops, 1 temple, 9 amenities.",
+      "evidence": "png/khar_revconcept1.png (table at right); text extraction via khar_q.py"
+    },
+    {
+      "id": "K-RC",
+      "file": "Khar-Design 01.dxf",
+      "title": "REVISED CONCEPT x4 (incl. 'MIXED USE GROUND COMMERCIAL REST RESIDENTIAL' and 'HOTEL PLAN' frames)",
+      "location": "titles @x 221442/428693/557173/658334, y 131139",
+      "shows": "The rehab Bldg 1 is redrawn as a compact tower of 14 tenements/floor (block A$Cb1bdf9e3: 12 + 2 mirrored tenement sub-blocks) in two side wings and a centre pair around a stair/lift lobby. Typical SRA tenement: living 2.50x4.00, bed 2.70x2.80, alcove/kitchen 2.00x1.90, WC and bath 1.20x1.05, passage 1.60x1.05, lobby 1.05x2.05. Margins 3.0194 m (north), 6.0 m and 4.7261 m (east); 'ACCESS FOR P.G. RESERVATION' 6.0 / 7.5 m between rehab and SALE PLOT; sale plot margins 3.0 m (road), 5.9997 m (east), 6.0 m (south). The MIXED USE copy shows a faint sale tower on the sale plot.",
+      "evidence": "png/khar_revconcept1.png, png/khar_revconcept2.png, png/khar_mixeduse.png, png/khar_hotel.png"
+    },
+    {
+      "id": "K-RC-SALE",
+      "file": "Khar-Design 01.dxf",
+      "title": "REVISED CONCEPT sale-plot variants (4 sheets)",
+      "location": "x 590000-790000, y -380000..-195000",
+      "shows": "Same rehab tower. Sale plot variants: (a) residential typical with larger flats (bedroom widths 3.05/3.048/3.658 m), 2 lifts + 2 stairs; (b) HOTEL typical, L-shaped double-loaded corridor, about 13 keys/floor (4 north + 9 in the south wing), 2 stairs; (c) MIXED-USE ground floor: SHOP-1 2065 sq ft + SHOP-2 2096 sq ft along the road, with a stacked-parking/car-lift strip on the east; (d) BASEMENT-1: 20 cars (15 big + 5 small) with 4.5 m and 6 m driveways.",
+      "evidence": "png/khar_rc_lower.png, png/khar_hotel_zoom.png, png/khar_mixed_typ_zoom.png"
+    },
+    {
+      "id": "K-DEM",
+      "file": "Khar-Design 01.dxf",
+      "title": "DEMARCATION PLAN row + early basement studies",
+      "location": "y -26996, x 1.90e6-2.95e6",
+      "shows": "CTS 1143 A is split by a DEMARCATION LINE into a west developable strip (rehab + sale) and the east 'C.T.S. NO. 1143 A PG' block. P.G. access runs along the south (N6-N7). Early sale block with a small core (2 lifts + stair). Basement studies: 2 car lifts 38 L + 10 S = 48; 3 car lifts 36 L + 10 S = 46; ramp 36 L + 10 S = 46 (ramp option leaves the east strip empty for the ramp).",
+      "evidence": "png/khar_dem_plan.png, png/khar_dem_2lift.png, png/khar_dem_ramp.png"
+    },
+    {
+      "id": "K-OPT-RAMP",
+      "file": "Khar-Design 01.dxf",
+      "title": "STUDIO + 1BHK OPTION WITH RAMP (typical basement / ground / typical)",
+      "location": "title @1899058,-387959; plans x 1.752e6/1.952e6/2.152e6, y -515000..-422000",
+      "shows": "Basement: 6 m driveways, 6 m ramp along the east, services pockets, 32 large (5.5x2.5) + 7 small (5.0x2.5) = 39 cars. Basement polygon 1756 m2 with 2.0 m offset from the boundary. GF: rehab stilt/shops in the north tower; sale tower GF SHOP-1 2100 sq ft + SHOP-2 2025 sq ft, lobby, 6 m ramp curling along the east and south to the basement. Typical: sale tower with 4 x 1BHK 515 sq ft + 4 x studio 282 sq ft = 8 units, 3188 sq ft carpet; core of 4 passenger lifts + 1 fire lift + 2 stairs; 6 m to the demarcation line (east), 6 m between towers, 3 m from the road line, 6 m access for P.G. on the south.",
+      "evidence": "png/khar_park_o0_l0.png, png/khar_park_o0_l1.png, png/khar_park_o0_l2.png, png/khar_ramp_typ_south.png"
+    },
+    {
+      "id": "K-OPT-2LIFT",
+      "file": "Khar-Design 01.dxf",
+      "title": "STUDIO + 1BHK OPTION WITH 2 CAR LIFT",
+      "location": "title @1899058,-587959",
+      "shows": "Ramp deleted. 2 car lifts (block 'carlift 1' 6.6 x 3.9 m) at the south edge off the P.G. access, 3.6 m wide approach. Basement 36 L + 9 S = 45 cars. GF SHOP-1 grows to 2900 sq ft (takes the former ramp strip), SHOP-2 2115 sq ft. Typical floor unchanged (8 units, 3188 sq ft).",
+      "evidence": "png/khar_park_o1_l0.png, png/khar_park_o1_l1.png"
+    },
+    {
+      "id": "K-OPT-3LIFT",
+      "file": "Khar-Design 01.dxf",
+      "title": "STUDIO + 1BHK OPTION WITH 3 CAR LIFT",
+      "location": "title @1899058,-787959",
+      "shows": "Third car lift added beside the core on the east. Basement 35 L + 7 S = 42 cars. SHOP-1 2650 sq ft, SHOP-2 2115 sq ft. Typical floor unchanged.",
+      "evidence": "png/khar_park_o2_l0.png, png/khar_park_o2_l1.png"
+    },
+    {
+      "id": "K-OPT-S1BHK",
+      "file": "Khar-Design 01.dxf",
+      "title": "STUDIO + 1BHK OPTION (ramp)",
+      "location": "title @2928539,-316079; plans y -510000..-415000",
+      "shows": "Ramp basement, 32 L + 7 S = 39 cars. GF Shop-1 2055 + Shop-2 2035 sq ft. Typical: 4 x 1BHK 470 sq ft + 5 x studio 272 sq ft = 9 units, 3240 sq ft. 1BHK 470: living/dining 3.2x5.55, bedroom 3.2x3.35, kitchen 3.05x1.98, foyer 1.5x2.13, toilet 7'0\"x5'0\". Studio 272: studio room 3.3x5.4, foyer 1.63x2.13. Side study (x~3.30e6) pairs a 1BHK and a studio into a 2.5BHK of 755 sq ft (study 3.3x1.98, bedroom-2 3.3x3.88).",
+      "evidence": "png/khar_s1_typ.png, png/khar_s1_x3300.png"
+    },
+    {
+      "id": "K-OPT-STUDENT",
+      "file": "Khar-Design 01.dxf",
+      "title": "STUDENT ACCOMODATION OPTION (typical + TYPICAL FLOOR-1ST,5TH,9TH,13TH,17TH)",
+      "location": "title @2928539,-603620",
+      "shows": "Same envelope, core and ramp basement (39 cars). Shops 2000 + 2000 sq ft. Typical: 15 rooms of 230 sq ft (bedroom 4.28x3.35, toilet 2.30x1.53, storage 1.83x1.53) on a double-loaded corridor, plus common toilet 1.80x1.53 and laundry/utility 3.05x1.83. Floors 1/5/9/13/17: 13 rooms + collab area 565 sq ft.",
+      "evidence": "png/khar_stu_typ.png, png/khar_stu_typ1.png"
+    },
+    {
+      "id": "K-OPT-OFFICE",
+      "file": "Khar-Design 01.dxf",
+      "title": "OFFICE OPTION",
+      "location": "title @2928539,-903620",
+      "shows": "Same ramp basement (39 cars), shops 2000 + 2000 sq ft. Typical: two open tenancies, Office-1 3210 + Office-2 2785 = 5995 sq ft/floor, on a solid plate filling the sale envelope. Same 4 + 1 lift core.",
+      "evidence": "png/khar_off_typ.png"
+    },
+    {
+      "id": "K-OPT-SR",
+      "file": "Khar-Design 01.dxf",
+      "title": "STUDIO 1BHK OPTION WITH RAMP",
+      "location": "title @2928539,-1216079",
+      "shows": "Single standardised unit '1BHK-STUDIO' 340 sq ft (living/dining 3.05x5.43, bedroom 3.05x3.15, toilet 1.58x2.13; block 7.78 x 5.83 m). Typical A: 10 units = 3400 sq ft. Typical B: 9 units = 3060 sq ft, annotated '9 units- 3060 sq.ft salable carpet (matching Studio+1bhk option)'. Ramp basement 39 cars, shops 2000 + 2000.",
+      "evidence": "png/khar_sr_typ.png, png/khar_sr_typ2.png"
+    },
+    {
+      "id": "K-OPT-OPTRAMP",
+      "file": "Khar-Design 01.dxf",
+      "title": "STUDIO + 1BHK OPTION (optimised for ramp)",
+      "location": "title @4160709,-507278; plans x 4.10e6/4.30e6/4.50e6, y -712000..-612000",
+      "shows": "Sale tower re-planned with a central core (3 lifts + 2 stairs) and a plate stretched along the angled road and over the ramp zone. Typical: 5 x 1BHK 470 + 6 x studio 272 = 11 units, 3982 sq ft. Ramp stays on the east. Basement 26 L + 8 S = 34 cars (services strip along the east). GF shops 1480 + 1475 sq ft.",
+      "evidence": "png/khar_opt_b.png, png/khar_opt_g.png, png/khar_opt_t.png"
+    },
+    {
+      "id": "K-OPT-1BHK-A",
+      "file": "Khar-Design 01.dxf",
+      "title": "1BHK unit/studio OPTION WITH RAMP (version a)",
+      "location": "title @4319395,-870722",
+      "shows": "Basement 23 L + 9 S = 32 cars. GF Shop-1 1450 + Shop-2 1050 sq ft, lobby, services. Typical 10 units: 4 x 1BHK 470 + 6 x 340 sq ft = 3920 sq ft.",
+      "evidence": "png/khar_1a_t.png"
+    },
+    {
+      "id": "K-OPT-1BHK-B",
+      "file": "Khar-Design 01.dxf",
+      "title": "1BHK unit/studio OPTION WITH RAMP (version b) + area-efficiency diagram",
+      "location": "title @4319395,-1479852; diagram @4.62e6-4.73e6, y -1.58e6",
+      "shows": "Basement 28 L + 8 S = 36 cars. GF Shop-1 1410 + Shop-2 1690 sq ft. Typical 13 units mixing studios 228/322/325, 1BHK-studio 410/415 and 1BHK 460/470 sq ft, giving Carpet 4760 sq ft. Three-panel diagram: Carpet 4760 / FSI area 6093 / Construction area 6758 sq ft, with 'corridor free of fsi'. A second typical (x 5.07e6) has 12 units, 4627 sq ft.",
+      "evidence": "png/khar_1b_b.png, png/khar_1b_g.png, png/khar_1b_t.png, png/khar_1b_study.png"
+    },
+    {
+      "id": "H-B2",
+      "file": "Khar_Hospital_CAD_Set_MASTER.dxf",
+      "title": "A-100 B2 - HOSPITAL MEP, KITCHEN, STAFF | FFL -9.00 | F-F 4.20 | plate 481.9 m2",
+      "shows": "STP ~55 KLD (sludge out via driveway) 23.0, fire + domestic pump room 23.9, WTP (RO/softener) + sump 28.2, cook-chill kitchen 31.9, staff dining 29.0, lockers M/F 34.4, service corridor (dirty route to loading) 69.9. Lifts L-1, L-6, L-7 only. 6 m ramp per base drawing. Zones: VEH 265.1, CIRC 166.9, CORE 115.8, MEP 94.3, STAFF 63.4, BOH 41.5 m2.",
+      "evidence": "text extraction (hosp_sheets.txt)"
+    },
+    {
+      "id": "H-B1",
+      "file": "Khar_Hospital_CAD_Set_MASTER.dxf",
+      "title": "A-101 B1 - SERVICE YARD, STORES, MORTUARY | FFL -4.80 | F-F 4.80 | plate 481.9 m2",
+      "shows": "Receiving & loading 13.3, general/surgical stores 31.9, pharmacy bulk store (cold chain) + records 29.0, mortuary (2-body) 14.2, BMW holding 9.7, med-gas manifold (O2 backup, N2O) 9.7, biomedical workshop (door to drive) 28.2, linen clean/soiled 34.4. Basement driveway for service vehicles / hearse / BMW van. Lifts L-1, L-2, L-6, L-7.",
+      "evidence": "png/khar_hosp_s1.png"
+    },
+    {
+      "id": "H-G",
+      "file": "Khar_Hospital_CAD_Set_MASTER.dxf",
+      "title": "A-102 G - ENTRANCE, EMERGENCY, ADMISSIONS | FFL 0.00 | F-F 3.30 | plate 450.4 m2",
+      "shows": "Ambulance in from W. Ambedkar Rd to the ER drop-off (north), out via the east fire lane. Raised ambulance porch (~4.5 m clear, outside footprint, non-FSI). ER hall (resus + 4 obs + NS) 67.4, triage 11.9 off the lobby, isolation/decon at the ambulance entry 10.5, minor procedure 12.5. Main lobby/reception/admissions 102.8 m2 off MAIN ENTRY (road side). 24 h pharmacy with a street door. TPA office 33.9, fire control room with external door 7.8, LT meter room. Service/staff entry at L-7 landing under the covered forecourt (south). 6.0 m ramp down to B1 along the east (grid 1-2). Lifts L-1, L-2, L-4, L-5, L-6, L-7; L-3 slot is a wheelchair/trolley bay.",
+      "evidence": "png/khar_hosp_s2.png, png/khar_hosp_n2.png"
+    },
+    {
+      "id": "H-L1-L3",
+      "file": "Khar_Hospital_CAD_Set_MASTER.dxf",
+      "title": "A-103 L1 OPD/lab/physio (3.3) | A-104 L2 imaging & diagnostics (4.2) | A-105 L3 day-care, endoscopy, CSSD (3.3)",
+      "shows": "L1: 8 consult rooms 18.1 each + procedure 20.4 on the 2.55 m consult corridor; core lab 56.3; physio gym 56.8; phlebotomy 22.4; OPD waiting 60.1 + 38.4. L2: MRI 1.5T 50.0 (zone III prep 29.2), CT 128-slice 36.3, DR X-ray 26.6, mammography, DEXA, 2 USG, echo, TMT 21.8, reporting/PACS 21.8. L3: day-care 8 bays + NS 116.8 (+ bays 9-10 31.0), endoscopy 35.1 + AER 13.3, CSSD decon (dirty, L-7 rear door + dumbwaiter D-2) 16.5, packing/sterilizers 51.6, sterile store + D-1 20.4.",
+      "evidence": "text extraction; zone areas L1 OPD 231.9, L2 DIAG 315.0, L3 DAY 231.5 + CSSD 88.5"
+    },
+    {
+      "id": "H-L4",
+      "file": "Khar_Hospital_CAD_Set_MASTER.dxf",
+      "title": "A-106 L4 - OT COMPLEX (3 OTs) | FFL +14.10 | F-F 4.20 | plate 670.6 m2",
+      "shows": "OT-1 ortho/joints laminar flow 50.8 (8.4 m bay), OT-2 general/MIS 39.9 (6.6 m), OT-3 minor/ENT 37.5 (6.2 m), all 6.05 m deep on the east, with scrub (4.4) + set-up (6.5) in 1.8 m bays between OTs. Clean (semi-restricted) corridor 51.0. Staff change M/F pass-through from the protective lobby. Patient transfer zone 36.4 fed by bed lifts L-1/L-2 rear doors. PACU 3 bays 26.6. Dirty utility + D-2 at the L-7 rear door. Sterile store + D-1 from CSSD below. N-S partition 4.4/4.1/8.4/1.8/6.6/1.8/6.2 = 33.3 m.",
+      "evidence": "png/khar_hosp_s6.png, png/khar_hosp_n6.png"
+    },
+    {
+      "id": "H-L5",
+      "file": "Khar_Hospital_CAD_Set_MASTER.dxf",
+      "title": "A-107 L5 - PLANT FLOOR | FFL +18.30 | F-F 3.30",
+      "shows": "AHU hall (OT x3, PACU, ICU, HDU, isolation, TFA) 224.5; medical air + vacuum + AGSS 61.9; TFA + stair/lobby pressurisation fans 56.8; LT panel 20.4; UPS + battery 16.5; IT server/BMS 16.8; engineering office 22.4. MEP zone 425.6 of 670.6 m2.",
+      "evidence": "text extraction"
+    },
+    {
+      "id": "H-L6",
+      "file": "Khar_Hospital_CAD_Set_MASTER.dxf",
+      "title": "A-108 L6 - CRITICAL CARE (8 ICU + 4 HDU) | FFL +21.60 | F-F 4.20",
+      "shows": "7 glazed ICU cubicles 21.8 each (3.6 m module), negative-pressure isolation ICU + ante 27.2, HDU open bay 4 beds 56.8 (the W01+W02 slot), central NS + drug prep 21.8, blood-gas/POC lab 10.2, dirty utility/sluice 10.2, clean utility 16.5, doctors/counselling 22.4, ICU corridor 2.55 m.",
+      "evidence": "png/khar_hosp_s8.png"
+    },
+    {
+      "id": "H-WARDS",
+      "file": "Khar_Hospital_CAD_Set_MASTER.dxf",
+      "title": "A-109 L7 ward 10 beds + REFUGE 1 | A-110 L8-L13, L15-L16 typical ward 13 beds | A-111 L14 ward 10 beds + REFUGE 2 | A-112 L17 premium suites (8 keys)",
+      "shows": "East wing: R01-R06 single 21.8 (3.6 x 6.05), R07 isolation + ante 21.8, NS 21.8 in a 3.6 m module, R08 twin 27.2 (4.5 m end bay). West wing (stepped along the road): W01 twin 31.0, W02 single 25.8, W03 single 22.4, doctor duty 16.8. Ward corridor 2.55 m (84.9 m2), west corridor 2.2 m (38.4). Support: clean utility 16.5, pantry 10.2, sluice 10.2, EL 8.8, equipment/linen bay in the ex-lift slot 9.5. On L7/L14, W01 + W02 (56.8 m2) become 'Refuge area (open on N & W faces) 56.8 m2'. On L17 the same cells become 8 suites (21.8-49.0 m2) with butler pantry and concierge.",
+      "evidence": "png/khar_hosp_s9.png, png/khar_hosp_s10.png, png/khar_hosp_n10.png"
+    }
+  ],
+  "option_diffs": [
+    {
+      "id": "D1",
+      "from": "K-OPT-RAMP (6 m ramp)",
+      "to": "K-OPT-2LIFT (2 car lifts)",
+      "changed": "Parking access mode: ramp replaced by 2 car lifts at the south edge, with a 3.6 m approach",
+      "consequences": [
+        "Basement cars 39 -> 45 (+6, +15%): large 32 -> 36, small 7 -> 9",
+        "GF retail 4125 -> 5015 sq ft (+890, +22%): SHOP-1 2100 -> 2900 as the east ramp strip is freed; SHOP-2 2025 -> 2115",
+        "Typical floor, rehab tower, core (4 + fire lift) and envelope unchanged"
+      ],
+      "evidence": "texts 'Ramp option: Large cars ... 32/7' vs '2 car lift option ... 36/9'; SHOP areas; renders park_o0_*, park_o1_*"
+    },
+    {
+      "id": "D2",
+      "from": "K-OPT-2LIFT",
+      "to": "K-OPT-3LIFT",
+      "changed": "A third car lift is added on the east beside the passenger core",
+      "consequences": [
+        "Basement cars 45 -> 42 (-3)",
+        "SHOP-1 2900 -> 2650 sq ft (-250); SHOP-2 unchanged at 2115",
+        "Gain is lift throughput and redundancy, not capacity (not stated in the drawings)"
+      ],
+      "evidence": "'3 car lift option: Large cars 35 / Small 7'; renders park_o2_*"
+    },
+    {
+      "id": "D3",
+      "from": "K-OPT-RAMP",
+      "to": "K-OPT-OPTRAMP ('optimised for ramp')",
+      "changed": "Sale tower re-planned with a central core (3 drawn lifts) and a plate that spans the ramp zone and follows the angled road",
+      "consequences": [
+        "Units/floor 8 -> 11 (+37.5%); typical carpet 3188 -> 3982 sq ft (+25%)",
+        "Basement 39 -> 34 cars (-5): the ramp return and an east services strip eat bays",
+        "GF retail 4125 -> 2955 sq ft (-28%): shops 1480 + 1475"
+      ],
+      "evidence": "renders opt_b/g/t; khar_units.py counts"
+    },
+    {
+      "id": "D4",
+      "from": "K-OPT-RAMP typical (1BHK 515 + studio 282)",
+      "to": "K-OPT-S1BHK typical (1BHK 470 + studio 272)",
+      "changed": "Unit sizes cut by ~9% (1BHK) and ~3.5% (studio)",
+      "consequences": [
+        "Units/floor 8 -> 9 at almost the same carpet (3188 -> 3240 sq ft)",
+        "Shops 4125 -> 4090 sq ft; basement unchanged (39 cars)"
+      ],
+      "evidence": "blocks '1BHK+STUDIO' (11.88 x 7.70 m, 515/282) vs 'STUDIO+1BHK UNIT' (11.56 x 8.93 m, 470/272)"
+    },
+    {
+      "id": "D5",
+      "from": "K-OPT-S1BHK",
+      "to": "K-OPT-STUDENT",
+      "changed": "Use changes to student accommodation: 230 sq ft rooms on a double-loaded corridor",
+      "consequences": [
+        "Keys/floor 9 -> 15; saleable carpet/floor 3240 -> 3450 sq ft",
+        "Every 4th floor (1, 5, 9, 13, 17) gives up 2 rooms (15 -> 13) for a 565 sq ft collab area; common toilet + laundry on all floors",
+        "Envelope, core, ramp basement and rehab tower fixed"
+      ],
+      "evidence": "deep-text counts; titles 'TYPICAL FLOOR-1ST,5TH,9TH,13TH,17TH'"
+    },
+    {
+      "id": "D6",
+      "from": "K-OPT-S1BHK",
+      "to": "K-OPT-OFFICE",
+      "changed": "Use changes to office: 2 open tenancies",
+      "consequences": [
+        "Carpet/floor 3240 -> 5995 sq ft (x1.85): no light wells, unit walls, toilets or kitchens; the plate fills the envelope",
+        "Core and basement unchanged (no extra parking shown, although office parking norms are higher; domain knowledge)"
+      ],
+      "evidence": "Office-1 3210 / Office-2 2785 sq ft; render off_typ"
+    },
+    {
+      "id": "D7",
+      "from": "K-OPT-S1BHK (mixed 470/272)",
+      "to": "K-OPT-SR (single 340 sq ft unit)",
+      "changed": "Typology standardised to one 340 sq ft 1BHK-studio",
+      "consequences": [
+        "Variant A: 10 units / 3400 sq ft",
+        "Variant B: 9 units / 3060 sq ft, explicitly to match the S+1BHK unit count"
+      ],
+      "evidence": "note '9 units- 3060 sq.ft salable carpet (matching Studio+1bhk option)'"
+    },
+    {
+      "id": "D8",
+      "from": "K-OPT-OPTRAMP",
+      "to": "K-OPT-1BHK-A -> K-OPT-1BHK-B",
+      "changed": "Unit mix and plate geometry re-cut around the ramp",
+      "consequences": [
+        "Units/floor 11 -> 10 -> 13; carpet 3982 -> 3920 -> 4760 sq ft",
+        "Basement 34 -> 32 -> 36 cars",
+        "Shops 2955 -> 2500 -> 3100 sq ft",
+        "Version b adds the efficiency diagram (carpet 4760 / FSI 6093 / construction 6758 sq ft)"
+      ],
+      "evidence": "notes 'Large cars 26/23/28, Small 8/9/8'; shop texts; units"
+    },
+    {
+      "id": "D9",
+      "from": "K-IOA (approved)",
+      "to": "K-RC (revised concept)",
+      "changed": "Rehab Bldg 1 (45.9 x 22.6 m GF with 21 shops, police station, substation, temple) becomes a compact 14-tenement/floor tower; Bldg 2 (amenities) and Bldg 3 are replaced by a single SALE PLOT",
+      "consequences": [
+        "PROFORMA-A values unchanged (same entitlement)",
+        "P.G. access kept between rehab and sale (6.0 m road, 7.5 m with margin; was 9.0 m incl. 1.5 m margins)"
+      ],
+      "evidence": "renders khar_ioa.png vs khar_revconcept1.png"
+    },
+    {
+      "id": "D10",
+      "from": "K-RC",
+      "to": "K-DEM / later options",
+      "changed": "Plot formally demarcated: developable west strip 2210.47 m2; PG block 4761.92 m2 to the east. P.G. access moves to the south boundary (N6-N7)",
+      "consequences": [
+        "Rehab and sale towers sit 6.0 m apart within one 1428.42 m2 envelope",
+        "A single shared basement (1756 m2) becomes possible under both towers"
+      ],
+      "evidence": "MR BOUNDARY / WALL polygons; renders dem_plan, park_*"
+    },
+    {
+      "id": "D11",
+      "from": "K-DEM early basement studies (sale core 2 lifts + stair)",
+      "to": "K-OPT-RAMP/2LIFT/3LIFT (sale core 4 lifts + fire lift + 2 stairs)",
+      "changed": "Sale tower core enlarged",
+      "consequences": [
+        "Cars per basement drop by 3-7: 2 lifts 48 -> 45; 3 lifts 46 -> 42; ramp 46 -> 39",
+        "The core cut-out and its services pocket remove bays"
+      ],
+      "confidence": "med (core growth is visible; other layout changes may also contribute)",
+      "evidence": "dem_2lift/dem_ramp vs park_o*_l0 renders and notes"
+    },
+    {
+      "id": "D12",
+      "from": "Khar sale tower (residential options)",
+      "to": "Khar hospital (KHAR-HOSP)",
+      "changed": "Program swap on the identical plot (2210.5), building line (1428.4) and rehab tower (523.7)",
+      "consequences": [
+        "Upper plate fixed at 670.6 m2 with a 115.8 m2 core; G shrinks to 450.4 and basements to 481.9 because of the east ramp and ambulance porch",
+        "F-F varies by program (3.3/4.2/4.8) instead of a uniform residential F-F",
+        "Basements become MEP, stores, mortuary and loading, with no car parking on the hospital plate",
+        "Ambulance route and porch added; oxygen solved by terrace PSA because there is no at-grade LMO site",
+        "Refuge floors at L7 and L14 each cost 3 beds"
+      ],
+      "evidence": "C-PLOT/C-BLDGLINE/C-ADJ areas vs Khar-Design polygons; hospital titles"
+    },
+    {
+      "id": "D13",
+      "from": "H typical ward (L8-L13, L15-L16)",
+      "to": "H refuge wards L7, L14",
+      "changed": "W01 twin (31.0) + W02 single (25.8) become a 56.8 m2 refuge area open on N & W",
+      "consequences": [
+        "Beds 13 -> 10 (-3) on each refuge floor",
+        "All other rooms identical"
+      ],
+      "evidence": "room tags on A-109/A-110/A-111"
+    },
+    {
+      "id": "D14",
+      "from": "H typical ward",
+      "to": "H L6 critical care",
+      "changed": "Same plate and modules, but rooms become ICU cubicles, the HDU bay sits in the W01+W02 slot, and a POC lab and central NS are added",
+      "consequences": [
+        "F-F 3.3 -> 4.2 m",
+        "13 ward beds -> 12 critical beds (8 ICU incl. isolation + 4 HDU)",
+        "ICU zone 236.5 m2 vs IPD 258.9 m2"
+      ],
+      "evidence": "A-108 tags and title"
+    }
+  ],
+  "parameters": [
+    {"name": "gross_plot_area", "scale": "masterplan", "units": "m2", "value": 8295.0, "source": "PROFORMA-A row 1"},
+    {"name": "crz_affected_area", "scale": "regulation", "units": "m2", "value": 194.0, "source": "PROFORMA-A col A"},
+    {"name": "road_setback_area", "scale": "masterplan", "units": "m2", "value": 760.0, "split": "185.72 CRZ + 574.28 non-CRZ", "source": "PROFORMA-A row 2a"},
+    {"name": "pg_reservation_area", "scale": "masterplan", "units": "m2", "value": 5255.0, "source": "PROFORMA-A row 2b; demarcated PG block polygon 4761.92 + ~7 m strip east of the demarcation line (~463 m2)"},
+    {"name": "police_station_reservation_area", "scale": "masterplan", "units": "m2", "value": 54.25, "source": "PROFORMA-A row 2c"},
+    {"name": "balance_net_plot_area", "scale": "masterplan", "units": "m2", "value": 2225.75, "source": "PROFORMA-A rows 3/5; drawn plot polygon 2210.47"},
+    {"name": "plot_area_for_fsi", "scale": "regulation", "units": "m2", "value": 3040.0, "source": "PROFORMA-A row 7"},
+    {"name": "fsi_permissible_crz", "scale": "regulation", "units": "ratio", "value": 1.25, "source": "PROFORMA-A row 8"},
+    {"name": "fsi_permissible_non_crz", "scale": "regulation", "units": "ratio", "value": 4.0, "source": "PROFORMA-A row 8"},
+    {"name": "permissible_bua", "scale": "regulation", "units": "m2", "value": 11626.5, "source": "PROFORMA-A row 9"},
+    {"name": "rehab_bua", "scale": "masterplan", "units": "m2", "value": 8650.46, "source": "PROFORMA-A row 12"},
+    {"name": "passage_amenity_area", "scale": "masterplan", "units": "m2", "value": 2157.47, "source": "PROFORMA-A row 13"},
+    {"name": "sale_incentive_ratio", "scale": "regulation", "units": "ratio", "value": 0.85, "source": "PROFORMA-A row 15 'SALE COMPONENT (14) X 0.85'"},
+    {"name": "sale_bua_in_situ", "scale": "masterplan", "units": "m2", "value": 9186.74, "source": "PROFORMA-A rows 15/17"},
+    {"name": "total_bua_sanctioned", "scale": "masterplan", "units": "m2", "value": 17837.2, "source": "PROFORMA-A row 16"},
+    {"name": "rehab_tenements", "scale": "program", "units": "count", "value": {"resi": 203, "shops": 21, "temple": 1, "amenities": 9}, "source": "TENEMENT STATEMENT"},
+    {"name": "road_width", "scale": "masterplan", "units": "m", "value": 18.3, "source": "'18.30 M. W. AMBEDKAR ROAD'"},
+    {"name": "margin_road_side", "scale": "regulation", "units": "m", "value": 3.0, "range": "3.0-4.07 (IOA 3.0034/3.0683/4.0746)", "source": "dims on all plans"},
+    {"name": "margin_east_to_demarcation", "scale": "regulation", "units": "m", "value": 6.0, "range": "4.73-6.67 in IOA/RC", "source": "'6000' dims; RC 6.0/4.7261; IOA 6.6731"},
+    {"name": "building_to_building_distance", "scale": "masterplan", "units": "m", "value": 6.0, "source": "'6000' between rehab and sale towers (all demarcation-era options)"},
+    {"name": "pg_access_road_width", "scale": "masterplan", "units": "m", "value": 6.0, "range": "6.0 road; 7.5 / 9.0 with 1.5 m margins", "source": "'ACCESS FOR P.G. RESERVATION' dims"},
+    {"name": "basement_offset_from_boundary", "scale": "regulation", "units": "m", "value": 2.0, "source": "'2000' dims on typical basements"},
+    {"name": "buildable_envelope_area", "scale": "masterplan", "units": "m2", "value": 1428.42, "source": "polyline 34.20 x 57.12 m; hospital C-BLDGLINE 1428.4"},
+    {"name": "basement_footprint", "scale": "floorplate", "units": "m2", "value": 1756.18, "source": "closed WALL polyline in ramp basement (39.53 x 58.20 m)"},
+    {"name": "rehab_tower_units_per_floor", "scale": "floorplate", "units": "count", "value": 14, "source": "block A$Cb1bdf9e3: 12 + 2 tenement sub-blocks"},
+    {"name": "rehab_tenement_carpet", "scale": "unit", "units": "m2", "value": 27.71, "source": "room dims sum: living 2.50x4.00 + bed 2.70x2.80 + alcove 2.00x1.90 + lobby 1.05x2.05 + passage 1.60x1.05 + WC 1.20x1.05 + bath 1.20x1.05"},
+    {"name": "sale_units_per_floor", "scale": "floorplate", "units": "count", "range": [8, 15], "values": {"ramp_515_282": 8, "S1BHK_470_272": 9, "SR_340": "9-10", "optimised_ramp": 11, "1BHK_a": 10, "1BHK_b": 13, "student_rooms": "13-15", "office": 2, "hotel_keys": "~13"}, "source": "deep block-text counts"},
+    {"name": "sale_carpet_per_floor", "scale": "floorplate", "units": "sq ft", "range": [3060, 5995], "source": "unit area tags summed"},
+    {"name": "carpet_to_fsi_ratio", "scale": "floorplate", "units": "ratio", "value": 0.781, "source": "Carpet 4760 / FSI area 6093 sq ft"},
+    {"name": "fsi_to_construction_ratio", "scale": "floorplate", "units": "ratio", "value": 0.902, "source": "FSI area 6093 / Construction area 6758 sq ft ('corridor free of fsi')"},
+    {"name": "sale_core", "scale": "floorplate", "units": "count", "value": "4 passenger lifts + 1 fire lift + 2 stairs (3 lifts in optimised/1BHK-ramp plates)", "source": "LIFT/FIRE LIFT texts and renders"},
+    {"name": "unit_area_studio", "scale": "unit", "units": "sq ft carpet", "values": [228, 272, 282, 322, 325], "dims": "282: LDK 3.60x5.60 + toilet 2.45x1.55; 272: room 3.3x5.4 + foyer 1.63x2.13; 325 block 9.57 x 4.47 m", "source": "blocks studio-*, 1BHK+STUDIO, STUDIO+1BHK UNIT"},
+    {"name": "unit_area_1bhk", "scale": "unit", "units": "sq ft carpet", "values": [460, 470, 515], "dims": "515: living 3.40x4.70, bed 3.30x3.20, kitchen 2.45x2.45, dining 2.00x2.60, toilet 2.15x1.35, utility 2.15x1.35 (closed carpet poly 47.84 m2); 470: living/dining 3.2x5.55, bed 3.2x3.35, kitchen 3.05x1.98 (poly 43.73 m2), block 8.14 x 8.93 m", "source": "blocks"},
+    {"name": "unit_area_1bhk_studio", "scale": "unit", "units": "sq ft carpet", "values": [340, 410, 415], "dims": "340: living/dining 3.05x5.43, bed 3.05x3.15, toilet 1.58x2.13 (block 7.78 x 5.83 m)", "source": "blocks 1BHK STUDIO, 1bhk-410sq.ft, studio-1bhk-415"},
+    {"name": "unit_area_2_5bhk", "scale": "unit", "units": "sq ft carpet", "value": 755, "source": "S1BHK side study (1BHK + studio combined)"},
+    {"name": "student_room", "scale": "unit", "units": "sq ft carpet", "value": 230, "dims": "bedroom 4.28x3.35, toilet 2.30x1.53, storage 1.83x1.53", "source": "room set2 / roomset-4 / ROOM CONCEPT-1"},
+    {"name": "student_collab_area", "scale": "program", "units": "sq ft", "value": 565, "frequency": "floors 1,5,9,13,17", "source": "K-OPT-STUDENT"},
+    {"name": "office_tenancy", "scale": "unit", "units": "sq ft", "values": [3210, 2785], "source": "K-OPT-OFFICE"},
+    {"name": "gf_shop_area", "scale": "unit", "units": "sq ft", "range": [1050, 2900], "source": "SHOP-1/SHOP-2 texts per option"},
+    {"name": "car_bay_large", "scale": "room", "units": "m", "value": "5.5 x 2.5", "source": "notes + block carpark 1"},
+    {"name": "car_bay_small", "scale": "room", "units": "m", "value": "5.0 x 2.5 (also 4.5 x 2.3 'small car park')", "source": "notes + blocks"},
+    {"name": "car_lift_footprint", "scale": "room", "units": "m", "value": "6.6 x 3.9", "source": "block carlift 1"},
+    {"name": "driveway_width", "scale": "floorplate", "units": "m", "value": 6.0, "range": "3.6 (lift approach) - 6.0; 4.5 in RC mixed-use basement", "source": "'6MTS WIDE DRIVEWAY', '3.6MTS WIDE', '4.5 MTS WIDE DRIVEWAY'"},
+    {"name": "ramp_width", "scale": "floorplate", "units": "m", "value": 6.0, "source": "'6MT WIDE RAMP'; hospital '6.0 M RAMP'"},
+    {"name": "cars_per_basement", "scale": "floorplate", "units": "count", "values": {"ramp": 39, "2_lift": 45, "3_lift": 42, "optimised_ramp": 34, "1BHK_a": 32, "1BHK_b": 36, "early_2lift": 48, "early_3lift": 46, "early_ramp": 46, "RC_mixed_use_B1": 20}, "source": "parking notes"},
+    {"name": "hosp_floor_to_floor", "scale": "floorplate", "units": "m", "values": {"ward/OPD/day-care/plant/G": 3.3, "OT/ICU/imaging/B2-MEP": 4.2, "B1 service/loading": 4.8}, "source": "sheet titles"},
+    {"name": "hosp_plate_area", "scale": "floorplate", "units": "m2", "values": {"L1-L17": 670.6, "G": 450.4, "B1/B2": 481.9}, "source": "titles + A-WALL-EXT polylines (26.05 x 33.30 m bbox)"},
+    {"name": "hosp_height_top_slab", "scale": "regulation", "units": "m", "value": 62.1, "source": "L17 FFL 58.80 + 3.30"},
+    {"name": "hosp_core_area", "scale": "floorplate", "units": "m2", "value": 115.8, "source": "Z-CORE per floor (17.3% of plate)"},
+    {"name": "hosp_corridor_width", "scale": "room", "units": "m", "value": 2.55, "secondary": 2.2, "source": "'Ward corridor (2.55 m)'; dims 255000/220000"},
+    {"name": "hosp_room_module", "scale": "room", "units": "m", "value": "3.6 wide x 6.05 deep (21.8 m2); end bay 4.5 (27.2 m2)", "source": "dims 360000 x8 + 450000 = 33.3 m; 605000"},
+    {"name": "hosp_plate_bays_EW", "scale": "floorplate", "units": "m", "value": "6.05 | 2.55 | 7.30 | 2.20 | 7.95 = 26.05", "source": "dimension chain"},
+    {"name": "hosp_structural_grid", "scale": "floorplate", "units": "m", "value": "N-S 7.2 x4 + 4.5 (A-F); E-W ~6.0 (1-4)", "source": "A-GRID coordinates"},
+    {"name": "hosp_beds_per_floor", "scale": "program", "units": "count", "values": {"typical_ward": 13, "refuge_ward": 10, "ICU_floor": "8 ICU + 4 HDU", "suites": 8}, "source": "titles + tags"},
+    {"name": "hosp_refuge_area", "scale": "regulation", "units": "m2", "value": 56.8, "floors": ["L7 (+25.80)", "L14 (+48.90)"], "source": "RF tags"},
+    {"name": "hosp_lifts", "scale": "floorplate", "units": "count", "value": "6 installed (L-1, L-2, L-4, L-5, L-6, L-7) in a 7-slot core; L-3 slot = 9.5 m2 bay; B2 served by 3, B1 by 4", "source": "lift tags per sheet"},
+    {"name": "hosp_OT_count_sizes", "scale": "program", "units": "m2", "value": "3 OTs: 50.8 / 39.9 / 37.5", "source": "A-106"},
+    {"name": "hosp_STP_capacity", "scale": "program", "units": "KLD", "value": 55, "source": "B2 tag"}
+  ],
+  "relationships": [
+    {"id": "R1", "from": "crz_affected_area + non_crz_area", "to": "gross_plot_area", "kind": "formula", "rule": "The plot is split into CRZ and non-CRZ parts, which carry separate FSI.", "numeric": "194.00 + 8101.00 = 8295.00", "evidence": "Khar-Design 01 PROFORMA-A row 1 (cols A/B/C)", "confidence": "high"},
+    {"id": "R2", "from": "gross_plot_area, road_setback_area, pg_reservation_area, police_station_reservation_area", "to": "balance_net_plot_area", "kind": "formula", "rule": "Net plot = gross minus road set-back minus reservations. RG 15% (Reg 58) is shown as nil.", "numeric": "8295.00 - (760.00 + 5255.00 + 54.25) = 2225.75", "evidence": "PROFORMA-A rows 2-5", "confidence": "high"},
+    {"id": "R3", "from": "balance_net_plot_area, road_setback_area, police_station_reservation_area", "to": "plot_area_for_fsi", "kind": "formula", "rule": "100% of the road set-back and the police-station reservation are added back for FSI. The P.G. reservation is NOT added back.", "numeric": "2225.75 + 760.00 + 54.25 = 3040.00 (CRZ 194.00, non-CRZ 2846.00)", "evidence": "PROFORMA-A rows 6-7", "confidence": "high"},
+    {"id": "R4", "from": "plot_area_for_fsi (by zone), fsi_permissible_crz, fsi_permissible_non_crz", "to": "permissible_bua", "kind": "formula", "rule": "Permissible BUA = sum over zones of (plot for FSI x zone FSI).", "numeric": "194 x 1.25 + 2846 x 4.00 = 242.50 + 11384.00 = 11626.50", "evidence": "PROFORMA-A rows 8-10", "confidence": "high"},
+    {"id": "R5", "from": "rehab_bua, passage_amenity_area", "to": "rehab_component", "kind": "formula", "rule": "Rehab component = rehab BUA + passage and amenity-structure area.", "numeric": "8650.46 + 2157.47 = 10807.93", "evidence": "PROFORMA-A rows 12-14", "confidence": "high"},
+    {"id": "R6", "from": "rehab_component, sale_incentive_ratio", "to": "sale_bua_in_situ", "kind": "formula", "rule": "Sale entitlement = rehab component x incentive ratio. Under DCPR 33(10) the ratio depends on the land-rate/construction-cost ratio of the area (source: domain knowledge).", "numeric": "10807.93 x 0.85 = 9186.74", "evidence": "PROFORMA-A row 15 'SALE COMPONENT (14) X 0.85'", "confidence": "high (formula) / med (regulatory basis)"},
+    {"id": "R7", "from": "rehab_bua, sale_bua_in_situ", "to": "total_bua_sanctioned", "kind": "formula", "rule": "Total sanctioned = rehab BUA + sale; permissible sale in situ = total - rehab. Each +1 m2 of rehab BUA adds +0.85 m2 sale and +1.85 m2 total.", "numeric": "8650.46 + 9186.74 = 17837.20; effective FSI on FSI-plot = 17837.20 / 3040 = 5.87 (> plot FSI 4.0, i.e. SRA entitlement exceeds the plot cap)", "evidence": "PROFORMA-A rows 16-17 vs row 9", "confidence": "high (numbers) / med (interpretation)"},
+    {"id": "R8", "from": "CRZ line position", "to": "permissible_bua", "kind": "constraint", "rule": "Land inside CRZ earns 1.25 FSI against 4.00 outside. Moving 1 m2 from non-CRZ to CRZ costs 2.75 m2 BUA.", "numeric": "dBUA = -2.75 x dA_crz", "evidence": "PROFORMA-A cols A/B", "confidence": "high"},
+    {"id": "R9", "from": "pg_reservation_area", "to": "developable_plot_area / buildable_envelope_area", "kind": "constraint", "rule": "The P.G. reservation is 63% of the gross plot. It is deducted and not compensated in FSI, so all built form packs into the west strip between the R.L. road line and the demarcation line.", "numeric": "developable polygon 2210.47 m2 (44.19 x 66.22 m) vs gross 8295; PG block polygon 4761.92 m2 + ~7 m strip ~463 m2 = ~5225 (proforma 5255)", "evidence": "MR BOUNDARY / WALL / PLOT polylines on every demarcation-era plan; PROFORMA-A", "confidence": "high (areas) / med (strip reconciliation)"},
+    {"id": "R10", "from": "pg_reservation", "to": "pg_access_road", "kind": "constraint", "rule": "A 6 m access to the P.G. reservation must cross the developable strip. Its position decides tower placement: between the buildings in the IOA/RC (9.0 / 7.5 m incl. margins), along the south boundary later.", "numeric": "6.0 m road (+1.5 m margins)", "evidence": "'ACCESS FOR P.G. RESERVATION' on IOA, RC and all options", "confidence": "high"},
+    {"id": "R11", "from": "developable plot boundary", "to": "buildable_envelope_area", "kind": "constraint", "rule": "Envelope = plot minus 3 m road-side margin (from the R.L. line), 6 m east margin to the demarcation line, the north margin and the 6 m south P.G. access.", "numeric": "1428.42 / 2210.47 = 64.6% of net plot", "evidence": "polyline 34.20 x 57.12 m; dims 3000/6000; hospital C-BLDGLINE 1428.4", "confidence": "high"},
+    {"id": "R12", "from": "building height (masterplan)", "to": "margins & building_to_building_distance", "kind": "threshold-trigger", "rule": "Every scheme uses 6 m between towers and 6 m on the east. Under DCPR 2034 the marginal open spaces grow with height above certain thresholds and high-rises need fire-tender access. If height pushes the required margins beyond 6 m, the envelope (1428 m2) shrinks and the floorplate must be recomputed.", "numeric": "observed 6.0 m; triggers per DCPR Reg 41/NBC not shown in drawings", "evidence": "dims on plans; hospital note 'OUT VIA EAST FIRE LANE' (east margin = fire lane). Thresholds: source domain knowledge", "confidence": "low"},
+    {"id": "R13", "from": "rehab_tenements (203)", "to": "rehab tower floors", "kind": "formula", "rule": "Rehab floors = rehab resi tenements / tenements per floor (shops, temple and amenities at ground).", "numeric": "203 / 14 = 14.5, i.e. ~15 residential floors on a ~524-574 m2 plate", "evidence": "TENEMENT STATEMENT; block A$Cb1bdf9e3 (14 tenements); C-ADJ 523.7 m2", "confidence": "med"},
+    {"id": "R14", "from": "rehab tower (fixed)", "to": "sale tower envelope", "kind": "constraint", "rule": "The rehab block is a fixed node in every option. The sale tower gets what remains of the envelope after the rehab tower and the 6 m gap.", "numeric": "envelope 1428.4 - rehab 523.7 - gap 6 m x ~34 m => sale/hospital plate <= ~700 m2 (hospital 670.6)", "evidence": "same insert A$Cb1bdf9e3 in all sheets; hospital C-ADJ", "confidence": "high"},
+    {"id": "R15", "from": "rehab tenement carpet", "to": "rehab unit layout", "kind": "constraint", "rule": "Each SRA tenement is a standard ~27.9 m2 (300 sq ft) carpet unit (source: domain knowledge). The drawn rooms sum to 27.71 m2.", "numeric": "10.0 + 7.56 + 3.80 + 2.15 + 1.68 + 1.26 + 1.26 = 27.71 m2", "evidence": "rehab block room tags", "confidence": "high (sum) / med (norm)"},
+    {"id": "R16", "from": "existing shop carpet (Annexure)", "to": "rehab shop proposed carpet", "kind": "constraint", "rule": "Each rehab shop's proposed carpet must be >= the carpet it is entitled to.", "numeric": "e.g. req 15.61 -> prop 15.66; 20.90 -> 22.93; 26.01 -> 26.90; 40.88 -> 41.35 m2", "evidence": "IOA ground floor shop tags '(C.A. AREA REQ. = x) (C.A. AREA PROP. = y)'", "confidence": "high"},
+    {"id": "R17", "from": "parking access mode", "to": "cars_per_basement", "kind": "formula", "rule": "A ramp consumes a 6 m strip plus its turning area inside the basement. Car lifts free that area.", "numeric": "ramp 39 | 2 car lifts 45 (+6) | 3 car lifts 42 (-3 vs 2 lifts); early studies 46 / 48 / 46", "evidence": "parking notes on K-OPT-RAMP/2LIFT/3LIFT and K-DEM", "confidence": "high"},
+    {"id": "R18", "from": "parking access mode", "to": "ground-floor retail area", "kind": "formula", "rule": "The ramp runs through the GF east strip. Removing it lets SHOP-1 expand into that strip.", "numeric": "GF shops: ramp 4125 | 2 lifts 5015 (+21.6%) | 3 lifts 4765 sq ft", "evidence": "SHOP-1/SHOP-2 texts", "confidence": "high"},
+    {"id": "R19", "from": "number_of_car_lifts", "to": "cars_per_basement, gf retail", "kind": "formula", "rule": "Each extra car lift (6.6 x 3.9 m box + approach) costs ~3 bays and ~250 sq ft of shop. The benefit is throughput/redundancy. MCGM usually requires >=2 car lifts and lift count scaled to cars served (source: domain knowledge).", "numeric": "2 -> 3 lifts: -3 cars, -250 sq ft", "evidence": "K-OPT-2LIFT vs K-OPT-3LIFT", "confidence": "high (deltas) / low (norm)"},
+    {"id": "R20", "from": "sale core size (lifts)", "to": "cars_per_basement", "kind": "constraint", "rule": "The tower core drops through all basements. Growing it from 2 lifts + stair to 4 lifts + fire lift + 2 stairs removes parking bays.", "numeric": "-3 (2-lift scheme) to -7 (ramp scheme) cars per level", "evidence": "K-DEM vs K-OPT basements", "confidence": "med"},
+    {"id": "R21", "from": "building height", "to": "sale core (fire lift, 2 stairs)", "kind": "threshold-trigger", "rule": "The sale tower always has a dedicated fire lift and 2 staircases, consistent with a high-rise. Below the high-rise threshold (NBC/DCPR, ~>24-32 m; source: domain knowledge) the fire lift and 2nd stair could go, freeing core area.", "numeric": "core: 4 passenger + 1 fire lift + 2 stairs on all ramp/lift options", "evidence": "'FIRE' 'LIFT' texts on every sale typical/GF", "confidence": "med"},
+    {"id": "R22", "from": "ramp position relative to tower", "to": "sale units_per_floor, cars, retail", "kind": "design-preference", "rule": "Planning the tower plate to span the ramp (central core, plate stretched along the angled road) gains units but loses basement bays and GF retail.", "numeric": "units 8 -> 11 (+37.5%), carpet 3188 -> 3982 sq ft; cars 39 -> 34; shops 4125 -> 2955 sq ft", "evidence": "K-OPT-RAMP vs K-OPT-OPTRAMP", "confidence": "high"},
+    {"id": "R23", "from": "unit carpet sizes", "to": "units_per_floor", "kind": "formula", "rule": "On a fixed plate, units/floor ~ floor carpet / mean unit carpet. Smaller units add count at roughly constant carpet.", "numeric": "515/282 -> 470/272: 8 -> 9 units (3188 -> 3240 sq ft); all-340: 9-10 units (3060-3400)", "evidence": "K-OPT-RAMP, K-OPT-S1BHK, K-OPT-SR", "confidence": "high"},
+    {"id": "R24", "from": "unit carpet sum per floor", "to": "FSI area per floor, construction area", "kind": "formula", "rule": "FSI area = carpet / 0.781 (walls, ducts, balconies, lobby). Construction area = FSI area / 0.902, because the common corridor is 'free of FSI' but still built.", "numeric": "4760 -> 6093 -> 6758 sq ft (carpet/construction 0.704)", "evidence": "K-OPT-1BHK-B area diagram", "confidence": "high"},
+    {"id": "R25", "from": "sale_bua_in_situ, FSI area per floor", "to": "sale tower floor count & height", "kind": "formula", "rule": "Floors = sale BUA / FSI area per floor.", "numeric": "9186.74 m2 (98,886 sq ft) / 6093 sq ft = ~16.2 floors. Consistent with the student option labelling floors up to the 17th.", "evidence": "PROFORMA-A row 17; area diagram; 'TYPICAL FLOOR-1ST,5TH,9TH,13TH,17TH'", "confidence": "med"},
+    {"id": "R26", "from": "floor count (student option)", "to": "collab-area floors", "kind": "formula", "rule": "A common collab floor is inserted every 4th floor starting at floor 1. Each costs 2 rooms (565 sq ft ~ 2.5 rooms of 230).", "numeric": "collab floors = {1,5,9,13,17}; rooms 15 -> 13 on those floors", "evidence": "K-OPT-STUDENT", "confidence": "high"},
+    {"id": "R27", "from": "program (residential -> office)", "to": "carpet per floor", "kind": "formula", "rule": "Office uses the whole envelope as 2 open tenancies with no unit walls or wet cores.", "numeric": "5995 vs 3240 sq ft (x1.85) on the same core and envelope", "evidence": "K-OPT-OFFICE vs K-OPT-S1BHK", "confidence": "high"},
+    {"id": "R28", "from": "parking access mode", "to": "basement layout geometry", "kind": "constraint", "rule": "Basements use 6 m two-way driveways with 90-degree bays (5.5 x 2.5 large, 5.0 x 2.5 small). The lift option needs only a 3.6 m approach to the lift landings. The basement is held 2 m inside the plot boundary.", "numeric": "driveway 6.0; lift approach 3.6; offset 2.0; basement 1756 m2 = 79% of plot", "evidence": "basement plans ('6MTS WIDE DRIVEWAY', '3.6MTS WIDE', '2000')", "confidence": "high"},
+    {"id": "R29", "from": "program per floor", "to": "hosp_floor_to_floor", "kind": "threshold-trigger", "rule": "Floors with heavy ceiling services get 4.2 m: OT (laminar flow), ICU, imaging (MRI/CT), B2 MEP. Vehicle/loading basement gets 4.8 m for service vans and hearse. Wards, OPD, day-care, G and the plant floor stay at 3.3 m.", "numeric": "3.3 / 4.2 / 4.8 m", "evidence": "hospital sheet titles A-100..A-112", "confidence": "high (values) / med (reasons beyond the drawn notes)"},
+    {"id": "R30", "from": "hosp_floor_to_floor (stack)", "to": "hosp_height_top_slab", "kind": "formula", "rule": "Height = sum of F-F above G. Each conversion of a 3.3 m floor to a 4.2 m clinical floor adds 0.9 m; each added ward floor adds 3.3 m.", "numeric": "15 x 3.3 (G, L1, L3, L5, L7-L17) + 3 x 4.2 (L2, L4, L6) = 49.5 + 12.6 = 62.10 m to the L17 roof; below grade 4.2 + 4.8 = 9.0 m", "evidence": "FFL chain in titles (L8 +29.10 ... L17 +58.80)", "confidence": "high"},
+    {"id": "R31", "from": "hosp_height", "to": "refuge floor positions", "kind": "threshold-trigger", "rule": "The first refuge is on the first floor above 24 m (L7 at +25.80), then on every 7th floor (L14 at +48.90). This matches Mumbai DCPR practice of 'every 7th habitable floor' (source: domain knowledge); NBC's 15 m spacing would need one near L11-L12. Inserting one more floor below L7 lifts L6's FFL from 21.6 m to ~24.9-25.8 m, above 24 m. The first refuge would then land on the ICU floor unless the program moves, and every later refuge shifts up one floor.", "numeric": "refuge @ L7 (25.8 m) & L14 (48.9 m); 56.8 m2 each", "evidence": "titles A-109, A-111; RF tags", "confidence": "med"},
+    {"id": "R32", "from": "refuge floor", "to": "hosp_beds_per_floor", "kind": "formula", "rule": "The refuge takes exactly the W01 twin + W02 single cell (open on N & W faces).", "numeric": "56.8 = 31.0 + 25.8 m2; beds 13 -> 10 (-3 per refuge floor)", "evidence": "A-109/A-110/A-111 tags", "confidence": "high"},
+    {"id": "R33", "from": "east facade length (33.3 m) and room module (3.6 m)", "to": "beds per ward floor", "kind": "formula", "rule": "East wing = 8 x 3.6 m modules (7 rooms + NS) + one 4.5 m twin end bay. West wing = 3 stepped rooms. Beds = 7 + 2 + (2 + 1 + 1).", "numeric": "8 x 3.6 + 4.5 = 33.3 m; 13 beds; single 3.6 x 6.05 = 21.8 m2", "evidence": "dims 360000 x8, 450000; tags R01-R08, W01-W03", "confidence": "high"},
+    {"id": "R34", "from": "plate width", "to": "corridor & room depth", "kind": "constraint", "rule": "Width 26.05 = 6.05 (east rooms) + 2.55 (ward corridor, bed-trolley width) + 7.3 (core) + 2.2 (west corridor) + 7.95 (west rooms). Widening the corridor or deepening rooms changes the plate width directly.", "numeric": "26.05 m", "evidence": "dimension chain on A-106/A-110", "confidence": "high"},
+    {"id": "R35", "from": "hosp core (fixed 115.8 m2)", "to": "plate efficiency", "kind": "constraint", "rule": "Core and circulation are fixed per floor, so net clinical area is capped.", "numeric": "typical ward: IPD 258.9 (38.6%), CIRC 191.6 (28.6%), CORE 115.8 (17.3%), CSUP 58.0, MEP 19.2, STAFF 16.8, DIRTY 10.2 m2; 51.6 m2 plate per bed", "evidence": "Z-* hatch areas per floor", "confidence": "high"},
+    {"id": "R36", "from": "bed count / vertical demand", "to": "hosp_lifts", "kind": "design-preference", "rule": "A 7-slot core is built, 6 lifts are installed and the L-3 slot is a 9.5 m2 bay (future lift). Basements get fewer lifts (B2: L-1, L-6, L-7; B1: + L-2); visitor lifts L-4/L-5 start at G.", "numeric": "144 beds / 6 lifts = 24 beds per lift", "evidence": "lift tags per sheet; 'ex-lift slot' BAY tags", "confidence": "high (layout) / med (intent)"},
+    {"id": "R37", "from": "CSSD (L3)", "to": "OT complex (L4)", "kind": "adjacency", "rule": "CSSD sits directly below the OTs, with a clean dumbwaiter (D-1) to the OT sterile store and a dirty dumbwaiter (D-2) from the OT dirty utility to CSSD decon. Moving OTs off L4 breaks this vertical pair.", "numeric": "D-1/D-2 stacked; sterile store 20.4, CSSD decon 16.5, packing 51.6 m2", "evidence": "A-105 & A-106 tags 'CSSD decon (dirty) - L-7 rear door + D-2', 'Sterile store + D-1 from CSSD'", "confidence": "high"},
+    {"id": "R38", "from": "plant floor L5", "to": "OT (L4) & ICU (L6)", "kind": "adjacency", "rule": "The AHU hall sits between the two most air-critical floors, so supply runs to OT x3/PACU and ICU/HDU/isolation are one floor each way.", "numeric": "AHU hall 224.5 m2; medical air/vacuum/AGSS 61.9 m2", "evidence": "A-107 tags", "confidence": "high"},
+    {"id": "R39", "from": "dirty flows", "to": "service lift L-7 / B1 service corridor", "kind": "adjacency", "rule": "Clean and dirty routes are separated vertically. L-7 has rear doors to dirty utilities/CSSD decon, lands at the G service entry, and reaches the B1/B2 'service corridor (dirty route to loading)', BMW holding and mortuary next to the basement driveway (hearse/BMW van).", "numeric": "Z-DIRTY 10.2-16.5 m2 per floor; C1 service corridor 69.9 m2", "evidence": "tags on A-100, A-101, A-102, A-105, A-106", "confidence": "high"},
+    {"id": "R40", "from": "ambulance / ER access", "to": "G plate & forecourt", "kind": "constraint", "rule": "Ambulances enter from W. Ambedkar Rd to the ER drop-off and leave via the east fire lane. The raised porch (~4.5 m clear) is outside the footprint and non-FSI. With the 6 m ramp to B1 on the east, the G plate shrinks.", "numeric": "G 450.4 vs typical 670.6 m2 (67%); B1/B2 481.9 m2", "evidence": "A-102 notes; plate areas; Z-VEH 265.1 m2", "confidence": "high"},
+    {"id": "R41", "from": "plot size / open space", "to": "medical oxygen strategy", "kind": "constraint", "rule": "There is no PESO-compliant at-grade LMO tank location on this plot (tank separation distances), so oxygen comes from a terrace PSA plant with a cylinder manifold at B1.", "numeric": "-", "evidence": "C-NOTE on A-102; MAN tag on A-101", "confidence": "high"},
+    {"id": "R42", "from": "beds", "to": "STP / water plant capacity", "kind": "formula", "rule": "Sewage plant size scales with beds (water demand per bed; source: domain knowledge).", "numeric": "55 KLD / 144 beds = ~380 L/bed/day; STP 23.0 m2, WTP 28.2 m2 at B2", "evidence": "B2 tags", "confidence": "med"},
+    {"id": "R43", "from": "program (sale tower -> hospital)", "to": "masterplan constants", "kind": "constraint", "rule": "The program swap keeps plot, building line and rehab adjacency fixed. Only plate, F-F stack, basement use and site access change.", "numeric": "plot 2210.5, building line 1428.4, rehab 523.7 m2 (identical in both files)", "evidence": "hospital C-PLOT/C-BLDGLINE/C-ADJ vs Khar-Design polygons", "confidence": "high"},
+    {"id": "R44", "from": "hospital basements used for MEP/stores", "to": "parking provision", "kind": "constraint", "rule": "Hospital basements are 481.9 m2 each and hold no parking, against the residential 1756 m2 basement with 34-45 cars. Hospital parking (normally per bed; source: domain knowledge) has to come from the shared 'base drawing' basement or elsewhere.", "numeric": "0 cars on hospital plate vs 39-45 per level residential", "evidence": "A-100/A-101 tags; '(AS BASE DWG)' ramp notes", "confidence": "med"},
+    {"id": "R45", "from": "beds / floor area", "to": "hospital GFA", "kind": "formula", "rule": "Hospital GFA per bed is far above residential area per occupant: diagnostic, OT, ICU, plant and support floors add to the ward floors.", "numeric": "above-ground 11,850.6 m2 / 144 beds = 82.3 m2/bed; incl. basements 89 m2/bed", "evidence": "plate areas x floors; bed tags", "confidence": "high (arithmetic)"},
+    {"id": "R46", "from": "ward module", "to": "ICU / suite / consult layouts", "kind": "design-preference", "rule": "The same 3.6 x 6.05 m cell is reused across programs (ICU cubicle 21.8, consult 18.1, single 21.8, deluxe 21.8), so floors can be re-programmed without moving grid or core. OTs are the exception (8.4/6.6/6.2 m bays).", "numeric": "21.8 m2 cell on L1, L6, L7-L17; OT 50.8/39.9/37.5", "evidence": "tags across sheets; A-106 dims 840000/660000/620000", "confidence": "high"},
+    {"id": "R47", "from": "IOA rehab ground floor", "to": "approval adjacency", "kind": "adjacency", "rule": "Rehab shops face the road and internal road. The police station (reservation 54.25 m2), substation, temple, pump room and U.G. fire tank sit in Bldg 1's GF; amenities sit in Bldg 2.", "numeric": "21 shops; Bldg 1 907.89 m2 GF", "evidence": "khar_ioa.png", "confidence": "high"},
+    {"id": "R48", "from": "road widening (R.L. line)", "to": "plot_area_for_fsi", "kind": "formula", "rule": "Surrendering the road set-back loses land but keeps 100% of its FSI (added back), so FSI is unchanged while the buildable envelope shrinks.", "numeric": "760 m2 deducted and added back", "evidence": "PROFORMA-A rows 2a & 6a", "confidence": "high"},
+    {"id": "R49", "from": "hospital critical floors (OT, ICU)", "to": "vertical patient transfer", "kind": "adjacency", "rule": "Bed lifts L-1/L-2 have rear doors opening into the OT patient transfer zone (36.4 m2), separating patient movement from the visitor lobby (L-4/L-5 face the protective lobby).", "numeric": "-", "evidence": "A-106 'Patient transfer zone (L-1/L-2 rear doors)'", "confidence": "high"},
+    {"id": "R50", "from": "unit pairing", "to": "unit typology", "kind": "design-preference", "rule": "1BHK + studio pairs are drawn as one block (1BHK+STUDIO, STUDIO+1BHK UNIT), so the pair can merge into a 2.5BHK of 755 sq ft by combining the 470 sq ft 1BHK, the 272 sq ft studio and a study. Pairing keeps the plate and shafts constant while the sale mix changes.", "numeric": "470 + 272 = 742 -> 755 sq ft 2.5BHK", "evidence": "K-OPT-S1BHK side study; block names", "confidence": "med"}
+  ],
+  "notes": [
+    "Cascade evidence for PIVOT. Unit size is a dial: 515/282 -> 470/272 gives +1 unit/floor at the same plate (R23). Plate area converts carpet -> FSI -> construction at 0.781/0.902 (R24). Floors follow from sale BUA / FSI per floor, ~16-17 (R25). Height then drives the high-rise core (fire lift, 2 stairs; R21) and refuge floors in the hospital (R31). Height-driven margins would shrink the 1428 m2 envelope (R12, low confidence: thresholds not shown in drawings).",
+    "Parking mode is the strongest masterplan-floorplate coupling on this plot. A ramp costs 6 cars/level and ~890 sq ft of GF retail against 2 car lifts. A 3rd lift costs 3 cars and 250 sq ft (R17-R19). Re-planning the tower around the ramp buys 3 units/floor but loses 5 cars and 28% retail (R22).",
+    "Fixed across all Khar options: plot polygon 2210.47 m2, envelope 1428.42 m2, rehab tower block (14 tenements/floor), 6 m tower gap, 6 m east margin, 6 m P.G. access, and the sale core of 4 + fire lift (except optimised plates). Varying: unit mix, units/floor (8-15), carpet/floor (3060-5995 sq ft), GF shop split, cars per basement (32-48).",
+    "The PROFORMA-A is an SRA statement. Total BUA sanctioned (17,837 m2) is driven by rehab x (1 + 0.85), not by plot FSI (11,626.5 permissible). Effective FSI on the FSI-plot is 5.87, on the net plot 8.0. How the gap is regularised (TDR, special SRA FSI) is not shown in the drawings.",
+    "RG 15% (Reg 58) is nil in PROFORMA-A. The reason is not stated (possibly the adjoining P.G. reservation or SRA relaxation; source: domain knowledge, low confidence).",
+    "The hospital set reuses the Khar masterplan exactly (same plot/envelope/rehab polygons), so it is a direct program-swap test of the same graph. The hospital plate of 670.6 m2 is ~10% larger than the residential FSI plate (6093 sq ft = 566 m2).",
+    "Dimension text quirks: Khar-Design dims print metres with 4 decimals. Hospital dims print mm x100 ('2605000' = 26.05 m). Some unit tags are internally inconsistent (1BHK toilet '(2.13m x 5.13m)' next to 7'0\"x5'0\", i.e. 2.13 x 1.52 m).",
+    "Tools written (scratchpad/scripts): khar_dump.py (entity dump with bbox/areas), khar_q.py (window queries), khar_deeptext.py + khar_dq.py (nested block texts), khar_units.py (unit counts by tag), khar_multi.py (multi-window renderer with retry-skip and nohatch), khar_blocks.py (block dimensions). Data: scratchpad/work_khar/*.json. Renders: scratchpad/png/khar_*.png (~40)."
+  ]
+}
