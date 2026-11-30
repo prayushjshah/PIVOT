@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIVOT</title>
+<style>
+  :root { --bg: #f6f5f1; --panel: #ffffff; --ink: #1c1c1a; --ink2: #5d5c56; --line: #e2e0d9; --accent: #2f5d8a; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141513; --panel: #1d1e1c; --ink: #ebeae5; --ink2: #a3a29b; --line: #32332f; --accent: #8fb4dc; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: .02em; }
+  .lede { color: var(--ink2); margin: 0 0 28px; max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  a.card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; color: inherit; text-decoration: none; }
+  a.card:hover { border-color: var(--accent); }
+  a.card b { display: block; font-size: 17px; margin-bottom: 4px; color: var(--accent); }
+  a.card span { color: var(--ink2); font-size: 14px; }
+  .main-card { grid-column: 1 / -1; }
+  footer { margin-top: 28px; color: var(--ink2); font-size: 13px; }
+  code { font: 13px ui-monospace, Consolas, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PIVOT</h1>
+  <p class="lede">A floor-plan editor that fits the towers and units already drawn in CAD to a new site, and edits them through a cross-scale rule graph: room, unit, floor plate, masterplan, regulation. It never invents a plan.</p>
+  <div class="grid">
+    <a class="card main-card" href="pivot-studio/"><b>PIVOT Studio →</b><span>Fit drawn towers to a site: margins, open space, FSI and height, unit mix, parking. Browse the 445 drawing sheets as live vectors, and open the rule graph.</span></a>
+    <a class="card" href="pivot-rules/PIVOT_rule_graph.html"><b>Rule graph</b><span>The editor on its own: every rule, its source and status, with the round trip for your edits.</span></a>
+    <a class="card" href="qa/pivot-studio-qa-2026-10-27.html"><b>QA report</b><span>20 architects tested the app: 162 confirmed findings with root causes, and what was fixed.</span></a>
+    <a class="card" href="handover/pivot-floorplans/SKILL.md"><b>Handover skill</b><span>PIVOT's floor-plan knowledge as a Claude Skill (SKILL.md, references, data, scripts).</span></a>
+  </div>
+  <footer>Run locally with <code>npm start</code> or <code>START.bat</code>. Source, tests and rebuild steps are in the repository README.</footer>
+</main>
+</body>
+</html>
