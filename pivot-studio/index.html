@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIVOT Studio</title>
+<style>
+:root{
+  --bg:#f3f2ee; --panel:#ffffff; --panel2:#faf9f6; --ink:#1c2127; --ink2:#525a64; --ink3:#8a929b; --line:#e3e0d8; --line2:#cdc9bf;
+  --accent:#1f6feb; --accent2:#e8f0fe; --ok:#17864f; --bad:#cf3434; --warn:#c77d00; --canvas:#fbfaf7;
+  --k-wall:#252a31; --k-door:#9a7b4f; --k-window:#3d8fd1; --k-stair:#7b5ea7; --k-core:#b0418f; --k-grid:#cfc9bc; --k-area:#2a9d8f;
+  --k-furn:#bdb7aa; --k-land:#4f9a59; --k-terrain:#c9a66b; --k-bound:#d23b3b; --k-setback:#e07b00; --k-road:#8d99ae; --k-park:#6c7b91;
+  --k-hatch:#d6d0c2; --k-text:#3b4048; --k-other:#8b8f96;
+  --s-plot:#d23b3b; --s-env:#1f6feb; --s-os:#4f9a59; --s-aos:#2a9d8f; --s-tower:#2b2f36; --s-base:#7b5ea7; --s-pod:#c77d00;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.06); --r:10px;
+}
+:root[data-theme="dark"]{
+  --bg:#14171b; --panel:#1c2026; --panel2:#20252c; --ink:#e8eaed; --ink2:#a9b1bb; --ink3:#6f7781; --line:#2b3138; --line2:#3a424b;
+  --accent:#5b9bff; --accent2:#1b2a44; --ok:#3fbf7f; --bad:#ff6b6b; --warn:#f2b33d; --canvas:#171a1f;
+  --k-wall:#e6e8eb; --k-text:#c9ced6; --k-furn:#5b6068; --k-grid:#3b4048; --k-hatch:#343a42; --s-tower:#e6e8eb;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#14171b; --panel:#1c2026; --panel2:#20252c; --ink:#e8eaed; --ink2:#a9b1bb; --ink3:#6f7781; --line:#2b3138; --line2:#3a424b;
+  --accent:#5b9bff; --accent2:#1b2a44; --ok:#3fbf7f; --bad:#ff6b6b; --warn:#f2b33d; --canvas:#171a1f;
+  --k-wall:#e6e8eb; --k-text:#c9ced6; --k-furn:#5b6068; --k-grid:#3b4048; --k-hatch:#343a42; --s-tower:#e6e8eb;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{display:grid;grid-template-rows:52px 1fr;height:100vh}
+header{display:flex;align-items:center;gap:14px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:8px}
+.brand b{font-size:16px;letter-spacing:.14em}
+.brand span{font-size:11px;color:var(--ink3)}
+.modes{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px}
+.modes button{border:0;background:transparent;padding:6px 14px;border-radius:7px;cursor:pointer;color:var(--ink2);font-weight:550}
+.modes button.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.sp{flex:1}
+.btn{border:1px solid var(--line2);background:var(--panel);border-radius:8px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.small{padding:3px 8px;font-size:12px}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.on{background:var(--accent2);border-color:var(--accent);color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+main{min-height:0;position:relative}
+section.mode{display:none;height:100%;min-height:0}
+section.mode.on{display:grid}
+#mode-fit{grid-template-columns:360px 1fr 390px}
+#mode-draw{grid-template-columns:290px 1fr 340px}
+#mode-graph{grid-template-columns:1fr 330px}
+.col{background:var(--panel);overflow:auto;min-height:0}
+.col.l{border-right:1px solid var(--line)}
+.col.r{border-left:1px solid var(--line)}
+.stage{position:relative;min-height:0;background:var(--canvas);display:flex;flex-direction:column}
+.stage .cvwrap{position:relative;flex:1;min-height:0}
+.stage canvas{position:absolute;inset:0;display:block;touch-action:none}
+.toolbar{display:flex;gap:6px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.toolbar .seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.toolbar .seg button{border:0;background:var(--panel);padding:5px 10px;cursor:pointer;color:var(--ink2)}
+.toolbar .seg button.on{background:var(--ink);color:var(--panel)}
+.toolbar .lbl{color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-left:4px}
+.hud{position:absolute;left:10px;bottom:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;color:var(--ink2);box-shadow:var(--shadow);max-width:60%;pointer-events:none}
+.hud b{color:var(--ink)}
+.legend{position:absolute;right:10px;bottom:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:11.5px;box-shadow:var(--shadow);display:flex;gap:10px;flex-wrap:wrap;max-width:70%}
+.legend i{display:inline-block;width:14px;height:0;border-top:2px solid;vertical-align:middle;margin-right:5px}
+.legend i.f{height:9px;border:0;border-radius:2px;opacity:.7}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:6px 9px;box-shadow:var(--shadow);font-size:12px;display:none;z-index:4;max-width:300px}
+.pad{padding:12px 14px}
+h3{margin:0 0 8px;font-size:14px}
+h4{margin:14px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:650}
+.muted{color:var(--ink3)}
+.small{font-size:12px}
+.step{border-bottom:1px solid var(--line)}
+.step > summary{list-style:none;cursor:pointer;padding:11px 14px;display:flex;align-items:center;gap:10px;font-weight:600}
+.step > summary::-webkit-details-marker{display:none}
+.step > summary .n{width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);display:grid;place-items:center;font-size:11px;color:var(--ink2)}
+.step[open] > summary .n{background:var(--accent);border-color:var(--accent);color:#fff}
+.step > summary .sum{margin-left:auto;font-weight:400;color:var(--ink3);font-size:12px;max-width:150px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.step .body{padding:0 14px 14px}
+.f{margin-bottom:9px}
+.f label{display:block;font-size:11.5px;color:var(--ink2);margin-bottom:3px}
+.f input,.f select,.f textarea{width:100%;padding:6px 8px;border:1px solid var(--line2);border-radius:7px;background:var(--panel2)}
+.f textarea{min-height:70px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.hint{font-size:11.5px;color:var(--ink3);margin-top:3px}
+table.t{width:100%;border-collapse:collapse;font-size:12px}
+table.t th{font-weight:600;color:var(--ink3);text-align:left;padding:4px 4px;border-bottom:1px solid var(--line);font-size:11px}
+table.t td{padding:3px 4px;border-bottom:1px solid var(--line)}
+table.t tr.sel td{background:var(--accent2)}
+table.t input,table.t select{width:100%;padding:3px 5px;border:1px solid var(--line2);border-radius:5px;background:var(--panel2)}
+table.t td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid var(--line2);color:var(--ink2);margin:0 3px 3px 0;white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:var(--ok)} .pill.bad{color:var(--bad);border-color:var(--bad)} .pill.warn{color:var(--warn);border-color:var(--warn)} .pill.acc{color:var(--accent);border-color:var(--accent)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{border:1px solid var(--line);border-radius:var(--r);padding:9px 10px;cursor:pointer;background:var(--panel2);display:grid;grid-template-columns:76px 1fr;gap:10px}
+.opt:hover{border-color:var(--ink3)}
+.opt.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent2)}
+.opt canvas{width:76px;height:76px;border-radius:6px;background:var(--canvas);border:1px solid var(--line)}
+.opt .t1{font-weight:650}
+.opt .t2{font-size:12px;color:var(--ink2)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.kpi b{display:block;font-size:16px;letter-spacing:-.01em}
+.kpi span{font-size:11px;color:var(--ink3)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.checks li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--line);list-style:none}
+.checks{margin:0;padding:0}
+.checks .why{color:var(--ink3);font-size:11.5px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto;margin-top:4px}
+.tree .pj{font-weight:650;padding:8px 12px 4px;font-size:12px;color:var(--ink2);display:flex;justify-content:space-between;cursor:pointer}
+.tree .sh{padding:5px 12px 5px 22px;cursor:pointer;border-left:3px solid transparent;font-size:12.5px;line-height:1.3}
+.tree .sh:hover{background:var(--bg)}
+.tree .sh.sel{background:var(--accent2);border-left-color:var(--accent)}
+.tree .sh .s2{font-size:11px;color:var(--ink3)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border:1px solid var(--line2);border-radius:14px;margin:0 4px 5px 0;cursor:pointer;font-size:12px;user-select:none;background:var(--panel)}
+.chip.off{opacity:.4}
+.chip i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.chip.hl{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent2)}
+.nodelink{color:var(--accent);cursor:pointer;text-decoration:none;border-bottom:1px dotted var(--accent)}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:10px;background:var(--panel2);margin-bottom:10px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);padding:0 8px;background:var(--panel)}
+.tabs button{border:0;background:none;padding:9px 10px;cursor:pointer;color:var(--ink3);border-bottom:2px solid transparent;font-weight:550}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+iframe#graphFrame{width:100%;height:100%;border:0;background:var(--bg)}
+.empty{display:grid;place-items:center;height:100%;color:var(--ink3);text-align:center;padding:30px}
+.typo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.typo label{border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;gap:6px;align-items:flex-start;cursor:pointer;background:var(--panel2);font-size:12px;line-height:1.3}
+.typo label.on{border-color:var(--accent);background:var(--accent2)}
+.typo input{margin-top:2px}
+.busy{position:absolute;inset:0;background:rgba(255,255,255,.35);display:none;place-items:center;z-index:6;font-weight:600}
+.flash{position:fixed;left:50%;top:62px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:8px 14px;border-radius:9px;box-shadow:var(--shadow);display:none;z-index:20;font-size:12.5px}
+@media (max-width:1250px){ #mode-fit{grid-template-columns:320px 1fr 340px} #mode-draw{grid-template-columns:240px 1fr 300px} }
+@media (max-width:900px){
+  #app{height:auto;min-height:100vh;grid-template-rows:auto 1fr} header{flex-wrap:wrap;padding:8px 10px;gap:8px}
+  section.mode.on{display:flex;flex-direction:column;height:auto}
+  .stage{height:62vh} .col.l,.col.r{border:0;border-bottom:1px solid var(--line)}
+  .brand span{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="brand"><b>PIVOT</b><span>studio · fit drawn typologies to new sites</span></div>
+  <div class="modes" id="modes">
+    <button data-m="fit" class="on">Fit to site</button>
+    <button data-m="draw">Drawings</button>
+    <button data-m="graph">Rule graph</button>
+  </div>
+  <div class="sp"></div>
+  <button class="btn" id="btnTheme" title="Light / dark">◐</button>
+  <button class="btn" id="btnSave" title="Download this project (site, inputs, chosen option) as JSON">Save project</button>
+  <button class="btn" id="btnLoad" title="Open a saved project JSON">Open</button>
+  <input type="file" id="fileProject" accept=".json" hidden>
+</header>
+<main>
+  <!-- ======================= FIT ======================= -->
+  <section class="mode on" id="mode-fit">
+    <div class="col l" id="fitInputs"></div>
+    <div class="stage">
+      <div class="toolbar" id="fitToolbar">
+        <div class="seg" id="fitViews">
+          <button data-v="site" class="on">Masterplan</button><button data-v="tower">Tower plan</button><button data-v="unit">Unit plans</button><button data-v="park">Basement &amp; podium</button>
+        </div>
+        <span class="lbl" id="siteToolsLbl">Site</span>
+        <div class="seg" id="siteTools"><button data-t="select" class="on" title="Click an edge to set its margin">Pick edge</button><button data-t="draw" title="Click to add vertices, double-click to close">Draw site</button><button data-t="edit" title="Drag vertices">Edit vertices</button></div>
+        <div class="sp"></div>
+        <button class="btn small" id="fitFit">Fit view</button>
+      </div>
+      <div class="cvwrap"><canvas id="cvFit"></canvas><div class="hud" id="fitHud"></div><div class="legend" id="fitLegend"></div><div class="tip" id="fitTip"></div><div class="busy" id="fitBusy">Fitting the drawn towers…</div></div>
+    </div>
+    <div class="col r" id="fitOptions"></div>
+  </section>
+  <!-- ======================= DRAWINGS ======================= -->
+  <section class="mode" id="mode-draw">
+    <div class="col l"><div class="pad" style="padding-bottom:4px"><input id="sheetSearch" class="btn" style="width:100%;text-align:left" placeholder="Search 445 sheets…  (title, project, block)"></div><div class="tree" id="sheetTree"></div></div>
+    <div class="stage">
+      <div class="toolbar">
+        <div class="seg" id="drawViews"><button data-v="plan" class="on">Floorplan view</button><button data-v="graph">Graph view</button></div>
+        <span class="lbl">Show</span>
+        <button class="btn small on" id="tgTexts">Texts</button>
+        <button class="btn small" id="tgMeasure" title="Click two points to measure">Measure</button>
+        <div class="sp"></div>
+        <span class="muted small" id="drawInfo"></span>
+        <button class="btn small" id="drawFit">Fit view</button>
+      </div>
+      <div class="cvwrap" id="drawPlanWrap"><canvas id="cvDraw"></canvas><div class="hud" id="drawHud">Pick a sheet on the left.</div><div class="tip" id="drawTip"></div></div>
+      <div class="cvwrap" id="drawGraphWrap" style="display:none"></div>
+    </div>
+    <div class="col r" id="drawSide"></div>
+  </section>
+  <!-- ======================= GRAPH ======================= -->
+  <section class="mode" id="mode-graph">
+    <div class="stage" id="graphStage"><iframe id="graphFrame" title="PIVOT rule graph"></iframe></div>
+    <div class="col r" id="graphSide"></div>
+  </section>
+</main>
+</div>
+<div class="flash" id="flash"></div>
+<script src="data/rules.js"></script>
+<script src="data/catalog.js"></script>
+<script src="data/library.js"></script>
+<script src="js/geom.js?v=2026-11-30"></script>
+<script src="js/rules-engine.js?v=2026-11-30"></script>
+<script src="js/planview.js?v=2026-11-30"></script>
+<script src="js/fit.js?v=2026-11-30"></script>
+<script src="js/app.js?v=2026-11-30"></script>
+<script src="js/drawings.js?v=2026-11-30"></script>
+<script src="js/fitui.js?v=2026-11-30"></script>
+<script>// a data file or script that did not load leaves the app half-started: say which, instead of a stuck "Fitting…"
+  if (!(window.PivotFitUI && PivotFitUI.ready)) { const miss = [['PIVOT_RULES', 'data/rules.js'], ['PIVOT_CATALOG', 'data/catalog.js'], ['PIVOT_LIB', 'data/library.js'], ['PivotRules', 'js/rules-engine.js'], ['PivotFit', 'js/fit.js']].filter(([g]) => !window[g]).map(([, f]) => f);
+    const b = document.getElementById('fitBusy'); b.style.display = 'grid'; b.style.padding = '24px'; b.style.textAlign = 'center';
+    b.textContent = 'PIVOT Studio could not start: ' + (miss.length ? miss.join(', ') + ' did not load.' : 'a script failed while starting.') + ' Check the file is in the pivot-studio folder, then reload. The browser console has the details.'; }
+</script>
+</body>
+</html>
