@@ -2,6 +2,12 @@
 
 **P**artially **I**nferred **V**ariational **O**ptimization of **T**ypologies: a floor-plan *editor*, not a generator. PIVOT takes the tower plates and units you have already drawn in CAD and fits them to a new site, editing them parametrically through a cross-scale dependency graph: room → unit → floor plate → masterplan → regulation.
 
+<!-- demo-gif:start -->
+<p align="center">
+  <img src="docs/demo.gif" alt="PIVOT Studio: fitting drawn towers to a plot, raising FSI to refit them, adding a floor, switching sites, then browsing source drawing sheets as live vectors" width="100%">
+</p>
+<!-- demo-gif:end -->
+
 | Part | What it is |
 |---|---|
 | [`pivot-studio/`](pivot-studio/README.md) | **PIVOT Studio**, the web app. Fit drawn towers to a site (margins, open space, FSI, height, unit mix, parking), browse the 445 drawing sheets as live vectors, and edit the rule graph. |
