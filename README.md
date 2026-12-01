@@ -26,8 +26,6 @@ npm start            # or double-click START.bat, or: node tools/serve.js 8766
 
 Then open http://localhost:8766/, the landing page, and choose **PIVOT Studio**. Any static server on the repository root works too, for example `python -m http.server 8766`. Serve the root, not `pivot-studio/` alone: the Studio loads the rule graph from `../pivot-rules/`.
 
-**Deploy:** pushing to `main` runs the tests and publishes the site to GitHub Pages (`.github/workflows/pages.yml`). Turn it on once under *Settings → Pages → Source: GitHub Actions*. The Studio is then at `https://<user>.github.io/<repo>/pivot-studio/`. When you change a JS file, bump the `?v=` stamps in `pivot-studio/index.html`, or browsers keep running the cached code.
-
 **Test:** `npm test`, which runs `node pivot-studio/tests/engine.test.js`. It needs Node 16 or later and has no dependencies; CI runs it on every push. Its 30 checks cover:
 - fits on sample sites and a 600 × 400 m plot: results stay within Max towers, the page keeps responding, and a superseded fit stops;
 - one calculation for a full fit and a live edit: a no-op edit gives exactly the fitted option, an undone edit gives it back, and floors or parking set by hand recompute every check;
@@ -43,7 +41,7 @@ Then open http://localhost:8766/, the landing page, and choose **PIVOT Studio**.
 
 The app ships its built data (`pivot-studio/data/`), so it runs as cloned. To rebuild from the drawings:
 
-- **Sources:** the CAD drawings are *not* in this repository; they are client drawings and too large (one DXF is 75 MB). Put the converted DXFs in `cad-dxf/` at the repository root; `.gitignore` keeps them out of git. The archive this repository came in has them under `source-cad/`.
+- **Sources:** the CAD drawings are *not* in this repository; they are client drawings and too large (one DXF is 75 MB). Put the converted DXFs in `cad-dxf/` at the repository root; `.gitignore` keeps them out of git.
 - **Plates and library** (Python 3 with `shapely`; `ezdxf` for extraction):
   ```
   cd pivot-studio
